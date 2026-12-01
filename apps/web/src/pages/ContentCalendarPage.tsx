@@ -37,6 +37,13 @@ const XLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
   </svg>
 );
 
+// Official LinkedIn Vector Logo Component
+const LinkedInLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
+    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+  </svg>
+);
+
 export interface ScheduledPost {
   id: string;
   socialPageId: string;
@@ -44,13 +51,18 @@ export interface ScheduledPost {
   mediaUrls: string[];
   scheduledFor: string;
   status: 'SCHEDULED' | 'PUBLISHED' | 'FAILED';
-  channel: 'FACEBOOK' | 'TWITTER';
+  channel: 'FACEBOOK' | 'TWITTER' | 'LINKEDIN';
   slotType?: 'MORNING' | 'EVENING';
   topicBadge?: string;
   formatType?: 'RED_BACKGROUND' | 'PICTURE' | 'TEXT_ONLY';
   firstComment?: string;
   isManual?: boolean;
   carePillars?: string;
+  imageNeeded?: boolean;
+  imageType?: string;
+  imageRecommendation?: string;
+  hookAlternative?: string;
+  carouselSlides?: string[];
   page?: {
     pageName: string;
     pageId: string;
@@ -66,7 +78,7 @@ export interface PublishedPost {
   mediaUrls: string[];
   contentPillar: string;
   publishedAt: string;
-  channel: 'FACEBOOK' | 'TWITTER';
+  channel: 'FACEBOOK' | 'TWITTER' | 'LINKEDIN';
   permalinkUrl?: string;
   metrics?: {
     reach: number;
@@ -2163,6 +2175,1137 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
+
+  // === START LINKEDIN SCHEDULED POSTS ===
+  // --- 2026-12-01 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_01_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Recruiters / Hiring Managers / Engineers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Short, high-contrast engineering posts about production edge cases perform best as pure scannable text.",
+    hookAlternative: "Testing an endpoint in Postman is not the same as integrating it in React. The real edge cases show up once users touch the UI.",
+    caption: "Most frontend bugs I debug aren\u2019t CSS layout issues.\nThey happen when a REST API returns a shape slightly different from what the UI expected.\n\nDuring Postman testing, responses look clean and predictable.\nIn real React and TypeScript apps, three habits prevent quiet UI crashes:\n\n1. Model loading, empty, and failure states explicitly\nWrite TypeScript interfaces that force components to handle missing fields instead of assuming data always arrives.\n\n2. Keep API mapping in a dedicated service layer\nWhen Node.js or Express.js payloads evolve, reshaping fields in one place protects dozens of UI components.\n\n3. Render honest recovery actions\nWhen a request fails on weak mobile data, replace endless spinners with a clear message and a retry option.\n\nReliable frontend engineering is mostly about protecting the user when networks misbehave.\n\nEngineers: how do you structure API error handling across your React projects?\n\n#ReactJS #TypeScript #SoftwareEngineering",
+    firstComment: "For full-stack devs: do you normalize API payloads inside a dedicated service file or directly inside components?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-01T09:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-01 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_01_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / Founders",
+    imageNeeded: true,
+    imageType: "MOBILE UI COMPARISON SCREENSHOT",
+    imageRecommendation: "Attach a clean side-by-side smartphone mockup comparing a cluttered homepage navigation vs a single clear service headline and 'Request Quote on WhatsApp' button.",
+    hookAlternative: "A business website rarely loses prospects over pricing first. It loses them when visitors spend 15 seconds trying to find the contact button.",
+    caption: "Many service businesses ask why their website looks modern but brings zero WhatsApp inquiries.\n\nThe gap is usually navigation, not visual style.\n\nWhen a prospective customer opens your website on a phone, they rarely browse like a designer.\nThey skim looking for three fast answers:\n\n\u2022 Do you clearly solve my exact problem?\n\u2022 Are your services or packages easy to scan without guessing?\n\u2022 How quickly can I reach a real person for a quote?\n\nWhen contact details sit buried inside nested menus, interested visitors leave before starting a conversation.\n\nAt Veltrix Hub, the biggest conversion shift we make for businesses is simply bringing clear service breakdowns and direct WhatsApp inquiry buttons where visitors expect them.\n\nFounders: what is the one question customers always ask you before they feel confident enough to book?\n\n#WebDesign #SmallBusinessGrowth #DigitalPresence",
+    firstComment: "Business owners: what is the first page visitors usually click when they land on your website?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-01T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-02 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_02_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Engineers / Founders",
+    imageNeeded: true,
+    imageType: "PROJECT SCREENSHOT",
+    imageRecommendation: "Attach a clean screenshot of the TeePearl Event Services desktop/mobile view showing clearly organized service packages and direct WhatsApp quote routing.",
+    hookAlternative: "Redesigning an event business website taught me more about clarity than adding complex animations ever could.",
+    caption: "When we redesigned the TeePearl Event Services website, the core problem wasn't lack of services.\nIt was helping prospective clients quickly understand how those multiple event services fit together.\n\nMulti-service businesses often run into the same web bottleneck:\nVisitors feel overwhelmed when everything sits on one crowded page.\n\nHere is how we restructured the user flow:\n\n1. Scannable service grouping\nWe separated core event offerings into distinct, easy-to-browse sections so visitors immediately identify what matches their event.\n\n2. Direct WhatsApp quote routing\nInstead of forcing users through long contact forms with no confirmation, every package path leads smoothly into a direct WhatsApp quote inquiry.\n\n3. Responsive mobile layout\nMost event inquiries happen on phones while comparing vendors quickly.\n\nGood web development is organizing complexity so a busy buyer takes action effortlessly.\n\nHow do you help multi-service clients keep their websites focused without hiding what they offer?\n\n#FrontendDevelopment #UXDesign #WebDevelopment",
+    firstComment: "When building for service businesses, do you place fixed prices upfront or guide visitors into structured quote inquiries?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-02T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-02 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_02_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Hiring Managers / Developers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Authentic classroom mentorship observations from SQi College of ICT read best as clean, personal storytelling text.",
+    hookAlternative: "Teaching practical coding sessions changed how I debug my own React applications forever.",
+    caption: "One habit I noticed repeatedly while mentoring coding students at SQi College of ICT:\n\nWhen code breaks, beginners immediately start changing random lines hoping the red error vanishes.\n\nThat usually breaks two working features while leaving the original bug untouched.\n\nDuring practical sessions, I taught students to pause and answer three questions before touching the editor:\n\n\u2022 What exact line or component threw the error?\n\u2022 What value was actually inside the variable right before it failed?\n\u2022 Which assumption about the data or browser state turned out to be wrong?\n\nThe moment a learner slows down to inspect console logs and network tabs deliberately, everything shifts.\nThey stop guessing and start engineering.\n\nMentoring reminded me that clear problem decomposition beats typing speed on every project.\n\nWhat debugging habit made the biggest difference in your growth as a developer?\n\n#SoftwareEngineering #TechMentorship #WebDevelopment",
+    firstComment: "Senior devs: what single debugging habit took beginners the longest to build on your team?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-02T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-03 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_03_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Recruiters / Engineers",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a clean 6-slide PDF carousel titled 'React State Mistakes I Fix Most Often' (dark clean background, crisp white typography, zero clutter).",
+    hookAlternative: "Most messy React components do not fail because React is complex. They fail because three different types of state are stuffed into one place.",
+    carouselSlides: ["Slide 1: Cover \u2014 5 React State Decisions That Keep Apps Maintainable", "Slide 2: Derive values instead of mirroring props inside state", "Slide 3: Keep modal and form UI state local before reaching for Redux", "Slide 4: Separate server/async loading state from UI state cleanly", "Slide 5: Avoid deeply nested objects where flat updates suffice", "Slide 6: Summary checklist + Question for React engineers"],
+    caption: "Over-engineering state management makes simple React features painful to maintain.\n\nAcross client work and production interfaces, most state complexity comes down to keeping state too far from where it belongs.\n\nI put together a quick 6-slide checklist on how I decide where state lives:\n\n\u2022 Derived values stay computed during render instead of duplicated in extra state variables.\n\u2022 Local UI controls (dropdowns, tabs, draft inputs) stay inside their immediate component.\n\u2022 Redux earns its keep when genuinely shared application state needs predictable updates across distant screens.\n\u2022 TypeScript enforces strict action and state shapes so refactors fail at compile time, not in front of users.\n\nSwipe through the slides for practical examples you can apply in your next code review.\n\nWhat is your personal rule of thumb before introducing global state like Redux into an app?\n\n#ReactJS #Redux #FrontendEngineering",
+    firstComment: "When do you decide a React feature actually justifies Redux over local component state?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-03T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-03 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_03_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Founders / Recruiters / Engineers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Candid reflections bridging software engineering and client business requirements work better without promotional graphics.",
+    hookAlternative: "Building websites for Nigerian businesses in Osogbo taught me something pure tutorials never covered.",
+    caption: "Building digital solutions at Veltrix Hub taught me a lesson tutorials never cover:\n\nClients rarely describe their problem in technical terms.\nThey won't say they need responsive breakpoints or REST API error handling.\n\nThey say things like:\n\"People visit our page, ask questions on WhatsApp, and still hesitate to pay.\"\n\nBridging that gap made me a better Software Engineer overall.\nTranslating vague business frustrations into concrete UI requirements forces you to ask sharper questions before opening VS Code.\n\nWhether working inside an engineering team like NimbleByte Global or consulting directly with business founders, the skill is identical:\nListen carefully to the real bottleneck, simplify the workflow, and deploy reliably.\n\nDevelopers: what non-technical skill has helped your engineering career the most?\n\n#SoftwareEngineer #VeltrixHub #FrontendDeveloper",
+    firstComment: "Engineers who work directly with non-technical founders: how do you gather clearer project scopes early?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-03T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-04 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_04_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: true,
+    imageType: "ARCHITECTURE / CODE GRAPHIC",
+    imageRecommendation: "Attach a clean Ray.so code card showing JavaScript loose typing vs strict TypeScript discriminated union / interface validation.",
+    hookAlternative: "TypeScript catches typos, sure. Its real value shows up six months later when someone changes a backend field.",
+    caption: "People often think TypeScript only prevents basic spelling mistakes inside your code editor.\n\nIts real payoff appears months later when an application grows and another engineer has to modify a shared workflow.\n\nWhen building React and TypeScript interfaces at Expansion Cyber Technologies, strict typing steadily improved how fast we shipped safely:\n\n\u2022 Component props became self-documenting without digging through three unrelated files.\n\u2022 REST API integration mismatches surfaced right during local testing instead of failing silently in the browser.\n\u2022 Refactoring shared state and UI components felt calm because the compiler flagged every affected call site immediately.\n\nJavaScript (ES6+) lets you start fast on day one.\nTypeScript lets teams keep shipping cleanly months later without accidentally breaking older features.\n\nWhere did TypeScript save you from a sneaky production bug recently?\n\n#TypeScript #JavaScript #ReactJS",
+    firstComment: "Do you enforce strict TypeScript checks on small prototype builds too, or only long-term projects?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-04T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-04 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_04_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / Founders",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Short, clear founder advice on trust signals works smoothly as text-only so owners read every line.",
+    hookAlternative: "Many business websites fail on credibility long before a customer ever reads the pricing page.",
+    caption: "A customer visiting your website for the first time asks one quiet question:\n\"Can I trust this business with my money?\"\n\nYet many business websites accidentally create doubt within the first five seconds:\n\n\u2022 Broken layouts on Android phones\n\u2022 Generic stock photos that feel disconnected from the brand\n\u2022 Outdated contact numbers or forms that never confirm submission\n\u2022 Unclear service descriptions full of vague buzzwords\n\nEstablishing trust online does not require flashy 3D animations.\nIt requires crisp layout hierarchy, real branding, fast loading on mobile networks, and an active maintenance routine so nothing silently breaks.\n\nWhen your digital foundation looks dependable, prospects enter conversations already expecting professionalism.\n\nFounders: when was the last time you tested every button and form on your own site using your phone?\n\n#BusinessGrowth #WebsiteMaintenance #Branding",
+    firstComment: "Business owners: when choosing a new service vendor online, what single website flaw makes you close the tab?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-04T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-05 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_05_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Engineers",
+    imageNeeded: true,
+    imageType: "SYSTEM FLOW DIAGRAM",
+    imageRecommendation: "Attach a simple box-and-arrow Excalidraw diagram showing NUMACE Learning Platform flows: Student/Tutor Auth -> Course Outlines/Schedules -> REST API -> Cloud File Handling.",
+    hookAlternative: "An educational platform looks simple from the homepage until you map student, tutor, and file workflows together.",
+    caption: "Building the NUMACE Learning Platform taught me why role separation matters early in web architecture.\n\nFrom the outside, an academy platform just shows courses and schedules.\nUnderneath, tutors and students need very different workflows:\n\n\u2022 Structured course outlines and live schedule visibility\n\u2022 Authenticated access separating student actions from tutor permissions\n\u2022 Consistent REST API integration connecting frontend views cleanly\n\u2022 Reliable cloud file handling for learning materials\n\nThe biggest engineering lesson from working on NUMACE Coding Academy was keeping UI components tightly aligned with clean backend contracts.\nOnce authentication states and data flows were clearly mapped before building views, extending new course screens became straightforward.\n\nWhen starting a multi-role web platform, do you design the UI flows first or lock down role permissions and data routes upfront?\n\n#WebArchitecture #ReactJS #FullStackDevelopment",
+    firstComment: "What has been the trickiest role-permission edge case you had to design in an auth workflow?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-05T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-05 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_05_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise developer workflow advice on Git discipline needs no visual attachment.",
+    hookAlternative: "You can tell how cleanly a developer thinks just by reading their recent Git commit history.",
+    caption: "Clean code is not only about what runs inside the browser.\nIt shows up in your Git workflow before anyone reviews your Pull Request.\n\nEarlier in production environments, I saw how one giant commit labeled \"fix everything\" slows an entire engineering team down when something breaks.\n\nThree simple Git habits make collaboration calmer for everyone:\n\n1. Keep commits focused on one logical change\nFixing an API bug and restyling a navbar belong in separate commits so rollbacks stay painless.\n\n2. Write messages that explain why, not just what\n\"Handle null user profile on auth refresh\" helps teammates weeks later far more than \"updated file.\"\n\n3. Review your own diff on GitHub before requesting feedback\nCatching leftover console logs takes thirty seconds and respects reviewers' time.\n\nEngineers: what Git habit do you wish every teammate practiced consistently?\n\n#Git #GitHub #SoftwareEngineering",
+    firstComment: "What commit or PR habit immediately makes reviewing someone else's code easier for you?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-05T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-06 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_06_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / Local Service Founders",
+    imageNeeded: true,
+    imageType: "SHOWCASE INTERFACE SCREENSHOT",
+    imageRecommendation: "Attach a clean screenshot of the Veltrixtech Construction or ProFlow Plumbing Services showcase UI highlighting clean category tabs and instant quote CTA.",
+    hookAlternative: "Service businesses don\u2019t need bloated enterprise portals. They need a clear path from trust to a quote request.",
+    caption: "While building showcase web interfaces for local trades \u2014 including ProFlow Plumbing Services, Veltrix Hub Painting Contractors, and Veltrixtech Construction \u2014 one pattern stood out clearly:\n\nHomeowners and commercial managers don't read long company essays when they need urgent work done.\n\nThey scan for clarity across four areas:\n\n\u2022 Explicit list of services covered (no guessing if you handle their job)\n\u2022 Clean, mobile-ready layout that loads cleanly on mobile connections\n\u2022 Simple step-by-step overview of how quotes and scheduling work\n\u2022 Direct contact buttons placed naturally after each service section\n\nThose concepts reinforced how we approach real business builds at Veltrix Hub: strip away clutter and design every section around helping a serious buyer request a quote without hesitation.\n\nIf someone visited your business page today needing help fast, how many taps would it take them to contact you?\n\n#WebDesign #ServiceBusiness #UXDesign",
+    firstComment: "Service founders: how do most of your best clients reach out today \u2014 phone calls, WhatsApp, or website forms?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-06T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-06 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_06_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Recruiters",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Practical CSS/Tailwind layout discussion triggers strong peer replies as a pure text post.",
+    hookAlternative: "Most responsive UI bugs don\u2019t come from missing CSS frameworks. They happen when we only test at one screen width.",
+    caption: "Responsive design is not shrinking a desktop layout until it squeezes onto a phone screen.\n\nWorking across Tailwind CSS, Material UI, Chakra UI, and Bootstrap showed me that tools never fix layout habits on their own.\n\nThree checks I run before calling any interface mobile-ready:\n\n1. Test awkward middle widths, not just 375px and 1440px\nCards, navbars, and tables break most often on small laptops and large tablets.\n\n2. Check long real words and unpredictable content\nClean layouts often collapse when a user enters a long email address or multi-word Nigerian name.\n\n3. Verify touch targets and form spacing\nButtons that look tidy with a mouse feel frustrating when tapped with a thumb.\n\nWhen working from UI mockups, caring about those real-world edge cases makes the difference between a passable page and dependable frontend craft.\n\nFrontend devs: what responsive bug still catches teams off guard most often?\n\n#CSS3 #TailwindCSS #FrontendDevelopment",
+    firstComment: "Do you build mobile layouts strictly with utility classes like Tailwind CSS, or mix with component libraries like Material UI?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-06T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-07 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_07_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Engineers / Technical Leads / Recruiters",
+    imageNeeded: true,
+    imageType: "ARCHITECTURE / CODE DIAGRAM",
+    imageRecommendation: "Attach a crisp Node.js/Express folder and middleware diagram showing NimbleBash API route separation (routes -> controllers -> validation).",
+    hookAlternative: "Even as a Frontend Engineer, building a clean Node.js and Express.js API changed how I inspect backend contracts.",
+    caption: "Building the NimbleBash API with Node.js and Express.js reminded me why every frontend engineer benefits from designing structured backend endpoints.\n\nWhen you only consume APIs on client screens, it is easy to treat backend endpoints like mysterious black boxes.\nOnce you design routing, request validation, and consistent error responses yourself, your frontend integration habits improve immediately:\n\n\u2022 Clearer REST resource naming makes endpoint usage predictable across client teams.\n\u2022 Consistent HTTP status codes eliminate guesswork inside React and TypeScript error handlers.\n\u2022 Separating route definitions from handler logic keeps endpoints easy to verify in Postman.\n\nUnderstanding Express.js routing and MongoDB data structures also helps me ask sharper questions during integration before writing components.\n\nTechnical leads: how valuable is backend familiarity when you evaluate Frontend Engineer candidates?\n\n#NodeJS #ExpressJS #RESTAPI",
+    firstComment: "Frontend devs: has building your own Node/Express backend changed how you collaborate with backend teammates?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-07T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-07 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_07_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Recruiters / Founders / Peers",
+    imageNeeded: true,
+    imageType: "AUTHENTIC FOUNDER WORKSPACE PHOTO",
+    imageRecommendation: "Attach a natural candid photo of Kayode working at his laptop or reviewing code/UI on mobile (real lighting, zero stock graphics).",
+    hookAlternative: "Writing my HND Computer Science exams in Ede while building web interfaces gave me one habit I still rely on.",
+    caption: "People often ask how studying Computer Science at Federal Polytechnic Ede connects to shipping React apps and running Veltrix Hub today.\n\nSchool never handed me every modern framework I use now.\nWhat my HND gave me was patience with fundamentals: data structures, logical problem breakdown, and reading documentation without panic.\n\nFrom early responsive builds at Digital Creative Dev. to React and TypeScript API integration at Expansion Cyber Technologies, performance work at NimbleByte Global, and launching Veltrix Hub \u2014 the pattern stayed consistent:\n\nShow up steadily, debug honestly, and keep learning in public.\n\nHere in Osogbo or collaborating remotely across time zones, strong foundations compound.\n\nFor those working in tech today: which foundational habit carried you furthest across different roles?\n\n#SoftwareEngineering #TechJourney #NigeriaTech",
+    firstComment: "What early milestone in your tech education or self-taught path still shapes how you work today?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-07T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-08 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_08_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise React component composition insights gain great saves and thoughtful engineering comments in plain text.",
+    hookAlternative: "If a React component takes twelve boolean props to decide what to look like, it isn\u2019t reusable. It\u2019s fragile.",
+    caption: "Premature abstraction quietly slows frontend teams down far more than writing a little extra markup.\n\nOften we start out trying to make a single button, modal, or card component support every possible future variation.\nThree sprints later, one tiny spacing adjustment requires tracing six conditional boolean flags through one fragile file.\n\nA cleaner React component architecture approach I stick to:\n\n\u2022 Favor composition using React children instead of stuffing configuration flags into one monolith.\n\u2022 Allow minor UI duplication twice before extracting a shared reusable abstraction.\n\u2022 Keep business and API logic separated cleanly from presentational Tailwind CSS or Material UI components.\n\nThoughtful component boundaries make a codebase calmer to modify or delete from months later.\n\nEngineers: what early warning sign tells you a shared React component has taken on too many responsibilities?\n\n#ReactJS #CleanCode #FrontendArchitecture",
+    firstComment: "Where do you draw the line between configuring a shared component with props vs building two clean separate components?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-08T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-08 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_08_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / Founders",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel titled 'Why Business Websites Lose Mobile Visitors Before They Message You' \u2014 practical checklist format for SME owners.",
+    hookAlternative: "Most businesses don\u2019t have a traffic problem. Their visitors simply hit quiet friction the moment the page opens on a phone.",
+    carouselSlides: ["Slide 1: Cover \u2014 5 Quiet Reasons Visitors Leave Your Business Site", "Slide 2: Heavy uncompressed images slow mobile page loads down", "Slide 3: Unclear headline \u2014 visitors cannot tell what you offer in 5 seconds", "Slide 4: Contact info hidden behind multiple taps or broken forms", "Slide 5: Zero proof of real services, process, or packages", "Slide 6: Action checklist for SME founders"],
+    caption: "Spending money to bring visitors to a confusing website is like welcoming guests to an office with no signage on the door.\n\nAt Veltrix Hub, whenever business owners reach out for consultation or website redesigns, the same five gaps show up before we write a single line of code.\n\nI put them into a quick 6-slide audit checklist for founders:\n\n\u2022 Clear positioning above the fold\n\u2022 Compressed visuals so mobile customers aren't stuck waiting on slower data\n\u2022 Logical grouping of core services or e-commerce products\n\u2022 Direct, reliable WhatsApp or contact pathways that get tested regularly\n\nSwipe through to run a quick check on your own site this evening.\n\nBusiness owners: which of these gaps took you longest to spot on your own online presence?\n\n#SMEGrowth #WebsiteStrategy #VeltrixHub",
+    firstComment: "Business owners: which item on this checklist have you noticed most often on websites in your industry?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-08T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-09 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_09_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Recruiters / Engineers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Performance debugging experience from real frontend work performs strongly in clean text.",
+    hookAlternative: "User-facing performance isn\u2019t solved by adding useMemo everywhere. Usually the bottleneck is much simpler.",
+    caption: "Working on user-facing performance improvements at NimbleByte Global reinforced an honest rule:\n\nMeasure what is actually slowing the browser down before rewriting state logic.\n\nToo often, we reach for micro-optimizations while obvious bottlenecks sit in plain sight:\n\n1. Oversized, uncompressed images blocking mobile rendering.\n2. Repeated network requests firing on minor UI re-renders.\n3. Heavy third-party scripts loading synchronously before core content appears.\n\nChecking Chrome DevTools Network and Performance tabs under throttled mobile conditions uncovers most real issues within five minutes.\n\nFix asset weight and unnecessary requests first; tune React rendering second.\n\nWhen users feel an app respond instantly on everyday devices, architecture choices become invisible \u2014 and that is the goal.\n\nEngineers: what is the most surprising performance bottleneck you uncovered in DevTools recently?\n\n#WebPerformance #FrontendEngineering #ReactJS",
+    firstComment: "What performance tool or browser panel gives you the fastest answer when an app feels sluggish?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-09T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-09 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_09_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Developers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Clear mentorship insight for transitioning from tutorials to real builds reads organically as text.",
+    hookAlternative: "Watching tutorials feels productive until you open an empty editor without anyone telling you the next step.",
+    caption: "During practical sessions at SQi College of ICT, students regularly asked how to bridge the gap from video lessons to building apps independently.\n\nThe discomfort happens because tutorials hide decision-making.\nWhen an instructor pauses and thinks aloud, those small decisions disappear in edited videos.\n\nHere is the three-step transition I recommend to learners:\n\n\u2022 Rebuild a familiar interface from memory without replaying the video.\n\u2022 Change one real requirement \u2014 add validation, wire a new REST endpoint, or adjust mobile layout.\n\u2022 Read the browser error stack carefully before searching for a shortcut.\n\nProgress speeds up the day frustration stops scaring you.\n\nEngineering leads: when mentoring junior developers, how do you build confidence without writing the solution for them?\n\n#CodingMentorship #SoftwareDevelopment #CareerGrowth",
+    firstComment: "For experienced devs: what first independent project finally broke you out of tutorial dependency?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-09T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-10 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_10_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Technical Leads",
+    imageNeeded: true,
+    imageType: "WORKFLOW / DIAGRAM GRAPHIC",
+    imageRecommendation: "Attach a clean visual workflow showing Postman Collection Testing -> Shared TypeScript API Client -> React UI Error Boundary / Fallback.",
+    hookAlternative: "Testing endpoints properly in Postman before writing React components saves hours of guessing inside the browser.",
+    caption: "One habit that drastically cuts debugging time during frontend-to-backend integration:\n\nValidate every endpoint behavior in Postman before connecting it to React components.\n\nWhen integrating REST APIs cleanly:\n\u2022 Test invalid payloads and expired tokens, not only happy-path 200 responses.\n\u2022 Check exact field types (strings vs numbers, nullable arrays, nested metadata).\n\u2022 Verify what headers or auth tokens every protected endpoint strictly expects.\n\nWhen you isolate API behavior early, any broken screen in React narrows down immediately to state or rendering rather than guessing whether the backend failed.\n\nWhether hitting a Node.js and Express.js backend or Firebase services, separating API verification from UI work keeps delivery predictable.\n\nHow do your frontend and backend developers verify API contracts before integrating features?\n\n#RESTAPI #Postman #FrontendDevelopment",
+    firstComment: "Do you maintain shared Postman collections across frontend and backend engineers, or rely mainly on OpenAPI specs?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-10T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-10 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_10_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "SME Owners / Entrepreneurs",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise business insight contrasting social-media-only selling with an owned web storefront.",
+    hookAlternative: "Social media brings discovery. A reliable website closes customers who are ready to check you out seriously.",
+    caption: "Many growing businesses rely entirely on Instagram DMs or WhatsApp statuses to explain their pricing, process, and credibility.\n\nSocial feeds are great for visibility.\nThey are tiring when used as your entire storefront.\n\nCustomers end up scrolling past weeks of unrelated updates just to find what packages you offer or whether you operate legitimately.\n\nA well-structured website solves three bottlenecks at once:\n1. Organizes your services and e-commerce offers in one predictable place.\n2. Positions your brand seriously alongside established competitors.\n3. Lets formal buyers, corporate clients, and international partners verify your business cleanly.\n\nThat is why Veltrix Hub pairs brand clarity, website development, and structured consultation rather than treating a site like decoration.\n\nFounders: what question do you find yourself copying and pasting into WhatsApp DMs every single week?\n\n#DigitalStrategy #Ecommerce #BusinessOwners",
+    firstComment: "Business owners: when you send a prospect your link, do they land on a dedicated site or scroll through old social posts?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-10T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-11 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_11_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Hiring Managers / Engineers",
+    imageNeeded: true,
+    imageType: "PROJECT ARCHITECTURE GRAPHIC",
+    imageRecommendation: "Attach a clean architecture card illustrating NUMACE Learning Platform's cloud file upload flow (Client validation -> Auth check -> Cloud storage -> UI feedback).",
+    hookAlternative: "Cloud file uploads look straightforward in mockups until a user uploads a wrong file format on slow mobile data.",
+    caption: "While working on cloud file handling and tutor/student workflows for the NUMACE Learning Platform, file uploads revealed several UX edge cases worth designing upfront.\n\nIn real educational platforms, learners and instructors deal with mixed file sizes and unpredictable internet speeds.\n\nTo keep uploads dependable, four pieces need to work together:\n\n\u2022 Client-side file type and size checks before any upload request starts.\n\u2022 Honest loading indicators so users never assume the app froze and click submit twice.\n\u2022 Authenticated API endpoints validating permission before storing or serving files.\n\u2022 Clear fallback messaging if a network drop interrupts the upload.\n\nPaying attention to those small recovery paths builds real user confidence in web software.\n\nEngineers: what edge case caught you off guard the first time you implemented file uploads in production?\n\n#FrontendEngineering #CloudStorage #WebDevelopment",
+    firstComment: "How do you handle upload feedback and retry logic cleanly in React without blocking the rest of the page?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-11T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-11 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_11_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Recruiters",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Semantic HTML accessibility take invites strong agreement and engineering discussion in plain text.",
+    hookAlternative: "Replacing a native HTML button with a styled div creates three accessibility bugs you then have to fix manually.",
+    caption: "One pattern I always watch out for when reviewing frontend interfaces:\nClickable `div` tags standing in for real HTML5 `<button>` or anchor elements.\n\nWith CSS tools like Tailwind CSS or Bootstrap, it takes five seconds to make almost any element look like an interactive button.\nYet visual styling alone misses everything semantic HTML5 gives users out of the box:\n\n\u2022 Native keyboard navigation using Tab, Enter, and Space\n\u2022 Predictable focus outlines for people navigating interfaces without a mouse\n\u2022 Meaningful screen-reader announcements without extra manual attributes\n\u2022 Built-in disabled attribute handling during form submissions\n\nStrong HTML5 and CSS3 fundamentals never go out of fashion just because we build inside React.js.\nPicking the right tag saves extra JavaScript and respects every visitor.\n\nDevelopers: do you check keyboard navigation carefully before merging frontend pull requests?\n\n#HTML5 #Accessibility #FrontendDeveloper",
+    firstComment: "What accessibility check has become completely non-negotiable in your team's pull request reviews?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-11T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-12 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_12_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Technical Leads",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel: 'UI Library Choice in React: Tailwind CSS vs Material UI vs Chakra UI vs Bootstrap \u2014 When I Pick Each'.",
+    hookAlternative: "Picking a styling system isn\u2019t about which framework wins polls on social media. It\u2019s about design consistency six months later.",
+    carouselSlides: ["Slide 1: Cover \u2014 Choosing the Right UI Approach in React Projects", "Slide 2: Tailwind CSS \u2014 Custom brand designs & fine visual control", "Slide 3: Material UI \u2014 Structured enterprise dashboards & rich data tables", "Slide 4: Chakra UI \u2014 Clean accessible primitives & rapid SaaS builds", "Slide 5: Bootstrap \u2014 Legacy maintenance & simple fast layouts", "Slide 6: Decision rule: Match team maintenance capacity, not hype"],
+    caption: "Over the past few years working with React.js across startups, client brands, and teams, I\u2019ve built interfaces using Tailwind CSS, Material UI, Chakra UI, and Bootstrap.\n\nEach solves a slightly different engineering problem:\n\n\u2022 Tailwind CSS shines when you need custom branding and tight spacing control without fighting library overrides.\n\u2022 Material UI works well when shipping data-heavy admin panels quickly using consistent patterns.\n\u2022 Chakra UI keeps accessibility straightforward with composable primitives.\n\u2022 Bootstrap remains practical when maintaining established web apps cleanly.\n\nI summarized my simple decision framework across 6 slides so teams spend less time debating tools and more time shipping clean UI.\n\nWhat factors weigh heaviest when your team chooses a UI library for a new frontend repo?\n\n#TailwindCSS #MaterialUI #ReactJS",
+    firstComment: "Which React styling approach has held up cleanly across your largest long-term project?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-12T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-12 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_12_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Founders / Business Owners",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Honest advice about website maintenance after launch resonates well with SME founders as plain text.",
+    hookAlternative: "Launching a business website is day one, not the finish line. Unmaintained sites quietly decay within months.",
+    caption: "One blind spot I see often among growing SMEs:\nTreating website launch day like buying a printed banner you never need to touch again.\n\nMonths later:\n\u2022 Business prices or WhatsApp numbers change, leaving old details on the site.\n\u2022 Seasonal banners sit live six months too late.\n\u2022 Small mobile layout issues go unnoticed after new content goes up.\n\nVisitors interpret outdated websites as businesses that might no longer be active.\n\nThat is why Website Maintenance is a dedicated pillar alongside Website Design and Development at Veltrix Hub.\nRegular updates, link checks, performance reviews, and post-launch improvements keep your digital presence sharp long after launch week.\n\nFounders: do you treat your website like a living storefront or a one-time project?\n\n#WebsiteMaintenance #SmallBusiness #BusinessOperations",
+    firstComment: "Business owners: how often does someone on your team review broken links, outdated offers, or contact forms?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-12T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-13 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_13_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Clean comparison of deployment habits on Vercel and AWS reads sharply in text format.",
+    hookAlternative: "If a feature works perfectly on localhost and crashes right after deployment, check environment variables first.",
+    caption: "Deploying web apps across AWS at NimbleByte Global and Vercel for Veltrix Hub builds taught me never to celebrate until live URLs load cleanly.\n\n\"It works fine on localhost\" usually breaks in cloud environments over four predictable oversights:\n\n1. Missing or mismatched environment variables between local configuration and cloud dashboard settings.\n2. Case-sensitive file import paths passing locally on Windows or macOS yet failing Linux build steps.\n3. API base URLs or CORS allowlists accidentally still pointing toward local development ports.\n4. Unhandled client routing rewrites causing 404 screens whenever users refresh nested React routes directly.\n\nKeeping a quick pre-deploy verification routine turns stressful launch evenings into quiet, repeatable releases.\n\nEngineers: what deployment gotcha still catches developers off guard most often across AWS or Vercel?\n\n#AWS #Vercel #SoftwareEngineering",
+    firstComment: "What deployment mistake only happens once before you add it permanently to your pre-deploy checklist?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-13T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-13 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_13_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Recruiters / Founders / Engineers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Honest perspective on wearing both Frontend Engineer and Founder hats works strongly as a pure thought piece.",
+    hookAlternative: "Running client solutions work alongside core engineering roles makes me sharper at both, not stretched thinner.",
+    caption: "Recruiters occasionally ask how building Veltrix Hub fits alongside working as a Frontend Engineer inside collaborative product teams.\n\nIn daily practice, both roles sharpen each other significantly.\n\nWorking directly with SME founders forces clear product empathy: understanding why a website exists, how visitors judge credibility, and what makes a customer journey obvious.\n\nMeanwhile, collaborating closely with designers, backend peers, and cloud deployments across teams like NimbleByte Global and Expansion Cyber Technologies keeps technical engineering standards sharp \u2014 strict TypeScript, modular React, and clean Git workflows.\n\nAn engineer who appreciates business outcomes ships better software faster because far fewer requirements get misunderstood along the way.\n\nHiring managers: how much weight do you place on practical business awareness alongside core coding skills?\n\n#FrontendEngineer #RemoteWork #CareerReflections",
+    firstComment: "For engineers who also consult or build businesses: how has client-facing work influenced how you collaborate on product teams?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-13T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-14 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_14_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Business Owners / Developers",
+    imageNeeded: true,
+    imageType: "PORTFOLIO / UI CASE CARD",
+    imageRecommendation: "Attach a clean UI screenshot of ProFlow Plumbing Services or Veltrix Hub Painting Contractors showcase clearly labeled 'Showcase UI Concept \u2014 Local Service Navigation & Quote Flow'.",
+    hookAlternative: "Most developer portfolios show screenshots without explaining the user problem the interface was designed to fix.",
+    caption: "When I designed showcase service interfaces like ProFlow Plumbing Services and Veltrix Hub Painting Contractors, I didn't treat them as empty visual templates.\n\nI built them as focused UX studies around one specific business problem:\nHow does a local contractor guide an anxious visitor cleanly from landing on the page to sending a quote inquiry?\n\nEvery showcase layout tested practical layout choices:\n\u2022 Grouping urgent vs planned services clearly above the fold\n\u2022 Removing distracting navigation links that pull users away from action\n\u2022 Keeping mobile contact flows readable under fast thumb scrolling\n\nBeing transparent about what is a showcase study vs a live business build matters just as much as clean code.\n\nRecruiters and engineers: what makes a project breakdown stand out quickly when reviewing portfolios?\n\n#Portfolio #FrontendDeveloper #UIUX",
+    firstComment: "Hiring managers: do live interactive prototypes carry weight in a portfolio when framed honestly alongside production builds?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-14T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-14 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_14_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Technical Leads",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Practical data-modeling discussion on MongoDB and Firebase stays clean as text.",
+    hookAlternative: "NoSQL databases feel flexible on day one until your frontend components start handling three inconsistent versions of the same document.",
+    caption: "Working with MongoDB and Firebase across JavaScript and Node.js applications offers welcome flexibility during early feature development.\n\nThe trouble starts quietly when schema flexibility turns into accidental inconsistency:\nOlder records store `fullName`, newer records store `name`, and frontend components fail unexpectedly weeks later.\n\nThree steady safeguards keep document collections predictable across full-stack builds:\n\n1. Validate every incoming payload cleanly at your Express.js route boundary before writing to MongoDB or Firebase.\n2. Keep TypeScript interfaces aligned closely with backend response shapes and collection schemas.\n3. Handle optional or legacy fields defensively before rendering arrays or nested keys in React.\n\nSchema-flexible databases still reward clear, disciplined data planning upfront.\n\nDevelopers: what lesson did your first MongoDB or Firebase application teach you about modeling data cleanly?\n\n#MongoDB #Firebase #WebDevelopment",
+    firstComment: "When using MongoDB or Firebase, how strictly do you validate document shapes before they enter your database?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-14T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-15 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_15_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel titled 'From Designer Mockup to Production React UI: 5 Checks Before Handover'.",
+    hookAlternative: "A static Figma mockup only shows the happy path. Half of real frontend engineering is designing the states missing from the artboard.",
+    carouselSlides: ["Slide 1: Cover \u2014 Turning UI/UX Mockups Into Production Web Interfaces", "Slide 2: Define interactive states designers rarely draw (loading, empty, error)", "Slide 3: Check typography scaling & long real-world text wrapping", "Slide 4: Verify mobile responsiveness beyond static Figma frames", "Slide 5: Audit keyboard focus and accessible contrast", "Slide 6: Keep designer feedback loops short with preview deploys"],
+    caption: "Collaborating closely with designers at Digital Creative Dev. and NimbleByte Global taught me one clear lesson:\n\nFigma files rarely show what happens when an API slows down, a list comes back empty, or a user enters three lines of text into a single-line card.\n\nBridging UI mockups to production web apps takes more than matching pixel spacing.\n\nIn this 6-slide guide, I mapped the exact five checks I walk through when translating designs into React and CSS:\n\u2022 Mapping missing loading, empty, and validation states early\n\u2022 Handling unpredictable copy lengths cleanly\n\u2022 Catching mobile spacing issues before final review\n\u2022 Sharing live preview links early so feedback happens quickly\n\nFrontend devs: what missing mockup detail do you always ask your designer about first?\n\n#UIDesign #FrontendEngineer #ReactJS",
+    firstComment: "How early do your frontend developers talk to UI designers about loading and error states?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-15T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-15 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_15_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / E-commerce Brands",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Practical e-commerce clarity tips perform cleanly as text-only updates.",
+    hookAlternative: "An online store rarely fails because of product quality. It loses buyers when shipping and checkout details feel uncertain.",
+    caption: "When businesses add E-commerce Solutions to their growth plans, they often focus heavily on product photos and discount banners.\n\nThose bring attention.\nWhat turns first-time browsers into paying customers is removing uncertainty at checkout.\n\nBuyers hesitate when three simple answers are missing:\n\n\u2022 Delivery timelines and realistic shipping costs\n\u2022 Clear product variants (size, quantity, availability) without hidden surprises\n\u2022 Fast human fallback support via WhatsApp if a payment hiccup happens\n\nEvery extra confusing step in mobile checkout creates an easy excuse for a busy shopper to abandon their cart.\n\nAt Veltrix Hub, building reliable online storefronts means designing for clarity and buyer confidence from the product card down to order confirmation.\n\nE-commerce founders: what small checkout tweak noticeably improved customer follow-through for your brand?\n\n#Ecommerce #CustomerExperience #WebSolutions",
+    firstComment: "Shop owners: what question do online customers ask most often right before completing payment?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-15T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-16 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_16_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Hiring Managers / Developers",
+    imageNeeded: true,
+    imageType: "CLEAN MENTORSHIP / DESK PHOTO",
+    imageRecommendation: "Attach an authentic photo from mentoring/reviewing code or annotating an interface structure on a screen/notebook.",
+    hookAlternative: "If you cannot explain how a React feature works in plain English, you probably don\u2019t understand it deeply yet.",
+    caption: "Supporting students during practical sessions at SQi College of ICT challenged my own communication habits more than writing code ever did.\n\nOn an engineering team, throwing jargon around makes it sound like you know plenty.\nIn front of a student stuck on an asynchronous JavaScript bug, jargon gets you blank stares.\n\nTeaching forces clarity:\n\u2022 Breaking complex data flow into simple everyday steps\n\u2022 Showing why a bug happens rather than typing the fix for them\n\u2022 Listening patiently to pinpoint where someone's mental model broke\n\nThose same habits carry directly into team code reviews and client consultations at Veltrix Hub.\nClear communication turns isolated coders into strong teammates.\n\nWhat technical topic took you the most practice to explain simply to junior devs or clients?\n\n#TechnicalCommunication #Mentorship #SoftwareEngineering",
+    firstComment: "Engineers: what technical concept did you only truly master after explaining it to someone else?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-16T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-16 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_16_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Recruiters",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise React form validation pattern works smoothly as pure scannable text.",
+    hookAlternative: "Validating forms only when the user hits submit creates unnecessary frustration on mobile.",
+    caption: "Forms look deceptively simple until real users interact with them.\n\nNothing frustrates mobile users faster than filling six fields, tapping submit, watching the page jump awkwardly, and seeing vague red borders with no explanation.\n\nThree practical patterns I apply across React forms:\n\n1. Validate cleanly after field blur and submit \u2014 avoid yelling \"invalid email\" after the user types the first two letters.\n2. Prevent accidental double submissions by disabling buttons cleanly while REST requests are in flight.\n3. Keep error copy specific and human (\"Enter a valid 11-digit phone number\" beats \"Invalid input\").\n\nSmooth form UX protects user patience on both internal dashboards and public lead forms.\n\nFrontend devs: what form UX detail do you always implement manually or check before shipping?\n\n#ReactJS #UXEngineering #JavaScript",
+    firstComment: "How do you balance helpful inline form validation without overwhelming users before they finish typing?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-16T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-17 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_17_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Engineers / Recruiters / Technical Leads",
+    imageNeeded: true,
+    imageType: "ARCHITECTURE DIAGRAM",
+    imageRecommendation: "Attach a clean diagram illustrating NUMACE Learning Platform's client/API separation for course outlines vs live schedule updates.",
+    hookAlternative: "Structuring course outlines alongside dynamic student schedules requires separating static curriculum from live state.",
+    caption: "While engineering workflows for Numace Coding Academy / NUMACE Learning Platform, one architectural distinction made everything cleaner to build:\n\nNot every piece of platform information changes at the same rhythm.\n\n\u2022 Detailed course outlines, module lessons, and curriculum structures remain relatively steady once tutors publish them.\n\u2022 Student enrollment status, live cohort schedules, and active learning workflows update continuously as people use the platform.\n\nBy separating static curriculum presentation cleanly from authenticated dynamic schedule endpoints, the React frontend avoided redundant re-fetching, kept state predictable, and stayed responsive across slower connections.\n\nPairing modular React.js components with structured REST API contracts keeps educational software dependable as course libraries expand.\n\nWhen building multi-view dashboards, how do you separate slow-changing content from active user workflows?\n\n#SystemDesign #ReactJS #WebDevelopment",
+    firstComment: "How do you prevent client dashboards from making redundant calls for data that barely changes during a session?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-17T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-17 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_17_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Founders / Nigerian SMEs",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Grounded perspective on combining branding, legal registration (CAC), and web trust resonates best as clean text.",
+    hookAlternative: "A clean logo alone doesn\u2019t turn visitors into confident buyers. Brand trust happens when every touchpoint matches.",
+    caption: "In our consultation sessions at Veltrix Hub, many new founders arrive thinking Branding just means ordering a quick logo.\n\nThen they launch with inconsistent colors on social media, an unregistered business name, and a slow landing page \u2014 and wonder why larger prospects hesitate.\n\nTrust compounds when foundational signals align:\n\n\u2022 Proper CAC business registration giving institutional legitimacy\n\u2022 Consistent visual identity across your site and customer profiles\n\u2022 A dependable, mobile-friendly website explaining your exact offer cleanly\n\nThat combination is why Veltrix Hub pairs digital development with Branding, Business Consultation, and CAC Registration \u2014 because technology works best on top of a credible business structure.\n\nEntrepreneurs: what gave your business the strongest boost in early client trust?\n\n#Branding #NigeriaBusiness #Entrepreneurship",
+    firstComment: "Founders: which touchpoint upgraded customer confidence in your business the fastest once you fixed it?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-17T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-18 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_18_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: true,
+    imageType: "CODE SNIPPET CARD",
+    imageRecommendation: "Attach a clean Ray.so code card showing JavaScript ES6+ object destructuring & optional chaining preventing undefined runtime crashes.",
+    hookAlternative: "Most 'Cannot read properties of undefined' errors aren\u2019t mysterious. They happen when we trust optional nested data.",
+    caption: "The most common JavaScript runtime error inside frontend interfaces remains surprisingly ordinary:\nTrying to read a nested property before confirming the parent object actually arrived.\n\nEven experienced engineers hit this when an external REST API omits an optional object on specific user records.\n\nCombining modern ES6+ patterns with TypeScript keeps component rendering safe and readable:\n\u2022 Type optional API response fields honestly instead of silencing warnings with `any`.\n\u2022 Supply clear fallback defaults (`??`) for missing labels, counters, and optional arrays.\n\u2022 Guard array mapping and text formatting cleanly at component boundaries before rendering JSX.\n\nDefensive JavaScript prevents frustrating blank screens whenever real data behaves unexpectedly.\n\nEngineers: what small TypeScript or ESLint rule catches the most runtime surprises across your codebase?\n\n#JavaScript #TypeScript #FrontendDevelopment",
+    firstComment: "Do you handle fallback defaults right where API data enters your frontend, or directly inside JSX rendering?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-18T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-18 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_18_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Founders / Recruiters",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise reflection on handling client feedback calmly reads well in text format.",
+    hookAlternative: "Client feedback feels frustrating only until you realize they are pointing directly at what users will struggle with.",
+    caption: "Early in web development, receiving a long list of layout revisions feels discouraging \u2014 especially right after hours adjusting Tailwind CSS spacing.\n\nDelivering business solutions at Veltrix Hub and iterating across product teams reshaped how I listen to stakeholder feedback.\n\nNon-technical founders rarely critique internal React folder structure or technical trade-offs.\nWhen a business owner says \"this section feels confusing,\" they are giving you an early preview of how real customers will react on launch day.\n\nNow I group feedback calmly into two buckets:\n\u2022 Clear usability confusion (fix immediately before visitors see it)\n\u2022 Subjective visual preference (explain the UX reasoning clearly and align on user outcomes)\n\nListening closely without ego turns tense review sessions into stronger products.\n\nDevelopers and designers: what mindset shift made stakeholder feedback easier to work through?\n\n#ProductDesign #ClientWork #SoftwareEngineering",
+    firstComment: "How do you keep feedback cycles structured so client revisions improve usability instead of spinning endlessly?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-18T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-19 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_19_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Technical Leads",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Direct take on keeping React component folders intuitive works great as plain text.",
+    hookAlternative: "A messy project folder slows down onboarding faster than unfamiliar syntax ever does.",
+    caption: "Whenever joining an existing React codebase, the first clue to long-term maintainability is folder predictability.\n\nSorting every file strictly inside giant generic `components/`, `hooks/`, and `utils/` folders looks neat in week one.\nOnce an application grows past twenty screens, tracing which helper belongs to checkout, scheduling, or user onboarding becomes slow work.\n\nGrouping source files around product features improves daily navigation immediately:\n\u2022 UI views, feature hooks, API service calls, and TypeScript interfaces stay close together.\n\u2022 Onboarding new team members gets faster because folders mirror actual product workflows.\n\u2022 Updating or removing an old capability rarely leaves unused files scattered across five directories.\n\nClear organization helps teammates navigate your repository confidently before opening documentation.\n\nHow does your engineering team organize growing React and TypeScript projects?\n\n#ReactJS #SoftwareArchitecture #CleanCode",
+    firstComment: "Do you organize React codebases strictly by technical type or group files by business feature?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-19T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-19 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_19_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "SME Owners / Founders",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel titled 'Preparing Before You Hire a Web Developer: What Every Founder Should Gather First'.",
+    hookAlternative: "Half of website project delays happen before any developer writes code \u2014 because core business offers aren\u2019t clarified upfront.",
+    carouselSlides: ["Slide 1: Cover \u2014 5 Things to Prepare Before Starting Your Website Project", "Slide 2: Define the #1 customer action you want on the homepage", "Slide 3: List your core services or products clearly in plain words", "Slide 4: Gather real team/work photos (avoid generic stock photos)", "Slide 5: Confirm official WhatsApp, email, and business details", "Slide 6: Plan ongoing maintenance & updates post-launch"],
+    caption: "When business owners ask why custom website projects sometimes pause mid-build, the slowdown is rarely coding speed.\nIt is almost always missing clarity upfront on what the business actually wants visitors to understand and do.\n\nBefore kicking off design and development at Veltrix Hub, we guide founders through five practical preparation steps mapped inside this 6-slide checklist:\n\n1. Pick the single primary customer action (WhatsApp inquiry, consultation booking, or product order).\n2. Outline core services or offerings in plain language customers immediately recognize.\n3. Gather authentic brand photos instead of relying solely on generic internet pictures.\n4. Confirm official contact details and WhatsApp numbers someone actively responds to daily.\n\nPreparing those answers early turns website projects from drawn-out revisions into smooth, dependable launches.\n\nFounders: which step feels hardest when summarizing your business on one clear page?\n\n#WebDesign #Founders #BusinessConsultation",
+    firstComment: "Founders who have built a website before: what part of gathering content took you longest?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-19T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-20 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_20_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Engineers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise technical breakdown of Node.js middleware and clean REST responses works neatly as text.",
+    hookAlternative: "A single shared error-handling middleware in Express.js prevents twenty inconsistent try-catch blocks across controllers.",
+    caption: "Building endpoints for the NimbleBash API underscored how much cleaner backend routing becomes when error shapes stay predictable.\n\nAnyone who has integrated messy REST APIs on the frontend knows the pain:\nOne route returns `{ error: 'Not found' }`, another returns a plain string, and a third crashes with raw HTML.\n\nCentralizing validation and error handling inside Node.js and Express.js middleware solves that for frontend teams immediately:\n\n\u2022 Every failure returns a uniform JSON contract with clear status codes.\n\u2022 Frontend services read `error.message` reliably across every screen.\n\u2022 Postman endpoint collections become clear living references for integration.\n\nClean backend architecture is one of the best gifts you can give a Frontend Engineer.\n\nDevelopers: what is your favorite small API design convention that saves frontend integration headaches?\n\n#NodeJS #ExpressJS #APIDesign",
+    firstComment: "Backend and full-stack devs: what standard JSON error shape do you love consuming in React?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-20T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-20 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_20_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Developers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Honest engineering debugging discussion generates thoughtful developer comments without graphics.",
+    hookAlternative: "The best debugging skill isn\u2019t memorizing console tricks. It\u2019s reproducing a bug consistently before touching any code.",
+    caption: "Across roles from Digital Creative Dev. to NimbleByte Global, resolving stubborn frontend issues taught me one strict rule:\n\nNever claim a bug is fixed if you never figured out how to trigger it reliably first.\n\nWhen an interface behaves unpredictably, rushing to edit code hides the symptom without proving the cause.\n\nA repeatable 4-step debugging loop:\n1. Trigger the bug cleanly twice in a row.\n2. Check Network tab vs local React state to narrow down where truth diverged.\n3. Inspect edge inputs (empty states, slow mobile networks, fast repeated clicks).\n4. Verify the fix breaks nothing nearby on different screen widths.\n\nCalm reproduction turns confusing production issues into straightforward puzzles.\n\nEngineers: what is the hardest frontend bug you ever tracked down once you finally reproduced it?\n\n#Debugging #FrontendDeveloper #SoftwareEngineering",
+    firstComment: "What step in your debugging workflow saves you from chasing false leads the fastest?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-20T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-21 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_21_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Founders / Service Businesses",
+    imageNeeded: true,
+    imageType: "WEBSITE AUDIT SCREENSHOT",
+    imageRecommendation: "Attach a clean mobile screenshot comparing a clear hero headline + instant quote action vs text-heavy desktop-shrunk banner.",
+    hookAlternative: "Your customer is likely checking your business website on a smartphone while commuting or comparing two quotes.",
+    caption: "Across Nigerian and international service markets, mobile phones are the primary screen your clients use first.\n\nYet many company websites still feel built exclusively around 24-inch office monitors:\n\n\u2022 Tiny clickable text links packed close together\n\u2022 Multi-megabyte banner photos stalling mobile loads\n\u2022 Phone numbers typed inside images where customers cannot even tap to dial or copy\n\nDesigning mobile-first is not an aesthetic trend.\nIt ensures someone comparing your services on a 3G connection gets clear information, fast loading, and an immediate tap-to-WhatsApp option without pinching their screen.\n\nIf mobile visitors struggle to reach you in under 10 seconds, they rarely switch to a laptop later \u2014 they move on.\n\nWhat mobile frustration drives you away from a website fastest as a customer?\n\n#MobileFirst #UXDesign #BusinessGrowth",
+    firstComment: "Business owners: when did you last walk through your own website on mobile data instead of office WiFi?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-21T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-21 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_21_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Developers / Tech Leads",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise mentoring reflection on reading official docs reads authentically as text.",
+    hookAlternative: "Teaching learners to navigate official docs instead of random blog snippets accelerates their independence overnight.",
+    caption: "A pattern I pushed hard while assisting students at SQi College of ICT:\nOpen the official React or MDN documentation before clicking the third random tutorial link.\n\nVideo clips show one author's quick workaround, often written two versions ago.\nOfficial docs teach how the tool actually works, why an option exists, and what edge cases will break it.\n\nLearning to skim documentation calmly is a force multiplier because:\n\u2022 You stop fearing unfamiliar libraries on new job teams.\n\u2022 You verify syntax accurately in seconds.\n\u2022 You debug root behavior rather than pasting code blindly.\n\nFrameworks keep evolving; knowing how to read docs well stays useful permanently.\n\nDevelopers: what helped you become comfortable reading technical documentation early in your career?\n\n#SoftwareDevelopment #TechEducation #FrontendDeveloper",
+    firstComment: "Which technology's official documentation impressed you most when you were learning it?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-21T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-22 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_22_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Recruiters / Hiring Managers / Engineers",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel: 'Clean React Pull Requests: 5 Things Senior Reviewers Look For Immediately'.",
+    hookAlternative: "Strong Pull Requests are rarely just about syntax. They make it easy for busy teammates to review safely in five minutes.",
+    carouselSlides: ["Slide 1: Cover \u2014 How Frontend Engineers Make Code Reviews Effortless", "Slide 2: Keep PR scope focused on one clear feature or bug fix", "Slide 3: Explain the 'Why' in a 3-line summary before sharing", "Slide 4: Handle loading, empty, and error UI paths cleanly", "Slide 5: Include mobile + desktop screenshots or Loom walkthrough", "Slide 6: Self-review diff to remove dead code & test logs"],
+    caption: "In remote software teams, your Pull Request is often how teammates experience working with you every day.\n\nAcross Git workflows at Expansion Cyber Technologies and collaborative React builds, I noticed clear habits that turn awkward code reviews into smooth approvals.\n\nIn this 6-slide checklist, here is what I inspect before opening a PR:\n\n\u2022 Keep changes scoped cleanly instead of mixing unrelated cleanups with core logic.\n\u2022 Summarize the problem solved and edge cases tested.\n\u2022 Verify TypeScript builds cleanly with zero ignored errors.\n\u2022 Add quick screenshots or screen captures when changing UI layouts.\n\nWriting clear PRs builds trust across distributed teams faster than almost any technical trick.\n\nEngineers: what makes reviewing a teammate's frontend PR genuinely enjoyable for you?\n\n#CodeReview #GitHub #RemoteEngineering",
+    firstComment: "Tech leads: what single addition to a Pull Request description immediately wins you over during reviews?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-22T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-22 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_22_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Founders / Engineers / Recruiters",
+    imageNeeded: true,
+    imageType: "PROJECT SCREENSHOT",
+    imageRecommendation: "Attach a clean screenshot of Kayode's personal portfolio or TeePearl Event Services desktop/mobile view showing clear hierarchy and fast call-to-action layout.",
+    hookAlternative: "A developer portfolio shouldn\u2019t just prove you know React. It should show visitors quickly what problems you solve.",
+    caption: "When structuring my personal portfolio alongside Veltrix Hub projects, I wanted visitors \u2014 whether technical hiring managers or SME business owners \u2014 to find real proof without hunting.\n\nToo many developer portfolios hide core projects behind heavy motion effects that lag on everyday phones.\n\nInstead, I structured the layout around clear, honest verification:\n\n\u2022 Primary roles (Frontend Engineer / React Developer) and verified tech stack surfaced cleanly upfront\n\u2022 Live production builds clearly separated from showcase/concept industry interfaces\n\u2022 Brief explanations of what problem each system addressed (student/tutor auth, multi-service event redesigns, structured REST routing)\n\u2022 Responsive performance across mobile data and desktop views\n\nStraightforward layout respects a busy recruiter scanning engineering readiness as well as a founder evaluating reliability.\n\nEngineers and recruiters: what makes a developer portfolio trustworthy at first glance?\n\n#FrontendDeveloper #TechPortfolio #WebDevelopment",
+    firstComment: "Recruiters: when opening a developer's portfolio for the first time, what do you look for in the first 20 seconds?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-22T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-23 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_23_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise React useEffect lifecycle insight gets high developer saves in text-only format.",
+    hookAlternative: "Half the tricky React infinite-loop bugs I\u2019ve fixed came from synchronizing derived values inside useEffect.",
+    caption: "Whenever a React screen renders twice unexpectedly or triggers duplicate network calls, checking `useEffect` dependencies is usually where I start.\n\nVery often, `useEffect` gets used for calculations that don't actually need side-effect synchronization:\n\u2022 Joining formatted display strings from props\n\u2022 Filtering a local array whenever a search input changes\n\u2022 Computing summary counts directly from existing component state\n\nMirroring derived data into separate `useState` inside `useEffect` forces an extra render cycle with stale values before updating cleanly.\n\nComputing derived values directly during render:\n\u2022 Removes redundant state synchronization bugs\n\u2022 Makes data flow much easier to trace during debugging\n\u2022 Reserves `useEffect` strictly for real external effects like APIs or subscriptions\n\nEngineers: what simple React refactor cleaned up your component behavior most noticeably?\n\n#ReactJS #JavaScript #FrontendEngineering",
+    firstComment: "What useEffect habit took you the longest to unlearn in modern React development?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-23T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-23 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_23_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Founders / Business Owners",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Direct founder discussion about turning website visitors into actual conversations performs strongly in text.",
+    hookAlternative: "Replacing a broken contact form with a clean WhatsApp inquiry flow immediately rescues inquiries many businesses miss.",
+    caption: "Across SME builds in Nigeria, one user behavior shows up over and over:\nCustomers hesitate to spend four minutes typing into generic web contact forms that never reply.\n\nWhen someone submits a form and sees nothing happen \u2014 or wonders if anyone reads that email inbox \u2014 trust drops immediately.\n\nCompare that with pairing clear website service sections alongside intentional WhatsApp quote flows:\n\u2022 The website handles education, credibility, and service scope transparently.\n\u2022 Pressing \"Request Quote\" opens a structured WhatsApp message pre-labeled with the exact service they viewed.\n\u2022 Your sales team responds immediately with full context.\n\nDesigning around how real customers already communicate turns passive web traffic into real conversations.\n\nFounders: which contact option closes inquiries fastest for your team?\n\n#CustomerExperience #SmallBusiness #VeltrixHub",
+    firstComment: "Business owners: do your clients prefer filling long inquiry forms or starting directly with WhatsApp?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-23T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-24 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_24_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Practical URL-state / authentication workflow takeaway fits clean plain-text structure.",
+    hookAlternative: "Auth persistence fails subtly when refreshing the browser logs users out even with a valid session.",
+    caption: "Handling authentication cleanly across React apps requires paying close attention to what happens during those first 300 milliseconds after a browser refresh.\n\nIf your app checks token validity asynchronously after first mount, unguarded routes either flash protected screens briefly or bounce logged-in users back to login prematurely.\n\nWorking on role workflows like the NUMACE Learning Platform reinforced three simple habits:\n\n1. Keep an explicit `isInitializingAuth` state so route guards wait calmly before redirecting.\n2. Clear expired tokens gracefully when APIs return 401 instead of looping failed requests.\n3. Never expose privileged data or admin endpoints behind frontend UI hiding alone \u2014 always verify permissions server-side.\n\nClean auth guards feel invisible when done right.\n\nEngineers: what authentication edge case surprised you during a React or Node.js build?\n\n#Authentication #ReactJS #WebSecurity",
+    firstComment: "How do you cleanly protect private React routes during initial auth verification without flashing protected layouts?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-24T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-24 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_24_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Founders / Recruiters / Peers",
+    imageNeeded: true,
+    imageType: "AUTHENTIC FOUNDER PHOTO",
+    imageRecommendation: "Attach a genuine, warm portrait or desk photo of Kayode reflecting on steady progress from Osogbo across engineering and Veltrix Hub.",
+    hookAlternative: "Building a serious engineering career from Osogbo proves location matters far less than consistent execution.",
+    caption: "Building a serious software engineering career out of Osogbo in Osun State while collaborating across Nigeria and positioning for international remote teams reinforces one steady lesson:\n\nDependability travels cleanly across any time zone.\n\nRemote engineering managers and startup founders rarely ask how close your desk sits to their office.\nWhat earns long-term trust is consistent day-to-day execution:\n\u2022 Flagging technical blockers clearly before sprint deadlines slip\n\u2022 Writing clean React.js, TypeScript, and Node.js code teammates maintain easily\n\u2022 Verifying mobile responsiveness and REST API error states carefully before marking tasks complete\n\nAcross Veltrix Hub, NimbleByte Global, Expansion Cyber Technologies, and SQi College of ICT, steady delivery speaks louder than location.\n\nWhere are you building or collaborating from today?\n\n#RemoteWork #NigeriaTech #FrontendEngineer",
+    firstComment: "Remote engineers outside major capital tech hubs: what has helped you connect most effectively with global teams?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-24T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-25 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_25_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Developers / Engineering Managers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise reflection on pairing and asking clear questions reads cleanly in text.",
+    hookAlternative: "How a developer asks for help says almost everything about how ready they are for a real engineering team.",
+    caption: "One practical habit I coached coding students on at SQi College of ICT wasn't syntax \u2014 it was how to ask technical questions effectively.\n\n\"My React code is broken, please help\" forces everyone into guessing games.\n\nWhen learners switch to a three-line summary instead:\n1. What I expected to happen.\n2. What error or behavior actually happened instead.\n3. What two steps I already tested to narrow it down.\n\nOften, just writing those three lines reveals the fix before anyone even replies.\nAnd when they still need a second pair of eyes on GitHub or Slack, senior engineers can help in two minutes instead of twenty.\n\nStrong async communication makes remote engineering teams move calmly.\n\nDevelopers: do you encourage teammates to rubber-duck problems with a template like this?\n\n#Teamwork #RemoteEngineering #DeveloperHabits",
+    firstComment: "Tech leads: what information do you appreciate seeing right away when a teammate asks for debugging help?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-25T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-25 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_25_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Business Owners / Recruiters / Engineers",
+    imageNeeded: true,
+    imageType: "SHOWCASE INTERFACE SCREENSHOT",
+    imageRecommendation: "Attach a clean mobile/desktop UI screenshot of Veltrixtech Construction concept showcase demonstrating clear trust navigation and quote CTA.",
+    hookAlternative: "High-trust industries like construction and home services need structured proof on their websites, not loud visual clutter.",
+    caption: "When prototyping the Veltrixtech Construction showcase web interface, the real UX challenge was translating an offline, high-trust trade into a calm, dependable digital layout.\n\nUnlike quick retail purchases, construction and contracting projects require careful evaluation before anyone books an initial call.\nLoud animations or disorganized pages actively reduce buyer confidence across contracting, painting, and plumbing businesses.\n\nOur showcase interface focused deliberately on three functional layout decisions:\n\n\u2022 Distinct service categories clearly separated so project leads spot relevant capabilities quickly\n\u2022 Straightforward process sections walking prospects from initial inspection to project quote\n\u2022 Direct, uncluttered quote and contact flows tested cleanly on mobile screens\n\nBuilding realistic industry prototypes sharpens design instincts well ahead of live commercial builds.\n\nBusiness owners: when evaluating a contractor online, what detail gives you immediate confidence?\n\n#WebDesign #UXStrategy #ConstructionTech",
+    firstComment: "Founders in traditional trades: what helps prospects feel safest requesting a quote from your business online?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-25T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-26 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_26_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Technical Leads",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel titled 'Frontend Pre-Launch Checklist: 6 Details Users Notice Immediately'.",
+    hookAlternative: "Users rarely forgive a sluggish, broken form just because your folder structure looked tidy inside GitHub.",
+    carouselSlides: ["Slide 1: Cover \u2014 6 Frontend Checks Before Hitting Deploy", "Slide 2: Loading, empty, and API error fallbacks tested", "Slide 3: Mobile widths, touch buttons, and long text wrapping checked", "Slide 4: Uncompressed images converted & assets optimized", "Slide 5: Semantic HTML tags & keyboard Tab flow verified", "Slide 6: Production env vars, CORS, and routing rules confirmed"],
+    caption: "Finishing a feature locally is only step one.\nBefore marking any build ready across Veltrix Hub or team sprints, running through a quiet pre-launch checklist prevents embarrassing post-deploy surprises.\n\nI turned the 6 checks I rely on most into a compact PDF carousel:\n\n1. Test every API error, timeout, and empty state.\n2. Inspect mobile layouts with long real text strings.\n3. Trim oversized images so pages open crisply on mobile data.\n4. Check semantic HTML `<button>` / link structure and keyboard Tab flow.\n5. Verify environment variables and production URLs on AWS or Vercel.\n\nSwipe through and save this for your next deployment day.\n\nEngineers: which check on this list caught a sneaky bug for you right before going live?\n\n#FrontendEngineering #WebChecklist #ReactJS",
+    firstComment: "What final check stays on your personal checklist right before sending a deploy link to a client or QA?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-26T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-26 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_26_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "BUSINESS TECHNOLOGY & WEBSITE INSIGHTS",
+    carePillars: "Business Owners / Founders",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Concise business consultation advice about clarity over bells and whistles reads crisply in plain text.",
+    hookAlternative: "Adding ten extra widgets to your business website rarely increases sales. Usually it distracts buyers from the one action that matters.",
+    caption: "During business consultations at Veltrix Hub, owners sometimes bring long wishlists of website extras: pop-ups, auto-playing background sliders, chat bubbles fighting WhatsApp buttons, and crowded sidebars.\n\nMore features feel like more value \u2014 until a real customer tries reading on a phone.\n\nWhen three widgets compete for attention at the same time, prospects close the tab rather than deciding where to tap.\n\nSimpler business sites outperform cluttered ones because every element earns its place:\n\u2022 Clear statement of who you help\n\u2022 Focused list of core offerings or products\n\u2022 Clean branding and one unmistakable way to start an inquiry\n\nGood business consultation removes friction before design ever begins.\n\nBusiness owners: have you ever simplified your website and watched customer clarity improve right away?\n\n#BusinessConsultation #WebDesign #UX",
+    firstComment: "Founders: if you had to simplify your homepage down to just three sections, which three actually win clients?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-26T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-27 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_27_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "PRACTICAL FRONTEND & SOFTWARE ENGINEERING",
+    carePillars: "Engineers / Hiring Managers",
+    imageNeeded: true,
+    imageType: "ARCHITECTURE / WORKFLOW DIAGRAM",
+    imageRecommendation: "Attach a simple diagram contrasting Tightly Coupled React Components (fetching directly everywhere) vs Clean API Client + Typed Hooks.",
+    hookAlternative: "Scattering raw fetch calls inside twenty UI components turns one small API update into an afternoon hunt.",
+    caption: "When a React application starts small, dropping a raw `fetch()` call straight inside a page component feels harmless and quick.\n\nOnce authentication headers, API base URLs, TypeScript response shapes, and error formatting repeat across fifteen views, scattered network logic turns into fragile maintenance debt.\n\nCreating a clean boundary around REST API integration pays back quickly:\n\n\u2022 A single API service layer attaches auth tokens and handles HTTP errors consistently across every screen.\n\u2022 UI components receive predictable TypeScript domain models without worrying about raw endpoint URLs.\n\u2022 Updating an Express.js route path or response field later requires touching one file instead of hunting through fifteen components.\n\nClear separation keeps frontend features calm to modify under tight shipping deadlines.\n\nEngineers: do you organize REST endpoints inside custom React hooks or plain TypeScript service functions?\n\n#ReactJS #TypeScript #SoftwareArchitecture",
+    firstComment: "How does your frontend team organize REST API calls cleanly across growing React TypeScript codebases?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-27T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-27 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_27_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'TEXT_ONLY',
+    topicBadge: "LESSONS FROM TEACHING & MENTORING",
+    carePillars: "Recruiters / Tech Leads / Developers",
+    imageNeeded: false,
+    imageType: "TEXT ONLY (No Image Needed)",
+    imageRecommendation: "No image needed. Honest perspective on helping beginners ship complete small projects reads cleanly in text.",
+    hookAlternative: "One finished, modest project deployed live teaches beginners more than five half-built ambitious ideas sitting on localhost.",
+    caption: "Helping coding students scope projects at SQi College of ICT highlighted a common pattern:\n\nLearners often start trying to build an entire enterprise marketplace in week four, hit authentication or API walls, and abandon the repo half-done.\n\nFinishing and deploying a focused scope builds far stronger engineering instincts:\n\u2022 Connecting one clean UI form through a REST endpoint to MongoDB or Firebase\n\u2022 Fixing real mobile layout breaks instead of skipping responsiveness\n\u2022 Pushing a live deployment to Vercel and verifying every state works\n\nCompletion builds judgment.\nOnce you finish one solid web app end-to-end, scaling up to multi-feature platforms becomes clear and repeatable.\n\nHiring managers: how do you evaluate a finished, smaller real-world project vs huge unfinished repos?\n\n#DeveloperGrowth #Mentorship #WebDevelopment",
+    firstComment: "What small project first taught you how much happens between coding locally and deploying a live link?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-27T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-28 MORNING LINKEDIN ---
+  {
+    id: 'sched_2026_12_28_li_am',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'MORNING',
+    formatType: 'PICTURE',
+    topicBadge: "REAL-WORLD PROJECT BREAKDOWNS",
+    carePillars: "Recruiters / Engineers / Founders",
+    imageNeeded: true,
+    imageType: "6-SLIDE CAROUSEL PDF",
+    imageRecommendation: "Attach a 6-slide PDF carousel recapping architectural & UX principles applied across NUMACE, TeePearl, NimbleBash API, and Veltrix Hub interfaces.",
+    hookAlternative: "Frameworks change fast. What stays valuable across every build is matching architecture and UI directly to the human problem.",
+    carouselSlides: ["Slide 1: Cover \u2014 Engineering Judgment Across 4 Real Builds", "Slide 2: NUMACE Learning Platform \u2014 Auth roles & cloud file flows", "Slide 3: TeePearl Event Services \u2014 Service clarity & WhatsApp routing", "Slide 4: NimbleBash API \u2014 Clean Express routing & predictable errors", "Slide 5: Veltrix Hub Showcases \u2014 Local service conversion structure", "Slide 6: Common thread: Simple software solving clear user bottlenecks"],
+    caption: "Across projects spanning education platforms, local service business websites, and structured backend APIs, one lesson stays consistent:\n\nGood engineering is rarely about picking the flashiest tool.\nIt is about making sensible trade-offs for the people using the software.\n\nIn this 6-slide wrap-up, I summarized key engineering decisions from four verified builds:\n\u2022 NUMACE Learning Platform: separating tutor/student auth workflows cleanly\n\u2022 TeePearl Event Services: organizing multi-service packages for fast mobile quote inquiries\n\u2022 NimbleBash API: structured Node.js/Express routing and consistent REST contracts\n\u2022 Service showcase interfaces: straightforward quote and navigation paths\n\nEvery layer \u2014 frontend UI, TypeScript contracts, and deployment \u2014 exists to serve clarity.\n\nEngineers and founders: what kind of technical breakdown would you like to see next?\n\n#SoftwareEngineering #ReactJS #ProjectBreakdown",
+    firstComment: "Which type of breakdown helps you most on LinkedIn: frontend React patterns, backend API contracts, or business UX decisions?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-28T08:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // --- 2026-12-28 EVENING LINKEDIN ---
+  {
+    id: 'sched_2026_12_28_li_pm',
+    socialPageId: 'AgbajeAbiodunKayode',
+    channel: 'LINKEDIN',
+    slotType: 'EVENING',
+    formatType: 'PICTURE',
+    topicBadge: "BUILDING VELTRIX HUB & CAREER REFLECTIONS",
+    carePillars: "Recruiters / Hiring Managers / Founders",
+    imageNeeded: true,
+    imageType: "AUTHENTIC FOUNDER PORTRAIT",
+    imageRecommendation: "Attach a clean, approachable portrait photo of Kayode (professional smart-casual look, warm natural lighting) wrapping up the 28-day series.",
+    hookAlternative: "28 days of writing honestly about React, TypeScript, and practical business websites reinforced what I build toward.",
+    caption: "Wrapping up 28 days of sharing real engineering notes and digital solutions thoughts here on LinkedIn.\n\nWriting consistently about React, TypeScript, REST APIs, teaching at SQi College of ICT, and building Veltrix Hub clarified how these threads belong together:\n\n\u2022 As a Frontend & Software Engineer, I care deeply about resilient TypeScript interfaces, clean component boundaries, mobile performance, and calm team collaboration.\n\u2022 As Founder of Veltrix Hub, I care deeply about helping businesses turn confusing digital pages into credible, dependable storefronts and e-commerce solutions.\n\nThank you to everyone who shared thoughtful replies and engineering lessons across these four weeks.\nWhether you are hiring a Frontend / React Engineer (locally or international remote) or rethinking your company's web presence, let's stay connected.\n\nWhat topic from this past month resonated most with your work right now?\n\n#FrontendEngineer #ReactDeveloper #VeltrixHub",
+    firstComment: "For fellow Frontend Engineers and business founders following along: what topic should we dig deeper into next month?",
+    mediaUrls: [],
+    scheduledFor: '2026-12-28T18:00:00.000Z',
+    status: 'SCHEDULED',
+    page: { pageName: 'Agbaje Abiodun Kayode (LinkedIn)', pageId: 'AgbajeAbiodunKayode' }
+  },
+  // === END LINKEDIN SCHEDULED POSTS ===
 ];
 
 const INITIAL_HISTORICAL_PUBLISHED: PublishedPost[] = [];
@@ -2233,12 +3376,12 @@ function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
 
 export const ContentCalendarPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'calendar' | 'timeline'>('calendar');
-  const [currentDate, setCurrentDate] = useState(new Date(2026, 10, 14)); // November 2026
+  const [currentDate, setCurrentDate] = useState(() => new Date());
 
-  // Cache key v15 (strictly real posts, deduplicated, zero dummy data)
+  // Cache key v26 (includes Facebook, X Twitter, and LinkedIn schedule)
   const [scheduledPosts, setScheduledPosts] = useState<ScheduledPost[]>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('veltrix_scheduled_posts_v25');
+      const saved = localStorage.getItem('veltrix_scheduled_posts_v26');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
@@ -2255,7 +3398,7 @@ export const ContentCalendarPage: React.FC = () => {
 
   const [publishedPosts, setPublishedPosts] = useState<PublishedPost[]>(() => {
     if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('veltrix_published_posts_v25');
+      const saved = localStorage.getItem('veltrix_published_posts_v26');
       if (saved) {
         try {
           const parsed = JSON.parse(saved);
@@ -2277,16 +3420,13 @@ export const ContentCalendarPage: React.FC = () => {
 
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'SCHEDULED' | 'PUBLISHED'>('ALL');
-  const [platformFilter, setPlatformFilter] = useState<'FACEBOOK' | 'TWITTER'>('FACEBOOK');
+  const [platformFilter, setPlatformFilter] = useState<'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('LINKEDIN');
 
   // Selected Day View Modal (for desktop grid inspection)
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
 
-  // Active day for Mobile Daily Calendar view (displays strictly for the day on mobile)
-  const [mobileDay, setMobileDay] = useState<number>(() => {
-    const today = new Date();
-    return today.getMonth() === 10 && today.getFullYear() === 2026 ? today.getDate() : 16;
-  });
+  // Active day for Mobile Daily Calendar view (defaults to today)
+  const [mobileDay, setMobileDay] = useState<number>(() => new Date().getDate());
 
   // Calendar Layout Mode: 'daily' (default on all devices to avoid confusion) vs 'month'
   const [calendarLayout, setCalendarLayout] = useState<'daily' | 'month'>('daily');
@@ -2296,7 +3436,7 @@ export const ContentCalendarPage: React.FC = () => {
 
   // Schedule Post Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedChannel, setSelectedChannel] = useState<'FACEBOOK' | 'TWITTER'>('TWITTER');
+  const [selectedChannel, setSelectedChannel] = useState<'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('LINKEDIN');
   const [newCaption, setNewCaption] = useState('');
   const [newDate, setNewDate] = useState('');
   const [newMediaUrl, setNewMediaUrl] = useState('');
@@ -2429,7 +3569,7 @@ export const ContentCalendarPage: React.FC = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('veltrix_scheduled_posts_v25', JSON.stringify(scheduledPosts));
+        localStorage.setItem('veltrix_scheduled_posts_v26', JSON.stringify(scheduledPosts));
       } catch (err) {
         console.warn('Storage quota exceeded, preserving in-memory state:', err);
       }
@@ -2439,7 +3579,7 @@ export const ContentCalendarPage: React.FC = () => {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem('veltrix_published_posts_v25', JSON.stringify(publishedPosts));
+        localStorage.setItem('veltrix_published_posts_v26', JSON.stringify(publishedPosts));
       } catch (err) {
         console.warn('Storage quota exceeded, preserving in-memory state:', err);
       }
@@ -2461,17 +3601,30 @@ export const ContentCalendarPage: React.FC = () => {
         if (data.data.scheduledPosts && data.data.scheduledPosts.length > 0) {
           const cache = getStoredFlyersCache();
           const mappedScheduled: ScheduledPost[] = data.data.scheduledPosts.map((p: any) => {
-            const isTwitter =
-              p.channel === 'TWITTER' ||
-              p.page?.pageId === 'AbiodunBuilds' ||
-              p.socialPageId === 'AbiodunBuilds' ||
-              p.caption?.includes('@AbiodunBuilds') ||
-              p.caption?.includes('#ReactJS');
+            const isLinkedIn =
+              p.channel === 'LINKEDIN' ||
+              p.page?.pageId === 'AgbajeAbiodunKayode' ||
+              p.socialPageId === 'AgbajeAbiodunKayode' ||
+              p.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
+              p.page?.pageName?.includes('LinkedIn');
 
-            const channel: 'TWITTER' | 'FACEBOOK' = isTwitter ? 'TWITTER' : 'FACEBOOK';
+            const isTwitter =
+              !isLinkedIn &&
+              (p.channel === 'TWITTER' ||
+                p.page?.pageId === 'AbiodunBuilds' ||
+                p.socialPageId === 'AbiodunBuilds' ||
+                p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
+                p.caption?.includes('@AbiodunBuilds') ||
+                p.caption?.includes('#ReactJS'));
+
+            const channel: 'TWITTER' | 'FACEBOOK' | 'LINKEDIN' = isLinkedIn
+              ? 'LINKEDIN'
+              : isTwitter
+              ? 'TWITTER'
+              : 'FACEBOOK';
             const slotKey = getFlyerSlotKey(p.scheduledFor, channel);
 
-            // Match with curated post by time or ID to preserve rich C.A.R.E. metadata & format
+            // Match with curated post by time or ID to preserve rich metadata & image tips
             const curated = INITIAL_CURATED_SCHEDULED.find((cur) => {
               if (cur.id === p.id) return true;
               const pTime = new Date(p.scheduledFor).getTime();
@@ -2498,7 +3651,9 @@ export const ContentCalendarPage: React.FC = () => {
 
             return {
               id: p.id,
-              socialPageId: p.socialPageId || (isTwitter ? 'AbiodunBuilds' : '153585724815630'),
+              socialPageId:
+                p.socialPageId ||
+                (isLinkedIn ? 'AgbajeAbiodunKayode' : isTwitter ? 'AbiodunBuilds' : '153585724815630'),
               caption: p.caption,
               mediaUrls: cleanMediaUrls.length > 0 ? cleanMediaUrls : (curated?.mediaUrls || []),
               scheduledFor: p.scheduledFor,
@@ -2508,11 +3663,23 @@ export const ContentCalendarPage: React.FC = () => {
               formatType: p.formatType || curated?.formatType,
               carePillars: p.carePillars || curated?.carePillars,
               firstComment: p.firstComment || curated?.firstComment,
+              imageNeeded: p.imageNeeded ?? curated?.imageNeeded,
+              imageType: p.imageType || curated?.imageType,
+              imageRecommendation: p.imageRecommendation || curated?.imageRecommendation,
+              hookAlternative: p.hookAlternative || curated?.hookAlternative,
+              carouselSlides: p.carouselSlides || curated?.carouselSlides,
               isManual: p.isManual ?? curated?.isManual,
-              topicBadge: p.topicBadge || curated?.topicBadge || (isTwitter ? 'Tech Insight' : 'Facebook Broadcast'),
+              topicBadge:
+                p.topicBadge ||
+                curated?.topicBadge ||
+                (isLinkedIn ? 'LinkedIn Authority' : isTwitter ? 'Tech Insight' : 'Facebook Broadcast'),
               page: p.page || {
-                pageName: isTwitter ? 'Abiodun Builds (@AbiodunBuilds)' : 'Veltrix Hub',
-                pageId: isTwitter ? 'AbiodunBuilds' : '153585724815630'
+                pageName: isLinkedIn
+                  ? 'Agbaje Abiodun Kayode (LinkedIn)'
+                  : isTwitter
+                  ? 'Abiodun Builds (@AbiodunBuilds)'
+                  : 'Veltrix Hub',
+                pageId: isLinkedIn ? 'AgbajeAbiodunKayode' : isTwitter ? 'AbiodunBuilds' : '153585724815630'
               }
             };
           });
@@ -2525,24 +3692,40 @@ export const ContentCalendarPage: React.FC = () => {
         }
         if (data.data.publishedPosts && data.data.publishedPosts.length > 0) {
           const mappedPublished: PublishedPost[] = data.data.publishedPosts.map((p: any) => {
+            const isLinkedIn =
+              p.channel === 'LINKEDIN' ||
+              p.page?.pageId === 'AgbajeAbiodunKayode' ||
+              p.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
+              p.pageName?.includes('LinkedIn');
             const isTwitter =
-              p.channel === 'TWITTER' ||
-              p.page?.pageId === 'AbiodunBuilds' ||
-              p.caption?.includes('AbiodunBuilds');
+              !isLinkedIn &&
+              (p.channel === 'TWITTER' ||
+                p.page?.pageId === 'AbiodunBuilds' ||
+                p.caption?.includes('AbiodunBuilds'));
             return {
               id: p.id,
               socialPageId: p.socialPageId,
               externalPostId: p.externalPostId,
-              pageName: p.pageName || (isTwitter ? 'Abiodun Builds (@AbiodunBuilds)' : 'Veltrix Hub'),
+              pageName:
+                p.pageName ||
+                (isLinkedIn
+                  ? 'Agbaje Abiodun Kayode (LinkedIn)'
+                  : isTwitter
+                  ? 'Abiodun Builds (@AbiodunBuilds)'
+                  : 'Veltrix Hub'),
               caption: p.caption,
               mediaUrls: Array.isArray(p.mediaUrls)
                 ? p.mediaUrls.filter(
                     (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
                   )
                 : [],
-              contentPillar: isTwitter ? '𝕏 Broadcast' : 'Facebook Broadcast',
+              contentPillar: isLinkedIn
+                ? 'LinkedIn Broadcast'
+                : isTwitter
+                ? '𝕏 Broadcast'
+                : 'Facebook Broadcast',
               publishedAt: p.publishedAt,
-              channel: isTwitter ? 'TWITTER' : 'FACEBOOK',
+              channel: isLinkedIn ? 'LINKEDIN' : isTwitter ? 'TWITTER' : 'FACEBOOK',
               permalinkUrl: p.permalinkUrl,
               metrics: p.metrics || { reach: 0, impressions: 0 }
             };
@@ -2598,7 +3781,6 @@ export const ContentCalendarPage: React.FC = () => {
       const dataUrl = await compressImageFile(file);
 
       // Find all scheduled Facebook posts for this day
-      // A post is Facebook if it's NOT a twitter post
       let dayPosts = scheduledPosts.filter((p) => {
         const d = new Date(p.scheduledFor);
         const isSameDay = d.getDate() === day;
@@ -2606,7 +3788,12 @@ export const ContentCalendarPage: React.FC = () => {
           p.channel === 'TWITTER' ||
           p.page?.pageId === 'AbiodunBuilds' ||
           p.socialPageId === 'AbiodunBuilds';
-        return isSameDay && !isTweet;
+        const isLinkedIn =
+          p.channel === 'LINKEDIN' ||
+          p.page?.pageId === 'AgbajeAbiodunKayode' ||
+          p.socialPageId === 'AgbajeAbiodunKayode' ||
+          p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
+        return isSameDay && !isTweet && !isLinkedIn;
       });
 
       // Secondary check by string match if local timezone differs from UTC
@@ -2617,7 +3804,12 @@ export const ContentCalendarPage: React.FC = () => {
             p.channel === 'TWITTER' ||
             p.page?.pageId === 'AbiodunBuilds' ||
             p.socialPageId === 'AbiodunBuilds';
-          return p.scheduledFor.startsWith(targetDateStr) && !isTweet;
+          const isLinkedIn =
+            p.channel === 'LINKEDIN' ||
+            p.page?.pageId === 'AgbajeAbiodunKayode' ||
+            p.socialPageId === 'AgbajeAbiodunKayode' ||
+            p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
+          return p.scheduledFor.startsWith(targetDateStr) && !isTweet && !isLinkedIn;
         });
       }
 
@@ -2700,7 +3892,12 @@ export const ContentCalendarPage: React.FC = () => {
           p.channel === 'TWITTER' ||
           p.page?.pageId === 'AbiodunBuilds' ||
           p.socialPageId === 'AbiodunBuilds';
-        if (!isSameDay || isTweet) return false;
+        const isLinkedIn =
+          p.channel === 'LINKEDIN' ||
+          p.page?.pageId === 'AgbajeAbiodunKayode' ||
+          p.socialPageId === 'AgbajeAbiodunKayode' ||
+          p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
+        if (!isSameDay || isTweet || isLinkedIn) return false;
         return slot === 'MORNING' ? isMorningPost(p) : !isMorningPost(p);
       });
 
@@ -2711,7 +3908,12 @@ export const ContentCalendarPage: React.FC = () => {
             p.channel === 'TWITTER' ||
             p.page?.pageId === 'AbiodunBuilds' ||
             p.socialPageId === 'AbiodunBuilds';
-          if (!p.scheduledFor.startsWith(targetDateStr) || isTweet) return false;
+          const isLinkedIn =
+            p.channel === 'LINKEDIN' ||
+            p.page?.pageId === 'AgbajeAbiodunKayode' ||
+            p.socialPageId === 'AgbajeAbiodunKayode' ||
+            p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
+          if (!p.scheduledFor.startsWith(targetDateStr) || isTweet || isLinkedIn) return false;
           return slot === 'MORNING' ? isMorningPost(p) : !isMorningPost(p);
         });
       }
@@ -2891,10 +4093,61 @@ export const ContentCalendarPage: React.FC = () => {
     setTimeout(() => setActionSuccess(null), 5000);
   };
 
-  // Publish immediate handler (Direct Facebook API publishing like Metricool)
+  // Publish immediate handler (Direct Facebook/Twitter API or LinkedIn assisted workflow)
   const handlePublishNow = async (postId: string) => {
     const post = scheduledPosts.find((p) => p.id === postId);
     if (!post) return;
+
+    if (post.channel === 'LINKEDIN' || post.page?.pageId === 'AgbajeAbiodunKayode') {
+      setPublishingId(postId);
+      try {
+        await navigator.clipboard.writeText(post.caption).catch(() => {});
+        const token = localStorage.getItem('veltrix_token');
+        const res = await fetch(`/api/v1/calendar/publish-now/${postId}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: token ? `Bearer ${token}` : ''
+          },
+          body: JSON.stringify({
+            mediaUrls: post.mediaUrls || [],
+            caption: post.caption,
+            firstComment: post.firstComment
+          })
+        });
+        const data = await res.json();
+        const updatedScheduled = scheduledPosts.filter((p) => p.id !== postId);
+        const newPublished: PublishedPost = {
+          id: data.publishedPost?.id || `pub_${Date.now()}`,
+          socialPageId: post.socialPageId,
+          pageName: post.page?.pageName || 'Agbaje Abiodun Kayode (LinkedIn)',
+          caption: post.caption,
+          mediaUrls: post.mediaUrls,
+          contentPillar: post.topicBadge || 'LinkedIn Authority',
+          publishedAt: new Date().toISOString(),
+          channel: 'LINKEDIN',
+          permalinkUrl: data.permalinkUrl || 'https://www.linkedin.com/feed/',
+          metrics: { reach: 0, engagementRate: 0, reactions: 0 }
+        };
+        setScheduledPosts(updatedScheduled);
+        setPublishedPosts((prev) => [newPublished, ...prev]);
+        window.open(
+          `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(post.caption)}`,
+          '_blank'
+        );
+        setActionSuccess('LinkedIn post copied to clipboard & opened in composer!');
+      } catch (err: any) {
+        window.open(
+          `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(post.caption)}`,
+          '_blank'
+        );
+        setActionSuccess('LinkedIn post copied to clipboard & opened in composer!');
+      } finally {
+        setPublishingId(null);
+        setTimeout(() => setActionSuccess(null), 4000);
+      }
+      return;
+    }
 
     if (post.channel === 'TWITTER' || post.page?.pageId === 'AbiodunBuilds') {
       setPublishingId(postId);
@@ -3045,19 +4298,33 @@ export const ContentCalendarPage: React.FC = () => {
 
     setIsSubmitting(true);
     const isTweet = selectedChannel === 'TWITTER';
+    const isLinkedIn = selectedChannel === 'LINKEDIN';
+
+    const resolvedPageId = isLinkedIn
+      ? 'AgbajeAbiodunKayode'
+      : isTweet
+      ? 'AbiodunBuilds'
+      : '112352500475248';
+    const resolvedPageName = isLinkedIn
+      ? 'Agbaje Abiodun Kayode (LinkedIn)'
+      : isTweet
+      ? 'Abiodun Builds (@AbiodunBuilds)'
+      : 'Veltrixhq';
 
     const newPost: ScheduledPost = {
       id: `sched_${Date.now()}`,
-      socialPageId: isTweet ? 'AbiodunBuilds' : '112352500475248',
+      socialPageId: resolvedPageId,
       channel: selectedChannel,
       caption: newCaption,
       mediaUrls: newMediaUrl ? [newMediaUrl] : [],
       scheduledFor: new Date(newDate).toISOString(),
       status: 'SCHEDULED',
-      topicBadge: isTweet ? '𝕏 TECH INSIGHT' : 'FACEBOOK BROADCAST',
+      topicBadge: isLinkedIn ? 'LINKEDIN POST' : isTweet ? '𝕏 TECH INSIGHT' : 'FACEBOOK BROADCAST',
+      imageNeeded: Boolean(newMediaUrl),
+      imageType: newMediaUrl ? 'ATTACHED VISUAL' : 'TEXT ONLY (No Image Needed)',
       page: {
-        pageName: isTweet ? 'Abiodun Builds (@AbiodunBuilds)' : 'Veltrixhq',
-        pageId: isTweet ? 'AbiodunBuilds' : '112352500475248'
+        pageName: resolvedPageName,
+        pageId: resolvedPageId
       }
     };
 
@@ -3070,6 +4337,7 @@ export const ContentCalendarPage: React.FC = () => {
           Authorization: token ? `Bearer ${token}` : ''
         },
         body: JSON.stringify({
+          socialPageId: resolvedPageId,
           caption: newCaption,
           scheduledFor: new Date(newDate).toISOString(),
           mediaUrls: newPost.mediaUrls
@@ -3085,20 +4353,21 @@ export const ContentCalendarPage: React.FC = () => {
     setNewDate('');
     setNewMediaUrl('');
     setIsSubmitting(false);
-    setActionSuccess(`New ${selectedChannel === 'TWITTER' ? '𝕏 post' : 'Facebook post'} scheduled successfully!`);
+    const label = isLinkedIn ? 'LinkedIn post' : isTweet ? '𝕏 post' : 'Facebook post';
+    setActionSuccess(`New ${label} scheduled successfully!`);
     setTimeout(() => setActionSuccess(null), 4000);
   };
 
-  // Quick reset to clean November 2026 schedule
+  // Quick reset to clean curated schedule
   const handleResetToCurated = () => {
-    if (window.confirm('Reset content calendar for November 2026? All posts will start clean without flyers.')) {
+    if (window.confirm('Reset content calendar to curated posts?')) {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('veltrix_flyers_cache');
       }
       setScheduledPosts(INITIAL_CURATED_SCHEDULED);
       setPublishedPosts(INITIAL_HISTORICAL_PUBLISHED);
-      localStorage.setItem('veltrix_scheduled_posts_v25', JSON.stringify(INITIAL_CURATED_SCHEDULED));
-      localStorage.setItem('veltrix_published_posts_v25', JSON.stringify(INITIAL_HISTORICAL_PUBLISHED));
+      localStorage.setItem('veltrix_scheduled_posts_v26', JSON.stringify(INITIAL_CURATED_SCHEDULED));
+      localStorage.setItem('veltrix_published_posts_v26', JSON.stringify(INITIAL_HISTORICAL_PUBLISHED));
       setActionSuccess('Content calendar reloaded cleanly!');
       setTimeout(() => setActionSuccess(null), 3000);
     }
@@ -3124,31 +4393,52 @@ export const ContentCalendarPage: React.FC = () => {
   const daysArray = Array.from({ length: daysInMonth }, (_, i) => i + 1);
   const blanksArray = Array.from({ length: firstDay }, (_, i) => i);
 
+  const getChannelForPost = (p: {
+    channel?: string;
+    socialPageId?: string;
+    pageName?: string;
+    page?: { pageId?: string; pageName?: string };
+  }): 'LINKEDIN' | 'TWITTER' | 'FACEBOOK' => {
+    if (
+      p.channel === 'LINKEDIN' ||
+      p.page?.pageId === 'AgbajeAbiodunKayode' ||
+      p.socialPageId === 'AgbajeAbiodunKayode' ||
+      p.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
+      p.pageName?.includes('LinkedIn')
+    ) {
+      return 'LINKEDIN';
+    }
+    if (
+      p.channel === 'TWITTER' ||
+      p.page?.pageId === 'AbiodunBuilds' ||
+      p.socialPageId === 'AbiodunBuilds' ||
+      p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
+      p.pageName?.includes('Abiodun')
+    ) {
+      return 'TWITTER';
+    }
+    return 'FACEBOOK';
+  };
+
   // Group posts by day
   const getPostsForDay = (day: number) => {
     const targetDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 
     const sched = scheduledPosts.filter((p) => {
       const d = new Date(p.scheduledFor);
-      // Strictly 9:00 AM and 6:00 PM alone (exclude 1:00 PM / midday completely)
+      // Strictly Morning and Evening slots (exclude 1:00 PM / midday completely)
       if ((p as any).slotType === 'MIDDAY' || d.getUTCHours() === 13 || d.getHours() === 13) return false;
       const str = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      if (str !== targetDateStr && d.getDate() !== day) return false;
-      const isTweet = p.channel === 'TWITTER' || p.page?.pageId === 'AbiodunBuilds' || p.socialPageId === 'AbiodunBuilds';
-      if (platformFilter === 'FACEBOOK') return !isTweet;
-      if (platformFilter === 'TWITTER') return isTweet;
-      return true;
+      if (str !== targetDateStr) return false;
+      return getChannelForPost(p) === platformFilter;
     });
 
     const pub = publishedPosts.filter((p) => {
       const d = new Date(p.publishedAt);
       if (d.getUTCHours() === 13 || d.getHours() === 13) return false;
       const str = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      if (str !== targetDateStr && d.getDate() !== day) return false;
-      const isTweet = p.channel === 'TWITTER' || p.socialPageId === 'AbiodunBuilds' || p.pageName?.includes('Abiodun');
-      if (platformFilter === 'FACEBOOK') return !isTweet;
-      if (platformFilter === 'TWITTER') return isTweet;
-      return true;
+      if (str !== targetDateStr) return false;
+      return getChannelForPost(p) === platformFilter;
     });
 
     // Deduplicate published posts by externalPostId or caption to avoid duplicate cards
@@ -3164,20 +4454,10 @@ export const ContentCalendarPage: React.FC = () => {
   };
 
   // Filtered lists for timeline
-  const filteredScheduled = scheduledPosts.filter((p) => {
-    const isTweet = p.channel === 'TWITTER' || p.page?.pageId === 'AbiodunBuilds' || p.socialPageId === 'AbiodunBuilds';
-    if (platformFilter === 'FACEBOOK') return !isTweet;
-    if (platformFilter === 'TWITTER') return isTweet;
-    return true;
-  });
+  const filteredScheduled = scheduledPosts.filter((p) => getChannelForPost(p) === platformFilter);
 
   const filteredPublished = (() => {
-    const raw = publishedPosts.filter((p) => {
-      const isTweet = p.channel === 'TWITTER' || p.socialPageId === 'AbiodunBuilds' || p.pageName?.includes('Abiodun');
-      if (platformFilter === 'FACEBOOK') return !isTweet;
-      if (platformFilter === 'TWITTER') return isTweet;
-      return true;
-    });
+    const raw = publishedPosts.filter((p) => getChannelForPost(p) === platformFilter);
     const map = new Map<string, PublishedPost>();
     for (const p of raw) {
       const key = p.externalPostId || p.caption.trim().slice(0, 60);
@@ -3288,7 +4568,7 @@ export const ContentCalendarPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Filter Tabs (Facebook & Twitter) */}
+            {/* Filter Tabs (Facebook, X Twitter, & LinkedIn) */}
             <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
               <button
                 onClick={() => setPlatformFilter('FACEBOOK')}
@@ -3311,6 +4591,17 @@ export const ContentCalendarPage: React.FC = () => {
               >
                 <XLogo className="w-3 h-3" />
                 <span>𝕏 Twitter</span>
+              </button>
+              <button
+                onClick={() => setPlatformFilter('LINKEDIN')}
+                className={`flex-1 py-1.5 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
+                  platformFilter === 'LINKEDIN'
+                    ? 'bg-[#0A66C2] text-white font-bold shadow'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <LinkedInLogo className="w-3 h-3" />
+                <span>LinkedIn</span>
               </button>
             </div>
 
@@ -3348,15 +4639,19 @@ export const ContentCalendarPage: React.FC = () => {
                 return (
                   <>
                     {mobileSched.map((post) => {
-                      const isTweet = post.channel === 'TWITTER' || post.page?.pageId === 'AbiodunBuilds';
+                      const postChannel = getChannelForPost(post);
+                      const isTweet = postChannel === 'TWITTER';
+                      const isLinkedIn = postChannel === 'LINKEDIN';
                       const flyerUrl = resolveFlyerForPost(post);
-                      const isMorning = post.slotType === 'MORNING';
+                      const isMorning = isMorningPost(post);
 
                       return (
                         <div
                           key={post.id}
                           className={`p-4 sm:p-5 rounded-2xl border bg-slate-950/90 transition-all flex flex-col justify-between space-y-4 shadow-xl ${
-                            isTweet
+                            isLinkedIn
+                              ? 'border-sky-500/40 bg-sky-950/10'
+                              : isTweet
                               ? 'border-slate-800'
                               : isMorning
                               ? 'border-amber-500/40 bg-amber-950/10'
@@ -3369,14 +4664,18 @@ export const ContentCalendarPage: React.FC = () => {
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span
                                   className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${
-                                    isTweet
+                                    isLinkedIn
+                                      ? 'bg-[#0A66C2]/20 text-sky-300 border-sky-500/40'
+                                      : isTweet
                                       ? 'bg-white/10 text-white border-white/20'
                                       : isMorning
                                       ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                       : 'bg-blue-500/20 text-blue-300 border-blue-500/40'
                                   }`}
                                 >
-                                  {isTweet ? (
+                                  {isLinkedIn ? (
+                                    <LinkedInLogo className="w-3 h-3 text-sky-400" />
+                                  ) : isTweet ? (
                                     <XLogo className="w-3 h-3" />
                                   ) : isMorning ? (
                                     <Sun className="w-3 h-3 text-amber-400" />
@@ -3384,13 +4683,20 @@ export const ContentCalendarPage: React.FC = () => {
                                     <Moon className="w-3 h-3 text-blue-400" />
                                   )}
                                   <span>
-                                    {isTweet
+                                    {isLinkedIn
+                                      ? (isMorning ? 'Morning Peak (LinkedIn)' : 'Evening Peak (LinkedIn)')
+                                      : isTweet
                                       ? (isMorning ? '09:00 AM Tech Insight' : '07:00 PM Tech Insight')
                                       : isMorning
                                       ? '09:00 AM (Automated)'
                                       : '07:00 PM (Automated)'}
                                   </span>
                                 </span>
+                                {isLinkedIn && post.topicBadge && (
+                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                                    {post.topicBadge}
+                                  </span>
+                                )}
                               </div>
 
                               <span className="text-slate-400 font-mono text-[11px]">
@@ -3401,8 +4707,54 @@ export const ContentCalendarPage: React.FC = () => {
                               </span>
                             </div>
 
-                            {/* Prominent Format Requirement Notification Banner */}
-                            {post.formatType === 'RED_BACKGROUND' && (
+                            {/* LinkedIn Image Guidance Banner */}
+                            {isLinkedIn && (
+                              <div
+                                className={`px-3.5 py-2.5 rounded-xl border text-xs space-y-1 ${
+                                  post.imageNeeded
+                                    ? 'bg-sky-500/15 border-sky-500/40 text-sky-200'
+                                    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2 font-semibold">
+                                  <span className="flex items-center gap-1.5">
+                                    <ImageIcon className="w-3.5 h-3.5 flex-shrink-0" />
+                                    <span>
+                                      {post.imageNeeded
+                                        ? `VISUAL RECOMMENDED: ${post.imageType || 'Image'}`
+                                        : 'NO IMAGE NEEDED — Post as Pure Text'}
+                                    </span>
+                                  </span>
+                                  <span
+                                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
+                                      post.imageNeeded
+                                        ? 'bg-sky-500/30 text-sky-100'
+                                        : 'bg-emerald-500/25 text-emerald-100'
+                                    }`}
+                                  >
+                                    {post.imageNeeded ? post.imageType || 'IMAGE' : 'TEXT ONLY'}
+                                  </span>
+                                </div>
+                                {post.imageRecommendation && (
+                                  <p className="text-[11px] opacity-90 font-normal leading-relaxed">
+                                    {post.imageRecommendation}
+                                  </p>
+                                )}
+                                {post.carouselSlides && post.carouselSlides.length > 0 && (
+                                  <div className="mt-1.5 pt-1.5 border-t border-sky-400/20 text-[11px] space-y-0.5">
+                                    <div className="font-semibold text-sky-100">Suggested Slide Outline:</div>
+                                    {post.carouselSlides.map((slide, sIdx) => (
+                                      <div key={sIdx} className="text-sky-200/90">
+                                        {slide}
+                                      </div>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            )}
+
+                            {/* Prominent Format Requirement Notification Banner (Facebook / Twitter) */}
+                            {!isLinkedIn && post.formatType === 'RED_BACKGROUND' && (
                               <div className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between">
                                 <span>FORMAT REQUIREMENT: Solid Red Background Text Card</span>
                                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-rose-500/30 rounded text-rose-100">
@@ -3410,7 +4762,7 @@ export const ContentCalendarPage: React.FC = () => {
                                 </span>
                               </div>
                             )}
-                            {post.formatType === 'PICTURE' && (
+                            {!isLinkedIn && post.formatType === 'PICTURE' && (
                               <div className="px-3.5 py-2.5 rounded-xl bg-blue-500/15 border border-blue-500/40 text-blue-200 text-xs font-semibold flex items-center justify-between">
                                 <span>FORMAT REQUIREMENT: Attach 10/10 executive portrait image</span>
                                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-blue-500/30 rounded text-blue-100">
@@ -3418,7 +4770,7 @@ export const ContentCalendarPage: React.FC = () => {
                                 </span>
                               </div>
                             )}
-                            {post.formatType === 'TEXT_ONLY' && (
+                            {!isLinkedIn && post.formatType === 'TEXT_ONLY' && (
                               <div className="px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs font-semibold flex items-center justify-between">
                                 <span>FORMAT REQUIREMENT: Post as clean text-only update</span>
                                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-700/50 rounded text-slate-200">
@@ -3427,27 +4779,53 @@ export const ContentCalendarPage: React.FC = () => {
                               </div>
                             )}
 
-                            {/* C.A.R.E. Pillar indicator */}
+                            {/* Audience / C.A.R.E. Pillar indicator */}
                             {post.carePillars && (
                               <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold">
                                 <Sparkles className="w-3 h-3" />
-                                <span>C.A.R.E: {post.carePillars}</span>
+                                <span>
+                                  {isLinkedIn ? `Target Audience: ${post.carePillars}` : `C.A.R.E: ${post.carePillars}`}
+                                </span>
                               </div>
                             )}
 
-                          {/* Flyer Thumbnail (if attached) */}
+                            {/* Alternative Hook Option B (LinkedIn) */}
+                            {isLinkedIn && post.hookAlternative && (
+                              <div className="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                                <div className="flex items-center justify-between">
+                                  <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">
+                                    Alternative Hook (Option B)
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      navigator.clipboard.writeText(post.hookAlternative || '');
+                                      setActionSuccess('Hook Option B copied!');
+                                      setTimeout(() => setActionSuccess(null), 2000);
+                                    }}
+                                    className="text-[10px] text-sky-400 hover:text-sky-300 flex items-center gap-1"
+                                  >
+                                    <Copy className="w-3 h-3" />
+                                    <span>Copy Hook B</span>
+                                  </button>
+                                </div>
+                                <p className="italic text-slate-300">{post.hookAlternative}</p>
+                              </div>
+                            )}
+
+                          {/* Flyer / Visual Thumbnail (if attached) */}
                           {!isTweet && flyerUrl && (
                             <div
                               onClick={() =>
                                 setLightboxFlyer({
                                   url: flyerUrl,
-                                  title: post.topicBadge || 'Facebook Flyer',
+                                  title: post.topicBadge || (isLinkedIn ? 'LinkedIn Visual' : 'Facebook Flyer'),
                                   badge: post.channel
                                 })
                               }
                               className="w-full rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 cursor-pointer relative group"
                             >
-                              <img src={flyerUrl} alt="Flyer" className="w-full h-auto object-contain block" />
+                              <img src={flyerUrl} alt="Visual attachment" className="w-full h-auto object-contain block" />
                               <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                                 <Maximize2 className="w-5 h-5 text-white" />
                                 <span className="text-xs text-white font-semibold">View Full Resolution</span>
@@ -3455,20 +4833,28 @@ export const ContentCalendarPage: React.FC = () => {
                             </div>
                           )}
 
-                          {/* Caption for non-red-background posts (e.g. Evening posts show multi-paragraph text) */}
+                          {/* Caption (Show full post text on LinkedIn so hook, takeaways & closing question are visible) */}
                           {post.formatType !== 'RED_BACKGROUND' && (
-                            <p className="text-xs text-slate-200 whitespace-pre-wrap leading-relaxed line-clamp-4">
+                            <p
+                              className={`text-xs text-slate-200 whitespace-pre-wrap leading-relaxed ${
+                                isLinkedIn ? '' : 'line-clamp-4'
+                              }`}
+                            >
                               {post.caption}
                             </p>
                           )}
 
-                          {/* Auto First Comment Preview */}
+                          {/* First Comment Preview */}
                             {post.firstComment && (
                               <div className="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs space-y-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1.5">
                                     <MessageSquare className="w-3.5 h-3.5" />
-                                    <span>Auto First Comment (Posted to Facebook)</span>
+                                    <span>
+                                      {isLinkedIn
+                                        ? 'First Comment Prompt (No External Links)'
+                                        : 'Auto First Comment (Posted to Facebook)'}
+                                    </span>
                                   </span>
                                   <button
                                     type="button"
@@ -3492,7 +4878,34 @@ export const ContentCalendarPage: React.FC = () => {
 
                           {/* Card Footer Actions */}
                           <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80">
-                            {isTweet ? (
+                            {isLinkedIn ? (
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-[11px] font-mono text-slate-400">
+                                  {post.caption.trim().split(/\s+/).length} words
+                                </span>
+                                {post.imageNeeded && !flyerUrl && (
+                                  <label className="cursor-pointer text-[11px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-sky-300 bg-sky-500/10 border-sky-500/30">
+                                    <Upload className="w-3 h-3" />
+                                    <span>Attach Visual</span>
+                                    <input
+                                      type="file"
+                                      accept="image/*"
+                                      className="hidden"
+                                      onChange={(e) => handleSinglePostFlyerUpload(post.id, e)}
+                                    />
+                                  </label>
+                                )}
+                                {flyerUrl && (
+                                  <button
+                                    onClick={() => handleRemovePostFlyer(post.id)}
+                                    className="text-[11px] text-rose-400 font-semibold hover:underline flex items-center gap-1"
+                                  >
+                                    <Trash2 className="w-3 h-3" />
+                                    <span>Remove Visual</span>
+                                  </button>
+                                )}
+                              </div>
+                            ) : isTweet ? (
                               <span className="text-[11px] font-mono text-slate-400">
                                 {post.caption.length} / 280 chars
                               </span>
@@ -3549,7 +4962,16 @@ export const ContentCalendarPage: React.FC = () => {
                               >
                                 Copy
                               </button>
-                              {isTweet ? (
+                              {isLinkedIn ? (
+                                <button
+                                  onClick={() => handlePublishNow(post.id)}
+                                  disabled={publishingId === post.id}
+                                  className="px-3 py-1.5 text-xs font-bold bg-[#0A66C2] hover:bg-[#0958a8] text-white rounded-lg flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                                >
+                                  <LinkedInLogo className="w-3 h-3" />
+                                  <span>{publishingId === post.id ? 'Opening...' : 'Post on LinkedIn'}</span>
+                                </button>
+                              ) : isTweet ? (
                                 <button
                                   onClick={() => {
                                     window.open(
@@ -3599,7 +5021,11 @@ export const ContentCalendarPage: React.FC = () => {
                           <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
                             <CheckCircle2 className="w-3.5 h-3.5" />
                             <span>
-                              {post.channel === 'TWITTER' ? 'Published to 𝕏' : 'Published to Facebook'}
+                              {post.channel === 'LINKEDIN'
+                                ? 'Published to LinkedIn'
+                                : post.channel === 'TWITTER'
+                                ? 'Published to 𝕏'
+                                : 'Published to Facebook'}
                             </span>
                           </span>
                           {post.permalinkUrl ? (
@@ -3717,21 +5143,36 @@ export const ContentCalendarPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                   Target Channel
                 </label>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedChannel('LINKEDIN');
+                    }}
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                      selectedChannel === 'LINKEDIN'
+                        ? 'bg-[#0A66C2] text-white border-sky-400 shadow'
+                        : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
+                    }`}
+                  >
+                    <LinkedInLogo className="w-4 h-4" />
+                    <span>LinkedIn</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => {
                       setSelectedChannel('TWITTER');
                       setNewMediaUrl('');
                     }}
-                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
                       selectedChannel === 'TWITTER'
                         ? 'bg-white text-slate-950 border-white shadow'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                     }`}
                   >
                     <XLogo className="w-4 h-4" />
-                    <span>𝕏 (@AbiodunBuilds)</span>
+                    <span>𝕏 (@Abiodun)</span>
                   </button>
 
                   <button
@@ -3739,20 +5180,20 @@ export const ContentCalendarPage: React.FC = () => {
                     onClick={() => {
                       setSelectedChannel('FACEBOOK');
                     }}
-                    className={`flex items-center justify-center gap-2 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
                       selectedChannel === 'FACEBOOK'
                         ? 'bg-blue-600 text-white border-blue-500 shadow'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                     }`}
                   >
                     <Facebook className="w-4 h-4" />
-                    <span>Facebook Page</span>
+                    <span>Facebook</span>
                   </button>
                 </div>
               </div>
 
-              {/* Optional Manual Flyer Upload */}
-              {selectedChannel === 'FACEBOOK' && (
+              {/* Optional Manual Flyer/Visual Upload */}
+              {selectedChannel !== 'TWITTER' && (
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-xs font-semibold text-slate-300">
@@ -3823,8 +5264,10 @@ export const ContentCalendarPage: React.FC = () => {
                   value={newCaption}
                   onChange={(e) => setNewCaption(e.target.value)}
                   placeholder={
-                    selectedChannel === 'TWITTER'
-                      ? 'Share a technical tip, React architecture pattern, or founder milestone...'
+                    selectedChannel === 'LINKEDIN'
+                      ? 'Share an engineering breakdown, project lesson, or SME website insight (120-240 words, zero external links)...'
+                      : selectedChannel === 'TWITTER'
+                      ? 'Share an AI automation insight or monetization tip (max 280 chars)...'
                       : 'Share a client insight, educational tip, or service highlight...'
                   }
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-sans"

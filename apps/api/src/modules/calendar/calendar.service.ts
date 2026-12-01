@@ -9,6 +9,33 @@ export interface SchedulePostDTO {
   scheduledFor: string | Date;
 }
 
+function detectChannel(post: {
+  socialPageId?: string | null;
+  caption?: string | null;
+  page?: { pageId?: string | null; pageCategory?: string | null } | null;
+}): 'LINKEDIN' | 'TWITTER' | 'FACEBOOK' {
+  if (
+    post.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
+    post.page?.pageCategory === 'LINKEDIN_PROFILE' ||
+    post.page?.pageId === 'AgbajeAbiodunKayode' ||
+    post.socialPageId === 'AgbajeAbiodunKayode'
+  ) {
+    return 'LINKEDIN';
+  }
+  if (
+    post.socialPageId === '6af8033978f3c833e6f4bf5c' ||
+    post.socialPageId === 'AbiodunBuilds' ||
+    post.page?.pageCategory === 'X_TWITTER_PROFILE' ||
+    post.page?.pageId === 'AbiodunBuilds' ||
+    post.caption?.includes('AbiodunBuilds') ||
+    post.caption?.includes('#ReactJS') ||
+    post.caption?.includes('Abiodun Builds')
+  ) {
+    return 'TWITTER';
+  }
+  return 'FACEBOOK';
+}
+
 export class CalendarService {
   /**
    * Retrieves scheduled posts and recent published posts for the organization
@@ -67,14 +94,19 @@ export class CalendarService {
 
     return {
       scheduledPosts: scheduled.map((p) => {
-        const isTwitter =
-          p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
-          p.socialPageId === 'AbiodunBuilds' ||
-          p.page?.pageCategory === 'X_TWITTER_PROFILE' ||
-          p.page?.pageId === 'AbiodunBuilds' ||
-          p.caption.includes('AbiodunBuilds') ||
-          p.caption.includes('#ReactJS') ||
-          p.caption.includes('Abiodun Builds');
+        const channel = detectChannel(p);
+        const defaultName =
+          channel === 'LINKEDIN'
+            ? 'Agbaje Abiodun Kayode (LinkedIn)'
+            : channel === 'TWITTER'
+            ? 'Abiodun Builds (@AbiodunBuilds)'
+            : 'Veltrix Hub';
+        const defaultPageId =
+          channel === 'LINKEDIN'
+            ? 'AgbajeAbiodunKayode'
+            : channel === 'TWITTER'
+            ? 'AbiodunBuilds'
+            : '153585724815630';
         return {
           id: p.id,
           socialPageId: p.socialPageId,
@@ -82,35 +114,35 @@ export class CalendarService {
           mediaUrls: p.mediaUrls || [],
           scheduledFor: p.scheduledFor.toISOString(),
           status: p.status,
-          channel: isTwitter ? ('TWITTER' as const) : ('FACEBOOK' as const),
+          channel,
           page: p.page
             ? {
                 pageName: p.page.pageName,
                 pageId: p.page.pageId
               }
             : {
-                pageName: isTwitter ? 'Abiodun Builds (@AbiodunBuilds)' : 'Veltrix Hub',
-                pageId: isTwitter ? 'AbiodunBuilds' : '153585724815630'
+                pageName: defaultName,
+                pageId: defaultPageId
               }
         };
       }),
       publishedPosts: published.map((p) => {
-        const isTwitter =
-          p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
-          p.socialPageId === 'AbiodunBuilds' ||
-          p.page?.pageCategory === 'X_TWITTER_PROFILE' ||
-          p.page?.pageId === 'AbiodunBuilds' ||
-          p.caption.includes('AbiodunBuilds') ||
-          p.caption.includes('#ReactJS');
+        const channel = detectChannel(p);
+        const defaultName =
+          channel === 'LINKEDIN'
+            ? 'Agbaje Abiodun Kayode (LinkedIn)'
+            : channel === 'TWITTER'
+            ? 'Abiodun Builds (@AbiodunBuilds)'
+            : 'Veltrix Hub';
         return {
           id: p.id,
           socialPageId: p.socialPageId,
-          pageName: p.page?.pageName || (isTwitter ? 'Abiodun Builds (@AbiodunBuilds)' : 'Veltrix Hub'),
+          pageName: p.page?.pageName || defaultName,
           caption: p.caption,
           mediaUrls: p.mediaUrls || [],
           contentPillar: p.contentPillar,
           publishedAt: p.publishedAt.toISOString(),
-          channel: isTwitter ? ('TWITTER' as const) : ('FACEBOOK' as const),
+          channel,
           permalinkUrl: p.permalinkUrl,
           metrics: p.metrics
         };
@@ -124,12 +156,23 @@ export class CalendarService {
   async schedulePost(organizationId: string, data: SchedulePostDTO) {
     let pageId = data.socialPageId;
 
+    if (pageId && !/^[0-9a-fA-F]{24}$/.test(pageId)) {
+      const matchedPage = await prisma.socialPage.findFirst({
+        where: { organizationId, pageId }
+      });
+      if (matchedPage) {
+        pageId = matchedPage.id;
+      } else {
+        pageId = undefined;
+      }
+    }
+
     if (!pageId) {
       const activePage = await prisma.socialPage.findFirst({
         where: { organizationId, isActive: true }
       });
       if (!activePage) {
-        throw new Error('No active Facebook Page found. Please connect a Page first in Facebook Accounts.');
+        throw new Error('No active social page found. Please connect a Page first in Social Accounts.');
       }
       pageId = activePage.id;
     }
@@ -199,7 +242,7 @@ export class CalendarService {
       });
     }
 
-    if (!post) {
+    if (!post && !postId.toLowerCase().includes('li')) {
       // Synthetic ID fallback (e.g. sched_nov15_fb1 or sched_nov14_fb)
       const dayMatch = postId.match(/nov(\d+)/i);
       const isFb = !postId.toLowerCase().includes('x') && !postId.toLowerCase().includes('tw');
@@ -215,25 +258,24 @@ export class CalendarService {
           include: { page: true },
           orderBy: { scheduledFor: isMorning ? 'asc' : 'desc' }
         });
-        post = posts.find((p) =>
-          isFb
-            ? !p.caption.includes('#ReactJS') && !p.caption.includes('AbiodunBuilds')
-            : p.caption.includes('#ReactJS') || p.caption.includes('AbiodunBuilds')
-        ) || posts[0] || null;
+        post = posts.find((p) => {
+          const ch = detectChannel(p);
+          return isFb ? ch === 'FACEBOOK' : ch === 'TWITTER';
+        }) || posts[0] || null;
       }
     }
 
     if (!post) {
-      // Fallback: create on the fly under Veltrixhq page
-      const defaultPage = await prisma.socialPage.findFirst({
-        where: { pageId: '112352500475248' }
+      const isLiSynthetic = postId.toLowerCase().includes('_li_');
+      const targetPage = await prisma.socialPage.findFirst({
+        where: { pageId: isLiSynthetic ? 'AgbajeAbiodunKayode' : '112352500475248' }
       });
-      if (defaultPage) {
+      if (targetPage) {
         post = await prisma.scheduledPost.create({
           data: {
             organizationId,
-            socialPageId: defaultPage.pageId,
-            caption: override?.caption || 'New Veltrix Hub Post',
+            socialPageId: targetPage.id,
+            caption: override?.caption || (isLiSynthetic ? 'New LinkedIn Post' : 'New Veltrix Hub Post'),
             mediaUrls: override?.mediaUrls || [],
             scheduledFor: new Date(),
             status: 'SCHEDULED'
@@ -271,16 +313,12 @@ export class CalendarService {
     let permalinkUrl = `https://facebook.com/${post.page?.pageId || 'Veltrixhq'}/posts/${publishedExternalId}`;
     let isLivePublished = false;
 
-    const isTwitter =
-      post.socialPageId === '6af8033978f3c833e6f4bf5c' ||
-      post.socialPageId === 'AbiodunBuilds' ||
-      post.page?.pageCategory === 'X_TWITTER_PROFILE' ||
-      post.page?.pageId === 'AbiodunBuilds' ||
-      post.caption?.includes('#ReactJS') ||
-      post.caption?.includes('AbiodunBuilds');
+    const channel = detectChannel(post);
+    const isLinkedIn = channel === 'LINKEDIN';
+    const isTwitter = channel === 'TWITTER';
 
     // Auto-heal safeguard for Facebook posts: Never allow a Facebook morning post to publish as text-only
-    if (!isTwitter && effectiveMediaUrls.length === 0) {
+    if (channel === 'FACEBOOK' && effectiveMediaUrls.length === 0) {
       const dateObj = new Date(post.scheduledFor);
       const hour = dateObj.getUTCHours();
       const monthNames = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
@@ -302,7 +340,11 @@ export class CalendarService {
       }
     }
 
-    if (isTwitter) {
+    if (isLinkedIn) {
+      publishedExternalId = `li_${Date.now()}`;
+      permalinkUrl = `https://www.linkedin.com/feed/?shareActive=true&text=${encodeURIComponent(effectiveCaption)}`;
+      isLivePublished = true;
+    } else if (isTwitter) {
       let twitterCreds = undefined;
       try {
         if (post.page?.encryptedToken) {
@@ -672,12 +714,17 @@ export class CalendarService {
             lte: endOfDay
           }
         },
-        select: { id: true, caption: true }
+        select: {
+          id: true,
+          caption: true,
+          socialPageId: true,
+          page: { select: { pageId: true, pageCategory: true } }
+        }
       });
 
-      // Filter out twitter posts
+      // Only target Facebook posts
       targetPostIds = posts
-        .filter((p) => !p.caption.includes('#ReactJS') && !p.caption.includes('AbiodunBuilds'))
+        .filter((p) => detectChannel(p) === 'FACEBOOK')
         .map((p) => p.id);
     }
 
@@ -700,7 +747,8 @@ export class CalendarService {
   }
 
   /**
-   * Automated cron publisher: finds all due scheduled posts and publishes them directly to Facebook
+   * Automated cron publisher: finds all due scheduled posts and publishes them directly to Facebook/Twitter
+   * LinkedIn posts are skipped so Buffer / manual Share workflow stays in control.
    */
   async publishDuePosts() {
     const now = new Date();
@@ -714,6 +762,9 @@ export class CalendarService {
 
     const results: Array<{ id: string; status: string; permalinkUrl?: string; error?: string }> = [];
     for (const post of duePosts) {
+      if (detectChannel(post) === 'LINKEDIN') {
+        continue;
+      }
       try {
         const res = await this.publishNow(post.organizationId, post.id);
         results.push({ id: post.id, status: 'PUBLISHED', permalinkUrl: res.permalinkUrl });
