@@ -31,6 +31,7 @@ import {
   User
 } from 'lucide-react';
 import { FB_PERSONAL_WEEK1_POSTS } from '../data/fbPersonalWeek1';
+import { LINKEDIN_DEC_UPGRADE_POSTS } from '../data/linkedinDecUpgrade';
 
 // Official X Vector Logo Component
 const XLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
@@ -101,8 +102,13 @@ export function resolveFlyerForPost(
   post: { caption?: string; mediaUrls?: string[]; channel?: string; page?: { pageId?: string } } | null | undefined
 ): string {
   if (!post) return '';
-  // Twitter posts NEVER have flyers (strictly text-only)
-  if (post.channel === 'TWITTER' || post.page?.pageId === 'AbiodunBuilds') {
+  // Twitter and LinkedIn NEVER show auto-generated or cached flyers
+  if (
+    post.channel === 'TWITTER' ||
+    post.channel === 'LINKEDIN' ||
+    post.page?.pageId === 'AbiodunBuilds' ||
+    post.page?.pageId === 'AgbajeAbiodunKayode'
+  ) {
     return '';
   }
   // Only return manually attached/uploaded flyer from mediaUrls
@@ -3362,6 +3368,13 @@ function removeFlyerFromCache(postId: string, scheduledFor: string, channel: str
 function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
   const cache = getStoredFlyersCache();
   return posts.map((post) => {
+    const isLinkedInPost =
+      post.channel === 'LINKEDIN' ||
+      post.page?.pageId === 'AgbajeAbiodunKayode' ||
+      post.socialPageId === 'AgbajeAbiodunKayode';
+    if (isLinkedInPost) {
+      return { ...post, mediaUrls: [], imageNeeded: false };
+    }
     const cleanMedia = (post.mediaUrls || []).filter(
       (u) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
     );
@@ -3378,9 +3391,23 @@ function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
 }
 
 function mergePersonalWeek1Posts(posts: ScheduledPost[]): ScheduledPost[] {
-  const existingIds = new Set(posts.map((p) => p.id));
-  const missing = (FB_PERSONAL_WEEK1_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
-  return [...posts, ...missing];
+  const liUpgradeMap = new Map<string, ScheduledPost>(
+    (LINKEDIN_DEC_UPGRADE_POSTS as ScheduledPost[]).map((p) => [p.id, p])
+  );
+  const merged = posts.map((p) => {
+    const upgraded = liUpgradeMap.get(p.id);
+    if (upgraded) {
+      return { ...upgraded, status: p.status === 'PUBLISHED' ? 'PUBLISHED' : 'SCHEDULED' } as ScheduledPost;
+    }
+    if (p.channel === 'LINKEDIN' || p.page?.pageId === 'AgbajeAbiodunKayode') {
+      return { ...p, mediaUrls: [], imageNeeded: false };
+    }
+    return p;
+  });
+  const existingIds = new Set(merged.map((p) => p.id));
+  const missingFb = (FB_PERSONAL_WEEK1_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
+  const missingLi = (LINKEDIN_DEC_UPGRADE_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
+  return [...merged, ...missingFb, ...missingLi];
 }
 
 export const ContentCalendarPage: React.FC = () => {
@@ -3641,19 +3668,19 @@ export const ContentCalendarPage: React.FC = () => {
               return cur.channel === channel && Math.abs(curTime - pTime) < 3600000;
             });
 
-            let cleanMediaUrls = Array.isArray(p.mediaUrls)
+            let cleanMediaUrls = !isLinkedIn && Array.isArray(p.mediaUrls)
               ? p.mediaUrls.filter(
                   (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
                 )
               : [];
 
-            // Restore from flyer cache if backend has no flyer
-            if (cleanMediaUrls.length === 0 && (cache[p.id] || (slotKey && cache[slotKey]))) {
+            // Restore from flyer cache if backend has no flyer (never on LinkedIn)
+            if (!isLinkedIn && cleanMediaUrls.length === 0 && (cache[p.id] || (slotKey && cache[slotKey]))) {
               cleanMediaUrls = [cache[p.id] || cache[slotKey]];
             }
 
-            // Sync into cache if backend has flyer
-            if (cleanMediaUrls.length > 0) {
+            // Sync into cache if backend has flyer (never on LinkedIn)
+            if (!isLinkedIn && cleanMediaUrls.length > 0) {
               if (p.id) cache[p.id] = cleanMediaUrls[0];
               if (slotKey) cache[slotKey] = cleanMediaUrls[0];
             }
@@ -3664,7 +3691,7 @@ export const ContentCalendarPage: React.FC = () => {
                 p.socialPageId ||
                 (isLinkedIn ? 'AgbajeAbiodunKayode' : isTwitter ? 'AbiodunBuilds' : '153585724815630'),
               caption: p.caption,
-              mediaUrls: cleanMediaUrls.length > 0 ? cleanMediaUrls : (curated?.mediaUrls || []),
+              mediaUrls: isLinkedIn ? [] : (cleanMediaUrls.length > 0 ? cleanMediaUrls : (curated?.mediaUrls || [])),
               scheduledFor: p.scheduledFor,
               status: p.status || 'SCHEDULED',
               channel,
@@ -3672,7 +3699,7 @@ export const ContentCalendarPage: React.FC = () => {
               formatType: p.formatType || curated?.formatType,
               carePillars: p.carePillars || curated?.carePillars,
               firstComment: p.firstComment || curated?.firstComment,
-              imageNeeded: p.imageNeeded ?? curated?.imageNeeded,
+              imageNeeded: isLinkedIn ? false : (p.imageNeeded ?? curated?.imageNeeded),
               imageType: p.imageType || curated?.imageType,
               imageRecommendation: p.imageRecommendation || curated?.imageRecommendation,
               hookAlternative: p.hookAlternative || curated?.hookAlternative,
@@ -4772,52 +4799,6 @@ export const ContentCalendarPage: React.FC = () => {
                               </span>
                             </div>
 
-                            {/* LinkedIn Image Guidance Banner */}
-                            {isLinkedIn && (
-                              <div
-                                className={`px-3.5 py-2.5 rounded-xl border text-xs space-y-1 ${
-                                  post.imageNeeded
-                                    ? 'bg-sky-500/15 border-sky-500/40 text-sky-200'
-                                    : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-200'
-                                }`}
-                              >
-                                <div className="flex items-center justify-between gap-2 font-semibold">
-                                  <span className="flex items-center gap-1.5">
-                                    <ImageIcon className="w-3.5 h-3.5 flex-shrink-0" />
-                                    <span>
-                                      {post.imageNeeded
-                                        ? `VISUAL RECOMMENDED: ${post.imageType || 'Image'}`
-                                        : 'NO IMAGE NEEDED — Post as Pure Text'}
-                                    </span>
-                                  </span>
-                                  <span
-                                    className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${
-                                      post.imageNeeded
-                                        ? 'bg-sky-500/30 text-sky-100'
-                                        : 'bg-emerald-500/25 text-emerald-100'
-                                    }`}
-                                  >
-                                    {post.imageNeeded ? post.imageType || 'IMAGE' : 'TEXT ONLY'}
-                                  </span>
-                                </div>
-                                {post.imageRecommendation && (
-                                  <p className="text-[11px] opacity-90 font-normal leading-relaxed">
-                                    {post.imageRecommendation}
-                                  </p>
-                                )}
-                                {post.carouselSlides && post.carouselSlides.length > 0 && (
-                                  <div className="mt-1.5 pt-1.5 border-t border-sky-400/20 text-[11px] space-y-0.5">
-                                    <div className="font-semibold text-sky-100">Suggested Slide Outline:</div>
-                                    {post.carouselSlides.map((slide, sIdx) => (
-                                      <div key={sIdx} className="text-sky-200/90">
-                                        {slide}
-                                      </div>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            )}
-
                             {/* Prominent Format Requirement Notification Banner (Facebook / Twitter) */}
                             {!isLinkedIn && post.formatType === 'RED_BACKGROUND' && (
                               <div className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between">
@@ -4979,32 +4960,9 @@ export const ContentCalendarPage: React.FC = () => {
                           {/* Card Footer Actions */}
                           <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80">
                             {isLinkedIn ? (
-                              <div className="flex items-center gap-2 flex-wrap">
-                                <span className="text-[11px] font-mono text-slate-400">
-                                  {post.caption.trim().split(/\s+/).length} words
-                                </span>
-                                {post.imageNeeded && !flyerUrl && (
-                                  <label className="cursor-pointer text-[11px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-sky-300 bg-sky-500/10 border-sky-500/30">
-                                    <Upload className="w-3 h-3" />
-                                    <span>Attach Visual</span>
-                                    <input
-                                      type="file"
-                                      accept="image/*"
-                                      className="hidden"
-                                      onChange={(e) => handleSinglePostFlyerUpload(post.id, e)}
-                                    />
-                                  </label>
-                                )}
-                                {flyerUrl && (
-                                  <button
-                                    onClick={() => handleRemovePostFlyer(post.id)}
-                                    className="text-[11px] text-rose-400 font-semibold hover:underline flex items-center gap-1"
-                                  >
-                                    <Trash2 className="w-3 h-3" />
-                                    <span>Remove Visual</span>
-                                  </button>
-                                )}
-                              </div>
+                              <span className="text-[11px] font-mono text-slate-400">
+                                {post.caption.trim().split(/\s+/).length} words &bull; Manual image on LinkedIn if desired
+                              </span>
                             ) : isTweet ? (
                               <span className="text-[11px] font-mono text-slate-400">
                                 {post.caption.length} / 280 chars
@@ -5313,8 +5271,8 @@ export const ContentCalendarPage: React.FC = () => {
                 </div>
               </div>
 
-              {/* Optional Manual Flyer/Visual Upload */}
-              {selectedChannel !== 'TWITTER' && (
+              {/* Optional Manual Flyer/Visual Upload (Facebook Only) */}
+              {selectedChannel === 'FACEBOOK' && (
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label className="text-xs font-semibold text-slate-300">
