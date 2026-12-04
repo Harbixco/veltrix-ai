@@ -1221,7 +1221,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Most messy React components do not fail because React is complex. They fail because three different types of state are stuffed into one place.",    caption: "Over-engineering state management makes simple React features painful to maintain.\n\nAcross client work and production interfaces, most state complexity comes down to keeping state too far from where it belongs.\n\nHere is a practical checklist on how I decide where state lives:\n\n\u2022 Derived values stay computed during render instead of duplicated in extra state variables.\n\u2022 Local UI controls (dropdowns, tabs, draft inputs) stay inside their immediate component.\n\u2022 Redux earns its keep when genuinely shared application state needs predictable updates across distant screens.\n\u2022 TypeScript enforces strict action and state shapes so refactors fail at compile time, not in front of users.\n\nWhat is your personal rule of thumb before introducing global state like Redux into an app?\n\n#ReactJS #Redux #FrontendEngineering",
+    hookAlternative: "Most messy React components do not fail because React is complex. They fail because three different types of state are stuffed into one place.",
+    caption: "Over-engineering state management makes simple React features painful to maintain.\n\nAcross client work and production interfaces, most state complexity comes down to keeping state too far from where it belongs.\n\nHere is a practical checklist on how I decide where state lives:\n\n\u2022 Derived values stay computed during render instead of duplicated in extra state variables.\n\u2022 Local UI controls (dropdowns, tabs, draft inputs) stay inside their immediate component.\n\u2022 Redux earns its keep when genuinely shared application state needs predictable updates across distant screens.\n\u2022 TypeScript enforces strict action and state shapes so refactors fail at compile time, not in front of users.\n\nWhat is your personal rule of thumb before introducing global state like Redux into an app?\n\n#ReactJS #Redux #FrontendEngineering",
     firstComment: "When do you decide a React feature actually justifies Redux over local component state?",
     mediaUrls: [],
     scheduledFor: '2026-12-03T08:00:00.000Z',
@@ -1440,7 +1441,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Most businesses don\u2019t have a traffic problem. Their visitors simply hit quiet friction the moment the page opens on a phone.",    caption: "Spending money to bring visitors to a confusing website is like welcoming guests to an office with no signage on the door.\n\nAt Veltrix Hub, whenever business owners reach out for consultation or website redesigns, the same five gaps show up before we write a single line of code.\n\nI put them into a quick 6-slide audit checklist for founders:\n\n\u2022 Clear positioning above the fold\n\u2022 Compressed visuals so mobile customers aren't stuck waiting on slower data\n\u2022 Logical grouping of core services or e-commerce products\n\u2022 Direct, reliable WhatsApp or contact pathways that get tested regularly\n\nSwipe through to run a quick check on your own site this evening.\n\nBusiness owners: which of these gaps took you longest to spot on your own online presence?\n\n#SMEGrowth #WebsiteStrategy #VeltrixHub",
+    hookAlternative: "Most businesses don\u2019t have a traffic problem. Their visitors simply hit quiet friction the moment the page opens on a phone.",
+    caption: "Spending money to bring visitors to a confusing website is like welcoming guests to an office with no signage on the door.\n\nAt Veltrix Hub, whenever business owners reach out for consultation or website redesigns, the same five gaps show up before we write a single line of code.\n\nI put them into a quick 6-slide audit checklist for founders:\n\n\u2022 Clear positioning above the fold\n\u2022 Compressed visuals so mobile customers aren't stuck waiting on slower data\n\u2022 Logical grouping of core services or e-commerce products\n\u2022 Direct, reliable WhatsApp or contact pathways that get tested regularly\n\nSwipe through to run a quick check on your own site this evening.\n\nBusiness owners: which of these gaps took you longest to spot on your own online presence?\n\n#SMEGrowth #WebsiteStrategy #VeltrixHub",
     firstComment: "Business owners: which item on this checklist have you noticed most often on websites in your industry?",
     mediaUrls: [],
     scheduledFor: '2026-12-08T18:00:00.000Z',
@@ -1579,7 +1581,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Picking a styling system isn\u2019t about which framework wins polls on social media. It\u2019s about design consistency six months later.",    caption: "Over the past few years working with React.js across startups, client brands, and teams, I\u2019ve built interfaces using Tailwind CSS, Material UI, Chakra UI, and Bootstrap.\n\nEach solves a slightly different engineering problem:\n\n\u2022 Tailwind CSS shines when you need custom branding and tight spacing control without fighting library overrides.\n\u2022 Material UI works well when shipping data-heavy admin panels quickly using consistent patterns.\n\u2022 Chakra UI keeps accessibility straightforward with composable primitives.\n\u2022 Bootstrap remains practical when maintaining established web apps cleanly.\n\nI summarized my simple decision framework across 6 slides so teams spend less time debating tools and more time shipping clean UI.\n\nWhat factors weigh heaviest when your team chooses a UI library for a new frontend repo?\n\n#TailwindCSS #MaterialUI #ReactJS",
+    hookAlternative: "Picking a styling system isn\u2019t about which framework wins polls on social media. It\u2019s about design consistency six months later.",
+    caption: "Over the past few years working with React.js across startups, client brands, and teams, I\u2019ve built interfaces using Tailwind CSS, Material UI, Chakra UI, and Bootstrap.\n\nEach solves a slightly different engineering problem:\n\n\u2022 Tailwind CSS shines when you need custom branding and tight spacing control without fighting library overrides.\n\u2022 Material UI works well when shipping data-heavy admin panels quickly using consistent patterns.\n\u2022 Chakra UI keeps accessibility straightforward with composable primitives.\n\u2022 Bootstrap remains practical when maintaining established web apps cleanly.\n\nI summarized my simple decision framework across 6 slides so teams spend less time debating tools and more time shipping clean UI.\n\nWhat factors weigh heaviest when your team chooses a UI library for a new frontend repo?\n\n#TailwindCSS #MaterialUI #ReactJS",
     firstComment: "Which React styling approach has held up cleanly across your largest long-term project?",
     mediaUrls: [],
     scheduledFor: '2026-12-12T08:00:00.000Z',
@@ -1698,7 +1701,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "A static Figma mockup only shows the happy path. Half of real frontend engineering is designing the states missing from the artboard.",    caption: "Collaborating closely with designers at Digital Creative Dev. and NimbleByte Global taught me one clear lesson:\n\nFigma files rarely show what happens when an API slows down, a list comes back empty, or a user enters three lines of text into a single-line card.\n\nBridging UI mockups to production web apps takes more than matching pixel spacing.\n\nHere are four core checks I walk through when translating Figma mockups into React and CSS:\n\u2022 Mapping missing loading, empty, and validation states early\n\u2022 Handling unpredictable copy lengths cleanly\n\u2022 Catching mobile spacing issues before final review\n\u2022 Sharing live preview links early so feedback happens quickly\n\nFrontend devs: what missing mockup detail do you always ask your designer about first?\n\n#UIDesign #FrontendEngineer #ReactJS",
+    hookAlternative: "A static Figma mockup only shows the happy path. Half of real frontend engineering is designing the states missing from the artboard.",
+    caption: "Collaborating closely with designers at Digital Creative Dev. and NimbleByte Global taught me one clear lesson:\n\nFigma files rarely show what happens when an API slows down, a list comes back empty, or a user enters three lines of text into a single-line card.\n\nBridging UI mockups to production web apps takes more than matching pixel spacing.\n\nHere are four core checks I walk through when translating Figma mockups into React and CSS:\n\u2022 Mapping missing loading, empty, and validation states early\n\u2022 Handling unpredictable copy lengths cleanly\n\u2022 Catching mobile spacing issues before final review\n\u2022 Sharing live preview links early so feedback happens quickly\n\nFrontend devs: what missing mockup detail do you always ask your designer about first?\n\n#UIDesign #FrontendEngineer #ReactJS",
     firstComment: "How early do your frontend developers talk to UI designers about loading and error states?",
     mediaUrls: [],
     scheduledFor: '2026-12-15T08:00:00.000Z',
@@ -1877,7 +1881,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Half of website project delays happen before any developer writes code \u2014 because core business offers aren\u2019t clarified upfront.",    caption: "When business owners ask why custom website projects sometimes pause mid-build, the slowdown is rarely coding speed.\nIt is almost always missing clarity upfront on what the business actually wants visitors to understand and do.\n\nBefore kicking off design and development at Veltrix Hub, we guide founders through five practical preparation steps covered in this straightforward launch checklist:\n\n1. Pick the single primary customer action (WhatsApp inquiry, consultation booking, or product order).\n2. Outline core services or offerings in plain language customers immediately recognize.\n3. Gather authentic brand photos instead of relying solely on generic internet pictures.\n4. Confirm official contact details and WhatsApp numbers someone actively responds to daily.\n\nPreparing those answers early turns website projects from drawn-out revisions into smooth, dependable launches.\n\nFounders: which step feels hardest when summarizing your business on one clear page?\n\n#WebDesign #Founders #BusinessConsultation",
+    hookAlternative: "Half of website project delays happen before any developer writes code \u2014 because core business offers aren\u2019t clarified upfront.",
+    caption: "When business owners ask why custom website projects sometimes pause mid-build, the slowdown is rarely coding speed.\nIt is almost always missing clarity upfront on what the business actually wants visitors to understand and do.\n\nBefore kicking off design and development at Veltrix Hub, we guide founders through five practical preparation steps covered in this straightforward launch checklist:\n\n1. Pick the single primary customer action (WhatsApp inquiry, consultation booking, or product order).\n2. Outline core services or offerings in plain language customers immediately recognize.\n3. Gather authentic brand photos instead of relying solely on generic internet pictures.\n4. Confirm official contact details and WhatsApp numbers someone actively responds to daily.\n\nPreparing those answers early turns website projects from drawn-out revisions into smooth, dependable launches.\n\nFounders: which step feels hardest when summarizing your business on one clear page?\n\n#WebDesign #Founders #BusinessConsultation",
     firstComment: "Founders who have built a website before: what part of gathering content took you longest?",
     mediaUrls: [],
     scheduledFor: '2026-12-19T18:00:00.000Z',
@@ -1976,7 +1981,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Strong Pull Requests are rarely just about syntax. They make it easy for busy teammates to review safely in five minutes.",    caption: "In remote software teams, your Pull Request is often how teammates experience working with you every day.\n\nAcross Git workflows at Expansion Cyber Technologies and collaborative React builds, I noticed clear habits that turn awkward code reviews into smooth approvals.\n\nHere is what I consistently inspect before opening a PR:\n\n\u2022 Keep changes scoped cleanly instead of mixing unrelated cleanups with core logic.\n\u2022 Summarize the problem solved and edge cases tested.\n\u2022 Verify TypeScript builds cleanly with zero ignored errors.\n\u2022 Add quick screenshots or screen captures when changing UI layouts.\n\nWriting clear PRs builds trust across distributed teams faster than almost any technical trick.\n\nEngineers: what makes reviewing a teammate's frontend PR genuinely enjoyable for you?\n\n#CodeReview #GitHub #RemoteEngineering",
+    hookAlternative: "Strong Pull Requests are rarely just about syntax. They make it easy for busy teammates to review safely in five minutes.",
+    caption: "In remote software teams, your Pull Request is often how teammates experience working with you every day.\n\nAcross Git workflows at Expansion Cyber Technologies and collaborative React builds, I noticed clear habits that turn awkward code reviews into smooth approvals.\n\nHere is what I consistently inspect before opening a PR:\n\n\u2022 Keep changes scoped cleanly instead of mixing unrelated cleanups with core logic.\n\u2022 Summarize the problem solved and edge cases tested.\n\u2022 Verify TypeScript builds cleanly with zero ignored errors.\n\u2022 Add quick screenshots or screen captures when changing UI layouts.\n\nWriting clear PRs builds trust across distributed teams faster than almost any technical trick.\n\nEngineers: what makes reviewing a teammate's frontend PR genuinely enjoyable for you?\n\n#CodeReview #GitHub #RemoteEngineering",
     firstComment: "Tech leads: what single addition to a Pull Request description immediately wins you over during reviews?",
     mediaUrls: [],
     scheduledFor: '2026-12-22T08:00:00.000Z',
@@ -2135,7 +2141,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Users rarely forgive a sluggish, broken form just because your folder structure looked tidy inside GitHub.",    caption: "Finishing a feature locally is only step one.\nBefore marking any build ready across Veltrix Hub or team sprints, running through a quiet pre-launch checklist prevents embarrassing post-deploy surprises.\n\nHere are 5 checks I rely on most before hitting deploy:\n\n1. Test every API error, timeout, and empty state.\n2. Inspect mobile layouts with long real text strings.\n3. Trim oversized images so pages open crisply on mobile data.\n4. Check semantic HTML `<button>` / link structure and keyboard Tab flow.\n5. Verify environment variables and production URLs on AWS or Vercel.\n\nSave these 5 checks for your next deployment day.\n\nEngineers: which check on this list caught a sneaky bug for you right before going live?\n\n#FrontendEngineering #WebChecklist #ReactJS",
+    hookAlternative: "Users rarely forgive a sluggish, broken form just because your folder structure looked tidy inside GitHub.",
+    caption: "Finishing a feature locally is only step one.\nBefore marking any build ready across Veltrix Hub or team sprints, running through a quiet pre-launch checklist prevents embarrassing post-deploy surprises.\n\nHere are 5 checks I rely on most before hitting deploy:\n\n1. Test every API error, timeout, and empty state.\n2. Inspect mobile layouts with long real text strings.\n3. Trim oversized images so pages open crisply on mobile data.\n4. Check semantic HTML `<button>` / link structure and keyboard Tab flow.\n5. Verify environment variables and production URLs on AWS or Vercel.\n\nSave these 5 checks for your next deployment day.\n\nEngineers: which check on this list caught a sneaky bug for you right before going live?\n\n#FrontendEngineering #WebChecklist #ReactJS",
     firstComment: "What final check stays on your personal checklist right before sending a deploy link to a client or QA?",
     mediaUrls: [],
     scheduledFor: '2026-12-26T08:00:00.000Z',
@@ -2214,7 +2221,8 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     imageNeeded: false,
     imageType: "TEXT ONLY (No Image Needed)",
     imageRecommendation: "Text-first LinkedIn post (attach a personal photo or clean code/project screenshot if desired).",
-    hookAlternative: "Frameworks change fast. What stays valuable across every build is matching architecture and UI directly to the human problem.",    caption: "Across projects spanning education platforms, local service business websites, and structured backend APIs, one lesson stays consistent:\n\nGood engineering is rarely about picking the flashiest tool.\nIt is about making sensible trade-offs for the people using the software.\n\nHere is a quick summary of engineering decisions from four builds:\n\u2022 NUMACE Learning Platform: separating tutor/student auth workflows cleanly\n\u2022 TeePearl Event Services: organizing multi-service packages for fast mobile quote inquiries\n\u2022 NimbleBash API: structured Node.js/Express routing and consistent REST contracts\n\u2022 Service showcase interfaces: straightforward quote and navigation paths\n\nEvery layer \u2014 frontend UI, TypeScript contracts, and deployment \u2014 exists to serve clarity.\n\nEngineers and founders: what kind of technical breakdown would you like to see next?\n\n#SoftwareEngineering #ReactJS #ProjectBreakdown",
+    hookAlternative: "Frameworks change fast. What stays valuable across every build is matching architecture and UI directly to the human problem.",
+    caption: "Across projects spanning education platforms, local service business websites, and structured backend APIs, one lesson stays consistent:\n\nGood engineering is rarely about picking the flashiest tool.\nIt is about making sensible trade-offs for the people using the software.\n\nHere is a quick summary of engineering decisions from four builds:\n\u2022 NUMACE Learning Platform: separating tutor/student auth workflows cleanly\n\u2022 TeePearl Event Services: organizing multi-service packages for fast mobile quote inquiries\n\u2022 NimbleBash API: structured Node.js/Express routing and consistent REST contracts\n\u2022 Service showcase interfaces: straightforward quote and navigation paths\n\nEvery layer \u2014 frontend UI, TypeScript contracts, and deployment \u2014 exists to serve clarity.\n\nEngineers and founders: what kind of technical breakdown would you like to see next?\n\n#SoftwareEngineering #ReactJS #ProjectBreakdown",
     firstComment: "Which type of breakdown helps you most on LinkedIn: frontend React patterns, backend API contracts, or business UX decisions?",
     mediaUrls: [],
     scheduledFor: '2026-12-28T08:00:00.000Z',
@@ -2289,7 +2297,7 @@ function removeFlyerFromCache(postId: string, scheduledFor: string, channel: str
     const slotKey = getFlyerSlotKey(scheduledFor, channel);
     if (slotKey) delete cache[slotKey];
     localStorage.setItem('veltrix_flyers_cache', JSON.stringify(cache));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
@@ -2569,8 +2577,8 @@ export const ContentCalendarPage: React.FC = () => {
 
             let cleanMediaUrls = !isLinkedIn && Array.isArray(p.mediaUrls)
               ? p.mediaUrls.filter(
-                  (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
-                )
+                (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
+              )
               : [];
 
             // Restore from flyer cache if backend has no flyer (never on LinkedIn)
@@ -2619,7 +2627,7 @@ export const ContentCalendarPage: React.FC = () => {
 
           try {
             localStorage.setItem('veltrix_flyers_cache', JSON.stringify(cache));
-          } catch (e) {}
+          } catch (e) { }
 
           setScheduledPosts(mergePersonalWeek1Posts(mappedScheduled));
         }
@@ -2643,8 +2651,8 @@ export const ContentCalendarPage: React.FC = () => {
               caption: p.caption,
               mediaUrls: Array.isArray(p.mediaUrls)
                 ? p.mediaUrls.filter(
-                    (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
-                  )
+                  (u: string) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
+                )
                 : [],
               contentPillar: isLinkedIn
                 ? 'LinkedIn Broadcast'
@@ -2841,7 +2849,7 @@ export const ContentCalendarPage: React.FC = () => {
     if (post.channel === 'LINKEDIN' || post.page?.pageId === 'AgbajeAbiodunKayode') {
       setPublishingId(postId);
       try {
-        await navigator.clipboard.writeText(post.caption).catch(() => {});
+        await navigator.clipboard.writeText(post.caption).catch(() => { });
         const token = localStorage.getItem('veltrix_token');
         const res = await fetch(`/api/v1/calendar/publish-now/${postId}`, {
           method: 'POST',
@@ -3119,291 +3127,286 @@ export const ContentCalendarPage: React.FC = () => {
       {/* Main View Area */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden p-3.5 sm:p-6 shadow-xl space-y-5">
         <div className="space-y-4">
-            {/* Clean Date Navigator: Just Date & Prev/Next Buttons */}
-            <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
-              <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
-                {new Date(year, month, mobileDay).toLocaleDateString('default', {
-                  weekday: 'short',
-                  month: 'short',
-                  day: 'numeric'
-                })}
-              </h2>
+          {/* Clean Date Navigator: Just Date & Prev/Next Buttons */}
+          <div className="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 flex items-center justify-between">
+            <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+              {new Date(year, month, mobileDay).toLocaleDateString('default', {
+                weekday: 'short',
+                month: 'short',
+                day: 'numeric'
+              })}
+            </h2>
 
-              {/* Just two buttons for prev and next */}
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (mobileDay <= 1) {
-                      const prevDate = new Date(year, month - 1, 1);
-                      setCurrentDate(prevDate);
-                      const prevDaysInMonth = new Date(year, month, 0).getDate();
-                      setMobileDay(prevDaysInMonth);
-                    } else {
-                      setMobileDay((d) => d - 1);
-                    }
-                  }}
-                  className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all active:scale-95"
-                  title="Previous Day"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (mobileDay >= daysInMonth) {
-                      const nextDate = new Date(year, month + 1, 1);
-                      setCurrentDate(nextDate);
-                      setMobileDay(1);
-                    } else {
-                      setMobileDay((d) => d + 1);
-                    }
-                  }}
-                  className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all active:scale-95"
-                  title="Next Day"
-                >
-                  <ChevronRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Filter Tabs (FB Personal 4.6K, Veltrixhq Page, & LinkedIn) */}
-            <div className="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            {/* Just two buttons for prev and next */}
+            <div className="flex items-center gap-2">
               <button
-                onClick={() => setPlatformFilter('FB_PERSONAL')}
-                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
-                  platformFilter === 'FB_PERSONAL'
-                    ? 'bg-emerald-600 text-white font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                type="button"
+                onClick={() => {
+                  if (mobileDay <= 1) {
+                    const prevDate = new Date(year, month - 1, 1);
+                    setCurrentDate(prevDate);
+                    const prevDaysInMonth = new Date(year, month, 0).getDate();
+                    setMobileDay(prevDaysInMonth);
+                  } else {
+                    setMobileDay((d) => d - 1);
+                  }
+                }}
+                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all active:scale-95"
+                title="Previous Day"
               >
-                <User className="w-3 h-3" />
-                <span>FB Personal (4.6K)</span>
+                <ChevronLeft className="w-4 h-4" />
               </button>
               <button
-                onClick={() => setPlatformFilter('FACEBOOK')}
-                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
-                  platformFilter === 'FACEBOOK'
-                    ? 'bg-[#1877F2] text-white font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
+                type="button"
+                onClick={() => {
+                  if (mobileDay >= daysInMonth) {
+                    const nextDate = new Date(year, month + 1, 1);
+                    setCurrentDate(nextDate);
+                    setMobileDay(1);
+                  } else {
+                    setMobileDay((d) => d + 1);
+                  }
+                }}
+                className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-all active:scale-95"
+                title="Next Day"
               >
-                <Facebook className="w-3 h-3" />
-                <span>Veltrixhq Page</span>
-              </button>
-              <button
-                onClick={() => setPlatformFilter('LINKEDIN')}
-                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
-                  platformFilter === 'LINKEDIN'
-                    ? 'bg-[#0A66C2] text-white font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <LinkedInLogo className="w-3 h-3" />
-                <span>LinkedIn</span>
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
+          </div>
 
-            {platformFilter === 'FACEBOOK' && (
-              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#1877F2]/10 border border-[#1877F2]/30 text-xs text-slate-200">
-                <span>
-                  <strong className="text-white">Veltrixhq Page Automation:</strong> Import Week 1 (2-day portrait offset) directly into Buffer.
-                </span>
-                <a
-                  href="/designs/veltrixhq_fb_week1_buffer.csv"
-                  download="veltrixhq_fb_week1_buffer.csv"
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold"
-                >
-                  <Download className="w-3.5 h-3.5" />
-                  <span>Download Week 1 Buffer CSV</span>
-                </a>
-              </div>
-            )}
+          {/* Filter Tabs (FB Personal 4.6K, Veltrixhq Page, & LinkedIn) */}
+          <div className="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            <button
+              onClick={() => setPlatformFilter('FB_PERSONAL')}
+              className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${platformFilter === 'FB_PERSONAL'
+                  ? 'bg-emerald-600 text-white font-bold shadow'
+                  : 'text-slate-400 hover:text-white'
+                }`}
+            >
+              <User className="w-3 h-3" />
+              <span>FB Personal (4.6K)</span>
+            </button>
+            <button
+              onClick={() => setPlatformFilter('FACEBOOK')}
+              className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${platformFilter === 'FACEBOOK'
+                  ? 'bg-[#1877F2] text-white font-bold shadow'
+                  : 'text-slate-400 hover:text-white'
+                }`}
+            >
+              <Facebook className="w-3 h-3" />
+              <span>Veltrixhq Page</span>
+            </button>
+            <button
+              onClick={() => setPlatformFilter('LINKEDIN')}
+              className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${platformFilter === 'LINKEDIN'
+                  ? 'bg-[#0A66C2] text-white font-bold shadow'
+                  : 'text-slate-400 hover:text-white'
+                }`}
+            >
+              <LinkedInLogo className="w-3 h-3" />
+              <span>LinkedIn</span>
+            </button>
+          </div>
 
-            {platformFilter === 'FB_PERSONAL' && (
-              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-200">
-                <span>
-                  <strong className="text-emerald-300">Esther-Style Personal Workflow:</strong> Download JPG + copy caption into Facebook&apos;s native <em>&ldquo;Schedule for later&rdquo;</em>, then drop <strong>#1–#8</strong> thread comments after publishing.
-                </span>
-              </div>
-            )}
+          {platformFilter === 'FACEBOOK' && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#1877F2]/10 border border-[#1877F2]/30 text-xs text-slate-200">
+              <span>
+                <strong className="text-white">Veltrixhq Page Automation:</strong> Import Week 1 (2-day portrait offset) directly into Buffer.
+              </span>
+              <a
+                href="/designs/veltrixhq_fb_week1_buffer.csv"
+                download="veltrixhq_fb_week1_buffer.csv"
+                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Week 1 Buffer CSV</span>
+              </a>
+            </div>
+          )}
 
-            {/* Posts For This Selected Day */}
-            <div className="space-y-3">
-              {(() => {
-                const { sched: mobileSched, pub: mobilePub } = getPostsForDay(mobileDay);
-                const hasAny = mobileSched.length > 0 || mobilePub.length > 0;
+          {platformFilter === 'FB_PERSONAL' && (
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-200">
+              <span>
+                <strong className="text-emerald-300">Esther-Style Personal Workflow:</strong> Download JPG + copy caption into Facebook&apos;s native <em>&ldquo;Schedule for later&rdquo;</em>, then drop <strong>#1–#8</strong> thread comments after publishing.
+              </span>
+            </div>
+          )}
 
-                if (!hasAny) {
-                  return (
-                    <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 text-center space-y-3">
-                      <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-400">
-                        <CalendarIcon className="w-5 h-5" />
-                      </div>
-                      <p className="text-xs text-slate-300 font-medium">
-                        No posts scheduled for {new Date(year, month, mobileDay).toLocaleDateString('default', { month: 'short', day: 'numeric' })}.
-                      </p>
-                      <button
-                        onClick={() => {
-                          setNewDate(
-                            `${year}-${String(month + 1).padStart(2, '0')}-${String(mobileDay).padStart(2, '0')}T09:00`
-                          );
-                          setIsModalOpen(true);
-                        }}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-lg shadow-emerald-500/20"
-                      >
-                        <Plus className="w-3.5 h-3.5" />
-                        <span>Add Post to Day {mobileDay}</span>
-                      </button>
-                    </div>
-                  );
-                }
+          {/* Posts For This Selected Day */}
+          <div className="space-y-3">
+            {(() => {
+              const { sched: mobileSched, pub: mobilePub } = getPostsForDay(mobileDay);
+              const hasAny = mobileSched.length > 0 || mobilePub.length > 0;
 
+              if (!hasAny) {
                 return (
-                  <>
-                    {mobileSched.map((post) => {
-                      const postChannel = getChannelForPost(post);
-                      const isLinkedIn = postChannel === 'LINKEDIN';
-                      const isFbPersonal = postChannel === 'FB_PERSONAL';
-                      const isMidday = post.slotType === 'MIDDAY';
-                      const flyerUrl = resolveFlyerForPost(post);
-                      const isMorning = isMorningPost(post);
+                  <div className="bg-slate-950/60 border border-slate-800 rounded-2xl p-6 text-center space-y-3">
+                    <div className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center mx-auto text-slate-400">
+                      <CalendarIcon className="w-5 h-5" />
+                    </div>
+                    <p className="text-xs text-slate-300 font-medium">
+                      No posts scheduled for {new Date(year, month, mobileDay).toLocaleDateString('default', { month: 'short', day: 'numeric' })}.
+                    </p>
+                    <button
+                      onClick={() => {
+                        setNewDate(
+                          `${year}-${String(month + 1).padStart(2, '0')}-${String(mobileDay).padStart(2, '0')}T09:00`
+                        );
+                        setIsModalOpen(true);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold rounded-xl shadow-lg shadow-emerald-500/20"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Add Post to Day {mobileDay}</span>
+                    </button>
+                  </div>
+                );
+              }
 
-                      return (
-                        <div
-                          key={post.id}
-                          className={`p-4 sm:p-5 rounded-2xl border bg-slate-950/90 transition-all flex flex-col justify-between space-y-4 shadow-xl ${
-                            isFbPersonal
-                              ? 'border-emerald-500/40 bg-emerald-950/10'
-                              : isLinkedIn
+              return (
+                <>
+                  {mobileSched.map((post) => {
+                    const postChannel = getChannelForPost(post);
+                    const isLinkedIn = postChannel === 'LINKEDIN';
+                    const isFbPersonal = postChannel === 'FB_PERSONAL';
+                    const isMidday = post.slotType === 'MIDDAY';
+                    const flyerUrl = resolveFlyerForPost(post);
+                    const isMorning = isMorningPost(post);
+
+                    return (
+                      <div
+                        key={post.id}
+                        className={`p-4 sm:p-5 rounded-2xl border bg-slate-950/90 transition-all flex flex-col justify-between space-y-4 shadow-xl ${isFbPersonal
+                            ? 'border-emerald-500/40 bg-emerald-950/10'
+                            : isLinkedIn
                               ? 'border-sky-500/40 bg-sky-950/10'
                               : isMorning
-                              ? 'border-amber-500/40 bg-amber-950/10'
-                              : 'border-blue-500/40 bg-blue-950/10'
+                                ? 'border-amber-500/40 bg-amber-950/10'
+                                : 'border-blue-500/40 bg-blue-950/10'
                           }`}
-                        >
-                          <div className="space-y-3">
-                            {/* Card Header */}
-                            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <span
-                                  className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${
-                                    isFbPersonal
-                                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                                      : isLinkedIn
+                      >
+                        <div className="space-y-3">
+                          {/* Card Header */}
+                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/80 pb-2.5">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${isFbPersonal
+                                    ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                    : isLinkedIn
                                       ? 'bg-[#0A66C2]/20 text-sky-300 border-sky-500/40'
                                       : isMorning
-                                      ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                                      : 'bg-blue-500/20 text-blue-300 border-blue-500/40'
+                                        ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
+                                        : 'bg-blue-500/20 text-blue-300 border-blue-500/40'
                                   }`}
-                                >
-                                  {isFbPersonal ? (
-                                    <User className="w-3 h-3 text-emerald-400" />
-                                  ) : isLinkedIn ? (
-                                    <LinkedInLogo className="w-3 h-3 text-sky-400" />
-                                  ) : isMorning ? (
-                                    <Sun className="w-3 h-3 text-amber-400" />
-                                  ) : (
-                                    <Moon className="w-3 h-3 text-blue-400" />
-                                  )}
-                                  <span>
-                                    {isFbPersonal
-                                      ? (isMidday ? '01:30 PM Text / Card' : isMorning ? '08:30 AM Flyer Thread' : '07:30 PM Reel / Story')
-                                      : isLinkedIn
+                              >
+                                {isFbPersonal ? (
+                                  <User className="w-3 h-3 text-emerald-400" />
+                                ) : isLinkedIn ? (
+                                  <LinkedInLogo className="w-3 h-3 text-sky-400" />
+                                ) : isMorning ? (
+                                  <Sun className="w-3 h-3 text-amber-400" />
+                                ) : (
+                                  <Moon className="w-3 h-3 text-blue-400" />
+                                )}
+                                <span>
+                                  {isFbPersonal
+                                    ? (isMidday ? '01:30 PM Text / Card' : isMorning ? '08:30 AM Flyer Thread' : '07:30 PM Reel / Story')
+                                    : isLinkedIn
                                       ? (isMorning ? 'Morning Peak (LinkedIn)' : 'Evening Peak (LinkedIn)')
                                       : isMorning
-                                      ? '09:00 AM (Automated)'
-                                      : '07:00 PM (Automated)'}
-                                  </span>
+                                        ? '09:00 AM (Automated)'
+                                        : '07:00 PM (Automated)'}
                                 </span>
-                                {(isLinkedIn || isFbPersonal) && post.topicBadge && (
-                                  <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                                    {post.topicBadge}
-                                  </span>
-                                )}
-                              </div>
-
-                              <span className="text-slate-400 font-mono text-[11px]">
-                                {new Date(post.scheduledFor).toLocaleTimeString([], {
-                                  hour: '2-digit',
-                                  minute: '2-digit'
-                                })}
                               </span>
+                              {(isLinkedIn || isFbPersonal) && post.topicBadge && (
+                                <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
+                                  {post.topicBadge}
+                                </span>
+                              )}
                             </div>
 
-                            {/* Prominent Format Requirement Notification Banner (Facebook) */}
-                            {!isLinkedIn && post.formatType === 'RED_BACKGROUND' && (
-                              <div className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between gap-2">
-                                <span>
-                                  {isFbPersonal
-                                    ? 'FORMAT REQUIREMENT: Facebook Native Dark Text Card (No Image)'
-                                    : 'FORMAT REQUIREMENT: Solid Red Background Text Card'}
-                                </span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-rose-500/30 rounded text-rose-100 shrink-0">
-                                  {isFbPersonal ? 'NATIVE CARD' : 'RED BACKGROUND'}
-                                </span>
-                              </div>
-                            )}
-                            {!isLinkedIn && post.formatType === 'PICTURE' && (
-                              <div className="px-3.5 py-2.5 rounded-xl bg-blue-500/15 border border-blue-500/40 text-blue-200 text-xs font-semibold flex items-center justify-between gap-2">
-                                <span>
-                                  {isFbPersonal
-                                    ? 'FORMAT REQUIREMENT: Branded Executive Portrait Flyer'
-                                    : 'FORMAT REQUIREMENT: Attach 10/10 executive portrait image'}
-                                </span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-blue-500/30 rounded text-blue-100 shrink-0">
-                                  {isFbPersonal ? 'PORTRAIT FLYER' : 'EXECUTIVE IMAGE'}
-                                </span>
-                              </div>
-                            )}
-                            {!isLinkedIn && post.formatType === 'TEXT_ONLY' && (
-                              <div className="px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs font-semibold flex items-center justify-between gap-2">
-                                <span>
-                                  {isFbPersonal && post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
-                                    ? 'FORMAT REQUIREMENT: Text Caption + Attach Reels Video Directly (No Image Flyer)'
-                                    : 'FORMAT REQUIREMENT: Post as clean text-only update'}
-                                </span>
-                                <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-700/50 rounded text-slate-200 shrink-0">
-                                  {isFbPersonal && post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
-                                    ? 'REELS VIDEO'
-                                    : 'TEXT ONLY'}
-                                </span>
-                              </div>
-                            )}
+                            <span className="text-slate-400 font-mono text-[11px]">
+                              {new Date(post.scheduledFor).toLocaleTimeString([], {
+                                hour: '2-digit',
+                                minute: '2-digit'
+                              })}
+                            </span>
+                          </div>
 
-                            {/* Audience / C.A.R.E. Pillar indicator */}
-                            {post.carePillars && (
-                              <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold">
-                                <Sparkles className="w-3 h-3" />
-                                <span>
-                                  {isLinkedIn ? `Target Audience: ${post.carePillars}` : `C.A.R.E: ${post.carePillars}`}
-                                </span>
-                              </div>
-                            )}
+                          {/* Prominent Format Requirement Notification Banner (Facebook) */}
+                          {!isLinkedIn && post.formatType === 'RED_BACKGROUND' && (
+                            <div className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between gap-2">
+                              <span>
+                                {isFbPersonal
+                                  ? 'FORMAT REQUIREMENT: Facebook Native Dark Text Card (No Image)'
+                                  : 'FORMAT REQUIREMENT: Solid Red Background Text Card'}
+                              </span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-rose-500/30 rounded text-rose-100 shrink-0">
+                                {isFbPersonal ? 'NATIVE CARD' : 'RED BACKGROUND'}
+                              </span>
+                            </div>
+                          )}
+                          {!isLinkedIn && post.formatType === 'PICTURE' && (
+                            <div className="px-3.5 py-2.5 rounded-xl bg-blue-500/15 border border-blue-500/40 text-blue-200 text-xs font-semibold flex items-center justify-between gap-2">
+                              <span>
+                                {isFbPersonal
+                                  ? 'FORMAT REQUIREMENT: Branded Executive Portrait Flyer'
+                                  : 'FORMAT REQUIREMENT: Attach 10/10 executive portrait image'}
+                              </span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-blue-500/30 rounded text-blue-100 shrink-0">
+                                {isFbPersonal ? 'PORTRAIT FLYER' : 'EXECUTIVE IMAGE'}
+                              </span>
+                            </div>
+                          )}
+                          {!isLinkedIn && post.formatType === 'TEXT_ONLY' && (
+                            <div className="px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700/60 text-slate-300 text-xs font-semibold flex items-center justify-between gap-2">
+                              <span>
+                                {isFbPersonal && post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
+                                  ? 'FORMAT REQUIREMENT: Text Caption + Attach Reels Video Directly (No Image Flyer)'
+                                  : 'FORMAT REQUIREMENT: Post as clean text-only update'}
+                              </span>
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-slate-700/50 rounded text-slate-200 shrink-0">
+                                {isFbPersonal && post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
+                                  ? 'REELS VIDEO'
+                                  : 'TEXT ONLY'}
+                              </span>
+                            </div>
+                          )}
 
-                            {/* Alternative Hook Option B (LinkedIn) */}
-                            {isLinkedIn && post.hookAlternative && (
-                              <div className="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-300 space-y-1">
-                                <div className="flex items-center justify-between">
-                                  <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">
-                                    Alternative Hook (Option B)
-                                  </span>
-                                  <button
-                                    type="button"
-                                    onClick={() => {
-                                      navigator.clipboard.writeText(post.hookAlternative || '');
-                                      setActionSuccess('Hook Option B copied!');
-                                      setTimeout(() => setActionSuccess(null), 2000);
-                                    }}
-                                    className="text-[10px] text-sky-400 hover:text-sky-300 flex items-center gap-1"
-                                  >
-                                    <Copy className="w-3 h-3" />
-                                    <span>Copy Hook B</span>
-                                  </button>
-                                </div>
-                                <p className="italic text-slate-300">{post.hookAlternative}</p>
+                          {/* Audience / C.A.R.E. Pillar indicator */}
+                          {post.carePillars && (
+                            <div className="flex items-center gap-1.5 text-[10px] text-emerald-400 font-semibold">
+                              <Sparkles className="w-3 h-3" />
+                              <span>
+                                {isLinkedIn ? `Target Audience: ${post.carePillars}` : `C.A.R.E: ${post.carePillars}`}
+                              </span>
+                            </div>
+                          )}
+
+                          {/* Alternative Hook Option B (LinkedIn) */}
+                          {isLinkedIn && post.hookAlternative && (
+                            <div className="px-3 py-2 rounded-xl bg-slate-900/70 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+                              <div className="flex items-center justify-between">
+                                <span className="font-semibold text-slate-400 uppercase tracking-wider text-[10px]">
+                                  Alternative Hook (Option B)
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    navigator.clipboard.writeText(post.hookAlternative || '');
+                                    setActionSuccess('Hook Option B copied!');
+                                    setTimeout(() => setActionSuccess(null), 2000);
+                                  }}
+                                  className="text-[10px] text-sky-400 hover:text-sky-300 flex items-center gap-1"
+                                >
+                                  <Copy className="w-3 h-3" />
+                                  <span>Copy Hook B</span>
+                                </button>
                               </div>
-                            )}
+                              <p className="italic text-slate-300">{post.hookAlternative}</p>
+                            </div>
+                          )}
 
                           {/* Flyer / Visual Thumbnail (if attached) */}
                           {flyerUrl && (
@@ -3425,12 +3428,11 @@ export const ContentCalendarPage: React.FC = () => {
                             </div>
                           )}
 
-                            {/* Caption (Show full post text on LinkedIn and FB Personal so hooks & lists are readable) */}
+                          {/* Caption (Show full post text on LinkedIn and FB Personal so hooks & lists are readable) */}
                           {(isFbPersonal || post.formatType !== 'RED_BACKGROUND') && (
                             <p
-                              className={`text-xs text-slate-200 whitespace-pre-wrap leading-relaxed ${
-                                isLinkedIn || isFbPersonal ? '' : 'line-clamp-4'
-                              }`}
+                              className={`text-xs text-slate-200 whitespace-pre-wrap leading-relaxed ${isLinkedIn || isFbPersonal ? '' : 'line-clamp-4'
+                                }`}
                             >
                               {post.caption}
                             </p>
@@ -3501,167 +3503,166 @@ export const ContentCalendarPage: React.FC = () => {
                               </div>
                             )
                           )}
-                          </div>
+                        </div>
 
-                          {/* Card Footer Actions */}
-                          <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80">
-                            {isLinkedIn ? (
-                              <span className="text-[11px] font-mono text-slate-400">
-                                {post.caption.trim().split(/\s+/).length} words &bull; Manual image on LinkedIn if desired
-                              </span>
-                            ) : isFbPersonal && post.formatType !== 'PICTURE' ? (
-                              <span className="text-[11px] font-mono text-slate-400">
-                                {post.caption.trim().split(/\s+/).length} words &bull;{' '}
-                                {post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
-                                  ? 'Attach Reels video directly on Facebook'
-                                  : 'No image needed'}
-                              </span>
-                            ) : flyerUrl ? (
-                              <div className="flex items-center gap-2.5 flex-wrap">
-                                <button
-                                  onClick={() =>
-                                    setLightboxFlyer({
-                                      url: flyerUrl,
-                                      title: post.topicBadge || 'Flyer',
-                                      badge: post.channel
-                                    })
-                                  }
-                                  className="text-[11px] text-blue-400 font-semibold hover:underline flex items-center gap-1"
-                                >
-                                  <Eye className="w-3.5 h-3.5" />
-                                  <span>View</span>
-                                </button>
-                                <a
-                                  href={flyerUrl}
-                                  download={flyerUrl.split('/').pop() || 'veltrix-flyer.jpg'}
-                                  className="text-[11px] text-emerald-400 font-semibold hover:underline flex items-center gap-1"
-                                >
-                                  <Download className="w-3.5 h-3.5" />
-                                  <span>Download JPG</span>
-                                </a>
-                                <button
-                                  onClick={() => handleRemovePostFlyer(post.id)}
-                                  className="text-[11px] text-rose-400 font-semibold hover:underline flex items-center gap-1"
-                                >
-                                  <Trash2 className="w-3 h-3" />
-                                  <span>Remove</span>
-                                </button>
-                              </div>
-                            ) : (
-                              <label
-                                className={`cursor-pointer text-[11px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all ${
-                                  isMorningPost(post)
-                                    ? 'text-amber-300 bg-amber-500/10 border-amber-500/30'
-                                    : 'text-blue-300 bg-blue-500/10 border-blue-500/30'
-                                }`}
+                        {/* Card Footer Actions */}
+                        <div className="pt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80">
+                          {isLinkedIn ? (
+                            <span className="text-[11px] font-mono text-slate-400">
+                              {post.caption.trim().split(/\s+/).length} words &bull; Manual image on LinkedIn if desired
+                            </span>
+                          ) : isFbPersonal && post.formatType !== 'PICTURE' ? (
+                            <span className="text-[11px] font-mono text-slate-400">
+                              {post.caption.trim().split(/\s+/).length} words &bull;{' '}
+                              {post.slotType === 'EVENING' && post.topicBadge?.includes('REEL')
+                                ? 'Attach Reels video directly on Facebook'
+                                : 'No image needed'}
+                            </span>
+                          ) : flyerUrl ? (
+                            <div className="flex items-center gap-2.5 flex-wrap">
+                              <button
+                                onClick={() =>
+                                  setLightboxFlyer({
+                                    url: flyerUrl,
+                                    title: post.topicBadge || 'Flyer',
+                                    badge: post.channel
+                                  })
+                                }
+                                className="text-[11px] text-blue-400 font-semibold hover:underline flex items-center gap-1"
                               >
-                                <Upload className="w-3 h-3" />
-                                <span>Upload {isMorningPost(post) ? '9:00 AM' : '6:00 PM'} Flyer</span>
-                                <input
-                                  type="file"
-                                  accept="image/*"
-                                  className="hidden"
-                                  onChange={(e) => handleSinglePostFlyerUpload(post.id, e)}
-                                />
-                              </label>
-                            )}
+                                <Eye className="w-3.5 h-3.5" />
+                                <span>View</span>
+                              </button>
+                              <a
+                                href={flyerUrl}
+                                download={flyerUrl.split('/').pop() || 'veltrix-flyer.jpg'}
+                                className="text-[11px] text-emerald-400 font-semibold hover:underline flex items-center gap-1"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                                <span>Download JPG</span>
+                              </a>
+                              <button
+                                onClick={() => handleRemovePostFlyer(post.id)}
+                                className="text-[11px] text-rose-400 font-semibold hover:underline flex items-center gap-1"
+                              >
+                                <Trash2 className="w-3 h-3" />
+                                <span>Remove</span>
+                              </button>
+                            </div>
+                          ) : (
+                            <label
+                              className={`cursor-pointer text-[11px] font-semibold flex items-center gap-1.5 px-2.5 py-1 rounded-lg border transition-all ${isMorningPost(post)
+                                  ? 'text-amber-300 bg-amber-500/10 border-amber-500/30'
+                                  : 'text-blue-300 bg-blue-500/10 border-blue-500/30'
+                                }`}
+                            >
+                              <Upload className="w-3 h-3" />
+                              <span>Upload {isMorningPost(post) ? '9:00 AM' : '6:00 PM'} Flyer</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                className="hidden"
+                                onChange={(e) => handleSinglePostFlyerUpload(post.id, e)}
+                              />
+                            </label>
+                          )}
 
-                            <div className="flex items-center gap-2">
+                          <div className="flex items-center gap-2">
+                            <button
+                              onClick={() => {
+                                navigator.clipboard.writeText(post.caption);
+                                setActionSuccess('Caption copied to clipboard!');
+                                setTimeout(() => setActionSuccess(null), 2500);
+                              }}
+                              className="px-2.5 py-1 text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg"
+                            >
+                              Copy
+                            </button>
+                            {isLinkedIn ? (
+                              <button
+                                onClick={() => handlePublishNow(post.id)}
+                                disabled={publishingId === post.id}
+                                className="px-3 py-1.5 text-xs font-bold bg-[#0A66C2] hover:bg-[#0958a8] text-white rounded-lg flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                              >
+                                <LinkedInLogo className="w-3 h-3" />
+                                <span>{publishingId === post.id ? 'Opening...' : 'Post on LinkedIn'}</span>
+                              </button>
+                            ) : isFbPersonal ? (
                               <button
                                 onClick={() => {
                                   navigator.clipboard.writeText(post.caption);
-                                  setActionSuccess('Caption copied to clipboard!');
-                                  setTimeout(() => setActionSuccess(null), 2500);
+                                  setActionSuccess('Caption copied! Opening Facebook to schedule/post...');
+                                  setTimeout(() => setActionSuccess(null), 3500);
+                                  window.open('https://www.facebook.com/me', '_blank');
                                 }}
-                                className="px-2.5 py-1 text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg"
+                                className="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg flex items-center gap-1.5 shadow-sm"
                               >
-                                Copy
+                                <ExternalLink className="w-3 h-3" />
+                                <span>Copy &amp; Open FB Profile</span>
                               </button>
-                              {isLinkedIn ? (
-                                <button
-                                  onClick={() => handlePublishNow(post.id)}
-                                  disabled={publishingId === post.id}
-                                  className="px-3 py-1.5 text-xs font-bold bg-[#0A66C2] hover:bg-[#0958a8] text-white rounded-lg flex items-center gap-1.5 shadow-sm disabled:opacity-50"
-                                >
-                                  <LinkedInLogo className="w-3 h-3" />
-                                  <span>{publishingId === post.id ? 'Opening...' : 'Post on LinkedIn'}</span>
-                                </button>
-                              ) : isFbPersonal ? (
-                                <button
-                                  onClick={() => {
-                                    navigator.clipboard.writeText(post.caption);
-                                    setActionSuccess('Caption copied! Opening Facebook to schedule/post...');
-                                    setTimeout(() => setActionSuccess(null), 3500);
-                                    window.open('https://www.facebook.com/me', '_blank');
-                                  }}
-                                  className="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg flex items-center gap-1.5 shadow-sm"
-                                >
-                                  <ExternalLink className="w-3 h-3" />
-                                  <span>Copy &amp; Open FB Profile</span>
-                                </button>
-                              ) : (
-                                <button
-                                  onClick={() => handlePublishNow(post.id)}
-                                  disabled={publishingId === post.id}
-                                  className="px-3 py-1.5 text-xs font-semibold bg-[#1877F2] hover:bg-[#166fe5] text-white rounded-lg flex items-center gap-1.5 shadow-sm disabled:opacity-50"
-                                >
-                                  {publishingId === post.id ? (
-                                    <>
-                                      <RefreshCw className="w-3 h-3 animate-spin" />
-                                      <span>Publishing...</span>
-                                    </>
-                                  ) : (
-                                    <>
-                                      <Facebook className="w-3 h-3" />
-                                      <span>Publish to Facebook</span>
-                                    </>
-                                  )}
-                                </button>
-                              )}
-                            </div>
+                            ) : (
+                              <button
+                                onClick={() => handlePublishNow(post.id)}
+                                disabled={publishingId === post.id}
+                                className="px-3 py-1.5 text-xs font-semibold bg-[#1877F2] hover:bg-[#166fe5] text-white rounded-lg flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                              >
+                                {publishingId === post.id ? (
+                                  <>
+                                    <RefreshCw className="w-3 h-3 animate-spin" />
+                                    <span>Publishing...</span>
+                                  </>
+                                ) : (
+                                  <>
+                                    <Facebook className="w-3 h-3" />
+                                    <span>Publish to Facebook</span>
+                                  </>
+                                )}
+                              </button>
+                            )}
                           </div>
                         </div>
-                      );
-                    })}
-
-                    {/* Published Posts for this Day */}
-                    {mobilePub.map((post) => (
-                      <div
-                        key={post.id}
-                        className="p-3.5 rounded-xl bg-slate-950/60 border border-emerald-500/20 text-xs space-y-2"
-                      >
-                        <div className="flex items-center justify-between">
-                          <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>
-                              {post.channel === 'LINKEDIN'
-                                ? 'Published to LinkedIn'
-                                : 'Published to Facebook'}
-                            </span>
-                          </span>
-                          {post.permalinkUrl ? (
-                            <a
-                              href={post.permalinkUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
-                            >
-                              <span>View Live</span>
-                              <ExternalLink className="w-3 h-3" />
-                            </a>
-                          ) : (
-                            <span className="text-slate-400">Live</span>
-                          )}
-                        </div>
-                        <p className="text-slate-300 line-clamp-2 leading-relaxed">{post.caption}</p>
                       </div>
-                    ))}
-                  </>
-                );
-              })()}
-            </div>
+                    );
+                  })}
+
+                  {/* Published Posts for this Day */}
+                  {mobilePub.map((post) => (
+                    <div
+                      key={post.id}
+                      className="p-3.5 rounded-xl bg-slate-950/60 border border-emerald-500/20 text-xs space-y-2"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
+                          <CheckCircle2 className="w-3.5 h-3.5" />
+                          <span>
+                            {post.channel === 'LINKEDIN'
+                              ? 'Published to LinkedIn'
+                              : 'Published to Facebook'}
+                          </span>
+                        </span>
+                        {post.permalinkUrl ? (
+                          <a
+                            href={post.permalinkUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
+                          >
+                            <span>View Live</span>
+                            <ExternalLink className="w-3 h-3" />
+                          </a>
+                        ) : (
+                          <span className="text-slate-400">Live</span>
+                        )}
+                      </div>
+                      <p className="text-slate-300 line-clamp-2 leading-relaxed">{post.caption}</p>
+                    </div>
+                  ))}
+                </>
+              );
+            })()}
           </div>
         </div>
+      </div>
 
       {/* ===================================================================== */}
       {/* FULLSCREEN LIGHTBOX FLYER MODAL: INSPECT & DOWNLOAD 1080x1080 FLYER */}
@@ -3760,11 +3761,10 @@ export const ContentCalendarPage: React.FC = () => {
                     onClick={() => {
                       setSelectedChannel('LINKEDIN');
                     }}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
-                      selectedChannel === 'LINKEDIN'
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${selectedChannel === 'LINKEDIN'
                         ? 'bg-[#0A66C2] text-white border-sky-400 shadow'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
-                    }`}
+                      }`}
                   >
                     <LinkedInLogo className="w-4 h-4" />
                     <span>LinkedIn</span>
@@ -3775,11 +3775,10 @@ export const ContentCalendarPage: React.FC = () => {
                     onClick={() => {
                       setSelectedChannel('FACEBOOK');
                     }}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
-                      selectedChannel === 'FACEBOOK'
+                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${selectedChannel === 'FACEBOOK'
                         ? 'bg-blue-600 text-white border-blue-500 shadow'
                         : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
-                    }`}
+                      }`}
                   >
                     <Facebook className="w-4 h-4" />
                     <span>Facebook</span>
