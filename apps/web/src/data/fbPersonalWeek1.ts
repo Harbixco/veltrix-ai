@@ -23,7 +23,7 @@ export interface ThreadScheduledPost {
 
 export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   // =========================================================================
-  // DAY 1 — DEC 04, 2026 (Portrait: Studio Suit + Glasses)
+  // DAY 1: DEC 04, 2026 (Portrait: Studio Suit + Glasses)
   // =========================================================================
   {
     id: 'fbp_2026_12_04_am',
@@ -33,12 +33,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'TRUST & CREDIBILITY',
     formatType: 'PICTURE',
     carePillars: 'Authority + Conversion',
-    caption: `Customers do not pay the cheapest business. They pay the business that looks most trustworthy.\n\nWhat makes customers trust one business website over another?\n\n3 credibility pillars — A Thread 👇`,
+    caption: `Customers do not pay the cheapest business. They pay the business that looks most trustworthy.\n\nWhat makes customers trust one business website over another?\n\nHere are the 3 credibility pillars.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Pillar 1 — Visual Clarity in 5 Seconds.\nA stranger opening your website on a phone should immediately see WHAT you do, WHO you serve, and HOW to reach you without zooming in or guessing.`,
-      `2/ Pillar 2 — Real Proof, Not Generic Claims.\nAnyone can write "We are the best in Lagos." Real proof shows clear service breakdowns, real client work, verified office details, and a working WhatsApp/call line.`,
-      `3/ Pillar 3 — Effortless Next Step.\nIf a client wants to hire you at 9 PM on Sunday, they should be able to message you cleanly or inspect your services in 2 taps — not hit broken links or wait days for replies.`,
-      `4/ Want me to test how trustworthy your current website or page looks to buyers? Comment "AUDIT" below — or inspect live industry demos at veltrixhub.ng / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ PILLAR 1: VISUAL CLARITY IN 5 SECONDS\nA stranger opening your website on a phone should immediately see WHAT you do, WHO you serve, and HOW to reach you without zooming in or guessing.`,
+      `2/ PILLAR 2: REAL PROOF, NOT GENERIC CLAIMS\nAnyone can write "We are the best in Lagos." Real proof shows clear service breakdowns, real client work, verified office details, and a working WhatsApp/call line.`,
+      `3/ PILLAR 3: EFFORTLESS NEXT STEP\nIf a client wants to hire you at 9 PM on Sunday, they should be able to message you cleanly or inspect your services in 2 taps, not hit broken links or wait days for replies.`,
+      `4/ Want me to test how trustworthy your current website or page looks to buyers? Comment "AUDIT" below, or inspect live industry demos at veltrixhub.ng and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day01-dec04-trust-pillars.jpg'],
     scheduledFor: '2026-12-04T07:30:00.000Z',
@@ -52,7 +52,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'TEXT THREAD — NO IMAGE',
+    topicBadge: 'TEXT THREAD (NO IMAGE)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Curiosity + Viral List',
     caption: `HABITS I STOLE FROM BUSINESSES THAT GET CLIENTS EVERY SINGLE WEEK WITHOUT BEGGING:\n\n1. They make it stupidly easy for a stranger to understand what they sell in 5 seconds.\n\nMore in the comments 👇`,
@@ -60,7 +60,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
       `2. They stop hiding behind DMs only. They have a fast, clean website that answers buyer questions before anyone even says "Hi".`,
       `3. They show their real face, office, or finished work consistently instead of reposting generic quotes every day.`,
       `4. They respond fast. Pre-qualified inquiry links and clear service pages keep warm buyers from jumping to the next vendor.`,
-      `5. They look worth the money online even before the client picks up the phone.\n\nComment "DEMO" if you want a live preview website tailored for your business — or message WhatsApp:\nhttps://wa.me/2348087098270`
+      `5. They look worth the money online even before the client picks up the phone.\n\nComment "DEMO" if you want a live preview website tailored for your business, or message WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
     scheduledFor: '2026-12-04T12:30:00.000Z',
@@ -75,10 +75,10 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'DEMO REEL — ATTACH VIDEO',
+    topicBadge: 'DEMO REEL (ATTACH VIDEO)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Proof + Lead Generation',
-    caption: `We just finished building a brand-new website template for Nigerian Law Firms — clean mobile layout, partner profiles, practice areas, and instant WhatsApp consultation booking.\n\nIf you want a custom preview configured with YOUR business name, city, and WhatsApp line for free, comment "PREVIEW" and your business name 👇`,
+    caption: `We just finished building a brand new website template for Nigerian Law Firms with a clean mobile layout, partner profiles, practice areas, and instant WhatsApp consultation booking.\n\nIf you want a custom preview configured with YOUR business name, city, and WhatsApp line for free, comment "PREVIEW" and your business name 👇`,
     threadComments: [
       `1/ Most law firms, clinics, and commercial contractors still send corporate clients to Gmail addresses or slow sites that break on mobile.`,
       `2/ Test the live Law Firm website experience right on your phone here: https://www.veltrixhub.ng/law-firm\n\nWant yours customized with your firm name? Message me on WhatsApp:\nhttps://wa.me/2348087098270`
@@ -87,13 +87,13 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     scheduledFor: '2026-12-04T18:30:00.000Z',
     status: 'SCHEDULED',
     imageNeeded: false,
-    imageType: '25s Screen-Recording Reel',
-    imageRecommendation: 'Copy caption above and attach your 25s mobile screen-recording Reels video directly on Facebook (no image flyer).',
+    imageType: '25s Screen Recording Reel',
+    imageRecommendation: 'Copy caption above and attach your 25s mobile screen recording Reels video directly on Facebook (no image flyer).',
     page: { pageName: 'Agbaje Abiodun Kayode (FB Personal)', pageId: 'AgbajeAbiodunKayode_FB' },
   },
 
   // =========================================================================
-  // DAY 2 — DEC 05, 2026 (Portrait: Navy Suit)
+  // DAY 2: DEC 05, 2026 (Portrait: Navy Suit)
   // =========================================================================
   {
     id: 'fbp_2026_12_05_am',
@@ -103,12 +103,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'SALES PSYCHOLOGY',
     formatType: 'PICTURE',
     carePillars: 'Pain Point + Authority',
-    caption: `Nothing drains a business owner faster than typing full explanations 20 times a day only for the person to disappear after hearing the price.\n\nCustomers ask "How much?" and vanish.\n\nHere are the real reasons why — A Thread 👇`,
+    caption: `Nothing drains a business owner faster than typing full explanations 20 times a day only for the person to disappear after hearing the price.\n\nCustomers ask "How much?" and vanish.\n\nHere are the real reasons why.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Reason 1: No context before cost.\nIf someone lands cold and sees a price with zero portfolio, process, or reviews beside it, ANY price feels expensive.`,
-      `2/ Reason 2: You look identical to cheaper vendors.\nIf you sell through plain chat texts just like an unverified side hustle, buyers compare you strictly on cheapness.`,
-      `3/ Reason 3: Friction in booking.\nSerious clients don't want 14 back-and-forth texts just to learn your scope, timeline, and how to schedule or deposit.`,
-      `4/ Fix the pre-frame: a clean website explains your value and proof BEFORE they tap WhatsApp.\n\nComment "FIX" + what you sell for a quick tip — or chat on WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ REASON 1: NO CONTEXT BEFORE COST\nIf someone lands cold and sees a price with zero portfolio, process, or reviews beside it, ANY price feels expensive.`,
+      `2/ REASON 2: YOU LOOK IDENTICAL TO CHEAPER VENDORS\nIf you sell through plain chat texts just like an unverified side hustle, buyers compare you strictly on cheapness.`,
+      `3/ REASON 3: FRICTION IN BOOKING\nSerious clients don't want 14 back and forth texts just to learn your scope, timeline, and how to schedule or deposit.`,
+      `4/ Fix the positioning first: a clean website explains your value and proof BEFORE they tap WhatsApp.\n\nComment "FIX" + what you sell for a quick tip, or chat on WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day02-dec05-how-much-disappear.jpg'],
     scheduledFor: '2026-12-05T07:30:00.000Z',
@@ -122,7 +122,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'NATIVE DARK CARD — INTERACTIVE AUDIT',
+    topicBadge: 'NATIVE DARK CARD (INTERACTIVE AUDIT)',
     formatType: 'RED_BACKGROUND',
     carePillars: 'Engagement + Inbound Leads',
     caption: `Drop your business website link or Instagram handle in the comments.\n\nTonight I'll review 5 of them for free and tell you the #1 thing stopping visitors from buying.`,
@@ -143,12 +143,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'DEMO REEL — ATTACH VIDEO',
+    topicBadge: 'DEMO REEL (ATTACH VIDEO)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Tech Authority + DM Funnel',
     caption: `Most Nigerian businesses lose 60% of online leads simply because nobody answered at 10 PM or the customer couldn't find clear services on mobile.\n\nWe built an automated demo preview system + WhatsApp booking flow across 18 industries (Contractors, Clinics, Law Firms, Auto Repair, E-Commerce).\n\nComment "SYSTEM" if you want to see how it works for your niche 👇`,
     threadComments: [
-      `1/ Instead of explaining your services over and over, your custom page lets prospects browse packages and send a pre-filled WhatsApp inquiry in 1 tap.`,
+      `1/ Instead of explaining your services over and over, your custom page lets prospects browse packages and send a structured WhatsApp inquiry in one tap.`,
       `2/ Drop your business name + city in the comments or message WhatsApp directly for your live industry preview:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
@@ -161,7 +161,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   },
 
   // =========================================================================
-  // DAY 3 — DEC 06, 2026 (Portrait: Glass Office Black Shirt)
+  // DAY 3: DEC 06, 2026 (Portrait: Glass Office Black Shirt)
   // =========================================================================
   {
     id: 'fbp_2026_12_06_am',
@@ -171,12 +171,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'CONVERSION DIAGNOSTIC',
     formatType: 'PICTURE',
     carePillars: 'Clarity + Website Audit',
-    caption: `You can pay for Meta ads all month and still make zero sales if people bounce off your page in silence.\n\n3 signs your website is losing buyers before they ever message you — A Thread 👇`,
+    caption: `You can pay for Meta ads all month and still make zero sales if people bounce off your page in silence.\n\n3 signs your website is losing buyers before they ever message you.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Sign 1 — Slow Mobile Load + Cluttered Top Screen.\nOver 85% of Nigerian clients open links on mobile data. If your page stalls for 5+ seconds or hides the offer under giant banners, they hit Back.`,
-      `2/ Sign 2 — Vague Headline That Says Nothing.\n"Welcome to Excellence Group." A busy Managing Director won't spend 10 seconds guessing whether you sell solar, legal counsel, or catering.`,
-      `3/ Sign 3 — Weak or Hidden Contact CTA.\nTiny links buried in a footer or a broken contact form with zero WhatsApp fallback kills urgent inquiries instantly.`,
-      `4/ Fixing these 3 can double inquiries without raising ad spend.\n\nComment "CHECK" for a 3-point speed & headline review — or inspect clean examples at veltrixhub.ng / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ SIGN 1: SLOW MOBILE LOAD & CLUTTERED TOP SCREEN\nOver 85% of Nigerian clients open links on mobile data. If your page stalls for 5+ seconds or hides the offer under giant banners, they hit Back.`,
+      `2/ SIGN 2: VAGUE HEADLINE THAT SAYS NOTHING\n"Welcome to Excellence Group." A busy Managing Director won't spend 10 seconds guessing whether you sell solar, legal counsel, or catering.`,
+      `3/ SIGN 3: WEAK OR HIDDEN CONTACT BUTTON\nTiny links buried in a footer or a broken contact form with zero WhatsApp fallback kills urgent inquiries instantly.`,
+      `4/ Fixing these 3 can double inquiries without raising ad spend.\n\nComment "CHECK" for a 3-point speed & headline review, or inspect clean examples at veltrixhub.ng and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day03-dec06-losing-buyers.jpg'],
     scheduledFor: '2026-12-06T07:30:00.000Z',
@@ -195,7 +195,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     carePillars: 'Positioning + Discovery',
     caption: `Dear Meta algorithm,\n\nBring me Nigerian & global business owners, lawyers, contractors, clinic directors, and store founders who are tired of losing serious clients because of weak online visibility.\n\nWe don't just build websites. We build digital trust.\n\nLet's connect in the comments 👇`,
     threadComments: [
-      `1/ Introduce yourself in 1 line below — what business do you run and what city are you based in? Let other founders connect with you too 👇`,
+      `1/ Introduce yourself in 1 line below: what business do you run and what city are you based in? Let other founders connect with you too 👇`,
       `2/ Need a high-converting website or custom automation for your brand this quarter? Message WhatsApp directly:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
@@ -203,7 +203,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     status: 'SCHEDULED',
     imageNeeded: false,
     imageType: 'TEXT ONLY',
-    imageRecommendation: 'Text-only or Facebook native dark card background — drives local founder networking comments.',
+    imageRecommendation: 'Text-only or Facebook native dark card background to drive local founder networking comments.',
     page: { pageName: 'Agbaje Abiodun Kayode (FB Personal)', pageId: 'AgbajeAbiodunKayode_FB' },
   },
   {
@@ -211,12 +211,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'SUNDAY STORY — TEXT ONLY',
+    topicBadge: 'SUNDAY STORY (TEXT ONLY)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Human Relatability + Trust',
-    caption: `One rule I follow at Veltrix Hub:\n\nNever pitch a generic promise when you can show the client their actual website preview first.\n\nThis week alone, our Nigerian outreach templates helped founders visualize exactly how their firm looks on mobile before spending ₦1.\n\nWhich industry should we design a brand-new demo template for next?`,
+    caption: `One rule I follow at Veltrix Hub:\n\nNever pitch a generic promise when you can show the client their actual website preview first.\n\nThis week alone, our Nigerian outreach templates helped founders visualize exactly how their firm looks on mobile before spending ₦1.\n\nWhich industry should we design a brand new demo template for next?`,
     threadComments: [
-      `1/ Drop your industry below — Real Estate, Logistics, Fashion, Solar, Dental, Legal, Construction — and we may feature yours next!`,
+      `1/ Drop your industry below (Real Estate, Logistics, Fashion, Solar, Dental, Legal, Construction) and we may feature yours next!`,
       `2/ Want to preview our existing 18 live templates? Check https://www.veltrixhub.ng/templates or message WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
@@ -229,7 +229,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   },
 
   // =========================================================================
-  // DAY 4 — DEC 07, 2026 (Portrait: Veltrix Hub Crewneck)
+  // DAY 4: DEC 07, 2026 (Portrait: Veltrix Hub Crewneck)
   // =========================================================================
   {
     id: 'fbp_2026_12_07_am',
@@ -239,13 +239,13 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'WHATSAPP CONVERSION TUTORIAL',
     formatType: 'PICTURE',
     carePillars: 'Practical Value + Shares',
-    caption: `90% of Nigerian businesses close sales on WhatsApp — yet most lose warm buyers within the first 60 seconds.\n\n5 WhatsApp mistakes turning your buyers away before you run another ad — A Thread 👇`,
+    caption: `90% of Nigerian businesses close sales on WhatsApp, yet most lose warm buyers within the first 60 seconds.\n\n5 WhatsApp mistakes turning your buyers away before you run another ad.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Mistake 1 — Forcing buyers to save a raw phone number manually instead of using a 1-click pre-filled WhatsApp link ("Hello, I want to book...").`,
-      `2/ Mistake 2 — Sending a blank "How can I help you?" auto-reply with no menu, no hours, and no link to your services or pricing guide.`,
-      `3/ Mistake 3 — Relying ONLY on 24-hour WhatsApp Status updates. If a client checks your business 2 days later, your best offer has already vanished.`,
-      `4/ Mistake 4 — Typing long blocks of chat text instead of linking a structured web catalog or service page where clients can inspect packages cleanly.`,
-      `5/ Mistake 5 — Zero follow-up on quiet chats (Day 2 & Day 5).\n\nWant automated WhatsApp routing paired with a clean site? Comment "BOT" or check veltrixhub.ng / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ MISTAKE 1: FORCING BUYERS TO SAVE RAW NUMBERS\nUse a 1-click pre-filled WhatsApp link ("Hello, I want to book...") instead of making busy prospects type digits manually.`,
+      `2/ MISTAKE 2: BLANK GREETINGS WITH NO MENU\nNever send an automated reply like "How can I help you?" with no service menu, no hours, and no link to your pricing guide.`,
+      `3/ MISTAKE 3: RELYING ONLY ON 24-HOUR STATUS UPDATES\nIf a serious buyer checks your business 2 days later, your best offer on WhatsApp Status has already vanished.`,
+      `4/ MISTAKE 4: SENDING LONG WALLS OF CHAT TEXT\nInstead of pasting giant paragraphs in WhatsApp, link a structured service page where clients inspect packages cleanly.`,
+      `5/ MISTAKE 5: ZERO FOLLOW UP ON QUIET CHATS (DAY 2 & DAY 5)\nWant automated WhatsApp routing paired with a clean site? Comment "BOT" or check veltrixhub.ng and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day04-dec07-whatsapp-mistakes.jpg'],
     scheduledFor: '2026-12-07T07:30:00.000Z',
@@ -259,15 +259,15 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'TEXT LIST — MONDAY RESET',
+    topicBadge: 'TEXT LIST (MONDAY RESET)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Discipline + B2B Authority',
     caption: `5 THINGS HIGH-PAYING CLIENTS CHECK IN SILENCE BEFORE THEY EVER BOOK YOU:\n\n1. Whether your brand name looks credible when searched on Google.\n\nFull checklist in the comments 👇`,
     threadComments: [
-      `2. Whether you use an official domain & business website vs. only a personal Gmail or social bio.`,
-      `3. Whether your mobile pages load fast and feel intentional — or break with sloppy links and placeholders.`,
+      `2. Whether you use an official domain & business website instead of only a personal Gmail or social bio.`,
+      `3. Whether your mobile pages load fast and feel intentional, or break with sloppy links and placeholders.`,
       `4. Real proof of work: client outcomes, team credentials, physical office address, and clear process.`,
-      `5. How fast and organized your booking or WhatsApp inquiry flow feels on the first tap.\n\nComment "READY" for our website trust checklist — or upgrade yours here: https://wa.me/2348087098270`
+      `5. How fast and organized your booking or WhatsApp inquiry flow feels on the first tap.\n\nComment "READY" for our website trust checklist, or upgrade yours here: https://wa.me/2348087098270`
     ],
     mediaUrls: [],
     scheduledFor: '2026-12-07T12:30:00.000Z',
@@ -281,10 +281,10 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'DEMO REEL — ATTACH VIDEO',
+    topicBadge: 'DEMO REEL (ATTACH VIDEO)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Portfolio Proof',
-    caption: `Construction firms & engineering contractors often lose corporate bids not because they lack equipment — but because decision-makers check their website and find nothing.\n\nWe built a dedicated General Contractor & Engineering website experience that presents your projects, capabilities, and quote flow cleanly.\n\nWant one configured with your firm name? Comment "CONTRACTOR" below 👇`,
+    caption: `Construction firms & engineering contractors often lose corporate bids not because they lack equipment, but because decision-makers check their website and find nothing.\n\nWe built a dedicated General Contractor & Engineering website experience that presents your projects, capabilities, and quote flow cleanly.\n\nWant one configured with your firm name? Comment "CONTRACTOR" below 👇`,
     threadComments: [
       `1/ Preview the live General Contractor & Engineering layout right on mobile here: https://www.veltrixhub.ng/contractor`,
       `2/ Send us your firm name and city on WhatsApp and we will configure a live preview link for your team:\nhttps://wa.me/2348087098270`
@@ -299,7 +299,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   },
 
   // =========================================================================
-  // DAY 5 — DEC 08, 2026 (Portrait: Studio Suit + Glasses)
+  // DAY 5: DEC 08, 2026 (Portrait: Studio Suit + Glasses)
   // =========================================================================
   {
     id: 'fbp_2026_12_08_am',
@@ -309,12 +309,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'WEBSITE ROI',
     formatType: 'PICTURE',
     carePillars: 'Authority + Persuasion',
-    caption: `Your time is too expensive to keep explaining the same 5 paragraphs in DMs to every unqualified browser.\n\nWhy a sharp website closes clients faster than typing DMs — A Thread 👇`,
+    caption: `Your time is too expensive to keep explaining the same 5 paragraphs in DMs to every unqualified browser.\n\nWhy a sharp website closes clients faster than typing DMs.\n\nA Thread 👇`,
     threadComments: [
-      `1/ 24/7 Pre-Selling: Serious buyers inspect your services, past work, and starting scope on your site BEFORE they tap WhatsApp — so chats start warmer.`,
-      `2/ Instant Corporate Verification: Decision-makers verify your business credentials cleanly at midnight without waiting for you to come online.`,
-      `3/ Google Search Visibility: People searching "law firm in Lagos" or "dental clinic in Abuja" find structured websites — never private WhatsApp chats.`,
-      `4/ Stop repeating the same basics 15 times a day.\n\nComment "SITE" + your industry for a matching live demo — or browse veltrixhub.ng / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ 24/7 PRE-SELLING\nSerious buyers inspect your services, past work, and starting scope on your site BEFORE they tap WhatsApp, so every chat starts warmer.`,
+      `2/ INSTANT CORPORATE VERIFICATION\nDecision-makers verify your business credentials cleanly at midnight without waiting for you to come online.`,
+      `3/ GOOGLE SEARCH VISIBILITY\nPeople searching "law firm in Lagos" or "dental clinic in Abuja" find structured websites, never private WhatsApp chats.`,
+      `4/ Stop repeating the same basics 15 times a day.\n\nComment "SITE" + your industry for a matching live demo, or browse veltrixhub.ng and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day05-dec08-website-sells-faster.jpg'],
     scheduledFor: '2026-12-08T07:30:00.000Z',
@@ -328,12 +328,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'NATIVE CARD — QUICK QUESTION',
+    topicBadge: 'NATIVE CARD (QUICK QUESTION)',
     formatType: 'RED_BACKGROUND',
     carePillars: 'Replies + Market Research',
-    caption: `Honest question for business owners:\n\nWhen a new customer finds you online today, where do you send them first — Website, Instagram, or WhatsApp?`,
+    caption: `Honest question for business owners:\n\nWhen a new customer finds you online today, where do you send them first: Website, Instagram, or WhatsApp?`,
     threadComments: [
-      `1/ Drop yours below — plus tell me what industry you're in and I'll reply with one quick conversion tip for your setup 👇`
+      `1/ Drop yours below, plus tell me what industry you're in and I'll reply with one quick conversion tip for your setup 👇`
     ],
     mediaUrls: [],
     scheduledFor: '2026-12-08T12:30:00.000Z',
@@ -347,10 +347,10 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'ENGINEERING PROOF — TEXT ONLY',
+    topicBadge: 'ENGINEERING PROOF (TEXT ONLY)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Builder Trust',
-    caption: `Engineering mindset applied to business websites:\n\nMost agencies obsess over flashy animations that lag on normal Nigerian mobile data.\n\nWe obsess over:\n• Fast first paint under 2 seconds\n• Clear above-the-fold offer\n• Pre-filled WhatsApp + Phone taps\n• Clean credibility sections\n\nSimple, fast, and built to convert.`,
+    caption: `Engineering mindset applied to business websites:\n\nMost agencies obsess over flashy animations that lag on normal Nigerian mobile data.\n\nWe obsess over:\n• Fast first paint under 2 seconds\n• Clear headline & offer right on the first screen\n• One-tap WhatsApp + Phone contact buttons\n• Clean credibility sections\n\nSimple, fast, and built to convert.`,
     threadComments: [
       `1/ Want us to audit your website speed & mobile conversion bottlenecks? Chat directly on WhatsApp:\nhttps://wa.me/2348087098270`
     ],
@@ -363,7 +363,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   },
 
   // =========================================================================
-  // DAY 6 — DEC 09, 2026 (Portrait: Navy Suit)
+  // DAY 6: DEC 09, 2026 (Portrait: Navy Suit)
   // =========================================================================
   {
     id: 'fbp_2026_12_09_am',
@@ -373,13 +373,13 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: '10-SECOND BOUNCE TEST',
     formatType: 'PICTURE',
     carePillars: 'Diagnostic + Authority',
-    caption: `You paid to get visitors to your site, and they left in 10 seconds without tapping a button.\n\nCheck these 4 silent leaks — A Thread 👇`,
+    caption: `You paid to get visitors to your site, and they left in 10 seconds without tapping a button.\n\nCheck these 4 silent leaks.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Leak 1 — Generic stock hero images that feel fake instead of real brand proof, authentic team context, or clear service visuals.`,
-      `2/ Leak 2 — Walls of tiny paragraphs instead of scannable bullet benefits and clear service cards.`,
-      `3/ Leak 3 — Making visitors hunt through 4 menu tabs just to find your phone number, pricing cue, or booking button.`,
-      `4/ Leak 4 — Zero trust anchors near the top (client reviews, cities served, or verified credentials).`,
-      `5/ Want me to run a 10-second bounce check on your website? Comment "LEAK" below — or inspect clean examples on https://www.veltrixhub.ng/templates / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ LEAK 1: GENERIC STOCK IMAGES\nFake internet stock photos kill trust fast compared to real brand proof, authentic team context, or clear service visuals.`,
+      `2/ LEAK 2: WALLS OF TINY PARAGRAPHS\nBusy visitors skim on mobile. Scannable bullet benefits and clear service cards keep them reading.`,
+      `3/ LEAK 3: HIDDEN PHONE & WHATSAPP BUTTONS\nMaking visitors hunt through 4 menu tabs just to find your number, pricing cue, or booking button loses warm buyers.`,
+      `4/ LEAK 4: ZERO TRUST ANCHORS NEAR THE TOP\nKeep client reviews, cities served, and verified credentials visible right near your primary offer.`,
+      `5/ Want me to run a 10-second bounce check on your website? Comment "LEAK" below, or inspect clean examples on https://www.veltrixhub.ng/templates and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day06-dec09-leave-in-10-seconds.jpg'],
     scheduledFor: '2026-12-09T07:30:00.000Z',
@@ -393,14 +393,14 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'TEXT LIST — BUYER BEHAVIOUR',
+    topicBadge: 'TEXT LIST (BUYER BEHAVIOUR)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Insights + Saves',
     caption: `WHY SERIOUS BUYERS PICK ONE CLINIC, LAW FIRM, OR SERVICE BRAND OVER FIVE OTHERS ON GOOGLE:\n\n1. Clean, updated website that loads fast on mobile.\n\nFull breakdown below 👇`,
     threadComments: [
       `2. Real office location, working phone number, and clear scope of services listed upfront.`,
       `3. Verified client reviews and case examples placed where undecided prospects can read them.`,
-      `4. 1-tap WhatsApp quote or consultation booking without hunting through menus.\n\nComment "TEMPLATES" to inspect our 18 industry previews — or message WhatsApp:\nhttps://wa.me/2348087098270`
+      `4. Instant WhatsApp quote or consultation booking without hunting through menus.\n\nComment "TEMPLATES" to inspect our 18 industry previews, or message WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
     scheduledFor: '2026-12-09T12:30:00.000Z',
@@ -414,7 +414,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'DEMO REEL — ATTACH VIDEO',
+    topicBadge: 'DEMO REEL (ATTACH VIDEO)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Demo Reel + Sales',
     caption: `Still taking every single product order manually in comments and DMs?\n\nWith an automated storefront, customers browse your full collection, pick variants, check totals, and check out seamlessly even at 1 AM.\n\nComment "STORE" if you want a custom online shop built for your brand 👇`,
@@ -432,7 +432,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
   },
 
   // =========================================================================
-  // DAY 7 — DEC 10, 2026 (Portrait: Glass Office Black Shirt)
+  // DAY 7: DEC 10, 2026 (Portrait: Glass Office Black Shirt)
   // =========================================================================
   {
     id: 'fbp_2026_12_10_am',
@@ -442,12 +442,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     topicBadge: 'PROFESSIONAL PRESENTATION',
     formatType: 'PICTURE',
     carePillars: 'High-Ticket Positioning',
-    caption: `If you want corporate clients to treat you like a serious partner, stop sending them 14MB PDF brochures that freeze on mobile.\n\nHow top service brands present their offers — A Thread 👇`,
+    caption: `If you want corporate clients to treat you like a serious partner, stop sending them 14MB PDF brochures that freeze on mobile.\n\nHow top service brands present their offers.\n\nA Thread 👇`,
     threadComments: [
-      `1/ Interactive Mobile Pages Over Downloads:\nAn interactive website opens in 2 seconds on any phone — showcasing your services, team profiles, and proof without forcing downloads.`,
-      `2/ Always Up To Date:\nUpdate pricing, showcase new projects, and capture structured leads straight into your WhatsApp/email without resending stale PDFs.`,
-      `3/ Memorable Custom Domain:\nCorporate clients remember and trust yourcompany.ng far faster than "Brochure_Final_v3.pdf".`,
-      `4/ Upgrade your offer packaging and high-ticket retainers close much easier.\n\nComment "PORTAL" if you want to replace your static PDF — or view live platforms at veltrixhub.ng / WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ INTERACTIVE MOBILE PAGES OVER HEAVY DOWNLOADS\nAn interactive website opens in 2 seconds on any phone, showcasing your services, team profiles, and proof without forcing downloads.`,
+      `2/ ALWAYS UP TO DATE\nUpdate pricing, showcase new projects, and capture structured leads straight into your WhatsApp or email without resending stale PDFs.`,
+      `3/ MEMORABLE CUSTOM DOMAIN\nCorporate clients remember and trust yourcompany.ng far faster than "Brochure_Final_v3.pdf".`,
+      `4/ Upgrade your offer packaging and high-ticket retainers close much easier.\n\nComment "PORTAL" if you want to replace your static PDF, or view live platforms at veltrixhub.ng and WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: ['/designs/fb_personal_week1/day07-dec10-stop-messy-pdfs.jpg'],
     scheduledFor: '2026-12-10T07:30:00.000Z',
@@ -461,7 +461,7 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'MIDDAY',
-    topicBadge: 'NATIVE CARD — WEEKLY RECAP',
+    topicBadge: 'NATIVE CARD (WEEKLY RECAP)',
     formatType: 'RED_BACKGROUND',
     carePillars: 'DM Trigger',
     caption: `We already pre-configured live demo websites for 18 Nigerian business categories.\n\nComment your business name + city below and I'll reply with your personalized preview link.`,
@@ -481,12 +481,12 @@ export const FB_PERSONAL_WEEK1_POSTS: ThreadScheduledPost[] = [
     socialPageId: 'AgbajeAbiodunKayode_FB',
     channel: 'FB_PERSONAL',
     slotType: 'EVENING',
-    topicBadge: 'BUILDER LESSON — TEXT ONLY',
+    topicBadge: 'BUILDER LESSON (TEXT ONLY)',
     formatType: 'TEXT_ONLY',
     carePillars: 'Consistency + Community',
-    caption: `Week 1 lesson building Veltrix Hub:\n\nConsistency + genuine helpfulness beats flashy ads every time.\n\nIf you shared, commented, or sent your site for an audit this week — thank you. Keep building businesses people trust.`,
+    caption: `Week 1 lesson building Veltrix Hub:\n\nConsistency + genuine helpfulness beats flashy ads every time.\n\nIf you shared, commented, or sent your site for an audit this week, thank you. Keep building businesses people trust.`,
     threadComments: [
-      `1/ Follow along for Week 2 — dropping more teardown threads and live website previews. Need help with your business site? Message WhatsApp:\nhttps://wa.me/2348087098270`
+      `1/ Follow along for Week 2 as we drop more teardown threads and live website previews. Need help with your business site? Message WhatsApp:\nhttps://wa.me/2348087098270`
     ],
     mediaUrls: [],
     scheduledFor: '2026-12-10T18:30:00.000Z',
