@@ -27,8 +27,10 @@ import {
   Download,
   Maximize2,
   Key,
-  RefreshCw
+  RefreshCw,
+  User
 } from 'lucide-react';
+import { FB_PERSONAL_WEEK1_POSTS } from '../data/fbPersonalWeek1';
 
 // Official X Vector Logo Component
 const XLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
@@ -51,11 +53,12 @@ export interface ScheduledPost {
   mediaUrls: string[];
   scheduledFor: string;
   status: 'SCHEDULED' | 'PUBLISHED' | 'FAILED';
-  channel: 'FACEBOOK' | 'TWITTER' | 'LINKEDIN';
-  slotType?: 'MORNING' | 'EVENING';
+  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'TWITTER' | 'LINKEDIN';
+  slotType?: 'MORNING' | 'MIDDAY' | 'EVENING';
   topicBadge?: string;
   formatType?: 'RED_BACKGROUND' | 'PICTURE' | 'TEXT_ONLY';
   firstComment?: string;
+  threadComments?: string[];
   isManual?: boolean;
   carePillars?: string;
   imageNeeded?: boolean;
@@ -78,7 +81,7 @@ export interface PublishedPost {
   mediaUrls: string[];
   contentPillar: string;
   publishedAt: string;
-  channel: 'FACEBOOK' | 'TWITTER' | 'LINKEDIN';
+  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'TWITTER' | 'LINKEDIN';
   permalinkUrl?: string;
   metrics?: {
     reach: number;
@@ -3374,11 +3377,17 @@ function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
   });
 }
 
+function mergePersonalWeek1Posts(posts: ScheduledPost[]): ScheduledPost[] {
+  const existingIds = new Set(posts.map((p) => p.id));
+  const missing = (FB_PERSONAL_WEEK1_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
+  return [...posts, ...missing];
+}
+
 export const ContentCalendarPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'calendar' | 'timeline'>('calendar');
   const [currentDate, setCurrentDate] = useState(() => new Date());
 
-  // Cache key v26 (includes Facebook, X Twitter, and LinkedIn schedule)
+  // Cache key v26 (includes FB Personal 4.6K, Facebook Veltrixhq, X Twitter, and LinkedIn schedule)
   const [scheduledPosts, setScheduledPosts] = useState<ScheduledPost[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('veltrix_scheduled_posts_v26');
@@ -3386,14 +3395,14 @@ export const ContentCalendarPage: React.FC = () => {
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return applyFlyerCacheToPosts(parsed);
+            return applyFlyerCacheToPosts(mergePersonalWeek1Posts(parsed));
           }
         } catch (e) {
           // ignore
         }
       }
     }
-    return applyFlyerCacheToPosts(INITIAL_CURATED_SCHEDULED);
+    return applyFlyerCacheToPosts(mergePersonalWeek1Posts(INITIAL_CURATED_SCHEDULED));
   });
 
   const [publishedPosts, setPublishedPosts] = useState<PublishedPost[]>(() => {
@@ -3420,7 +3429,7 @@ export const ContentCalendarPage: React.FC = () => {
 
   const [loading, setLoading] = useState(false);
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'SCHEDULED' | 'PUBLISHED'>('ALL');
-  const [platformFilter, setPlatformFilter] = useState<'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('LINKEDIN');
+  const [platformFilter, setPlatformFilter] = useState<'FB_PERSONAL' | 'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('FB_PERSONAL');
 
   // Selected Day View Modal (for desktop grid inspection)
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -3688,7 +3697,7 @@ export const ContentCalendarPage: React.FC = () => {
             localStorage.setItem('veltrix_flyers_cache', JSON.stringify(cache));
           } catch (e) {}
 
-          setScheduledPosts(mappedScheduled);
+          setScheduledPosts(mergePersonalWeek1Posts(mappedScheduled));
         }
         if (data.data.publishedPosts && data.data.publishedPosts.length > 0) {
           const mappedPublished: PublishedPost[] = data.data.publishedPosts.map((p: any) => {
@@ -4364,9 +4373,10 @@ export const ContentCalendarPage: React.FC = () => {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('veltrix_flyers_cache');
       }
-      setScheduledPosts(INITIAL_CURATED_SCHEDULED);
+      const cleanReset = mergePersonalWeek1Posts(INITIAL_CURATED_SCHEDULED);
+      setScheduledPosts(cleanReset);
       setPublishedPosts(INITIAL_HISTORICAL_PUBLISHED);
-      localStorage.setItem('veltrix_scheduled_posts_v26', JSON.stringify(INITIAL_CURATED_SCHEDULED));
+      localStorage.setItem('veltrix_scheduled_posts_v26', JSON.stringify(cleanReset));
       localStorage.setItem('veltrix_published_posts_v26', JSON.stringify(INITIAL_HISTORICAL_PUBLISHED));
       setActionSuccess('Content calendar reloaded cleanly!');
       setTimeout(() => setActionSuccess(null), 3000);
@@ -4398,7 +4408,14 @@ export const ContentCalendarPage: React.FC = () => {
     socialPageId?: string;
     pageName?: string;
     page?: { pageId?: string; pageName?: string };
-  }): 'LINKEDIN' | 'TWITTER' | 'FACEBOOK' => {
+  }): 'FB_PERSONAL' | 'LINKEDIN' | 'TWITTER' | 'FACEBOOK' => {
+    if (
+      p.channel === 'FB_PERSONAL' ||
+      p.page?.pageId === 'AgbajeAbiodunKayode_FB' ||
+      p.socialPageId === 'AgbajeAbiodunKayode_FB'
+    ) {
+      return 'FB_PERSONAL';
+    }
     if (
       p.channel === 'LINKEDIN' ||
       p.page?.pageId === 'AgbajeAbiodunKayode' ||
@@ -4426,11 +4443,14 @@ export const ContentCalendarPage: React.FC = () => {
 
     const sched = scheduledPosts.filter((p) => {
       const d = new Date(p.scheduledFor);
-      // Strictly Morning and Evening slots (exclude 1:00 PM / midday completely)
-      if ((p as any).slotType === 'MIDDAY' || d.getUTCHours() === 13 || d.getHours() === 13) return false;
+      const ch = getChannelForPost(p);
+      // Exclude legacy midday slots on non-FB_PERSONAL channels; allow all 3 slots on FB Personal (4.6K)
+      if (ch !== 'FB_PERSONAL' && ((p as any).slotType === 'MIDDAY' || d.getUTCHours() === 13 || d.getHours() === 13)) {
+        return false;
+      }
       const str = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       if (str !== targetDateStr) return false;
-      return getChannelForPost(p) === platformFilter;
+      return ch === platformFilter;
     });
 
     const pub = publishedPosts.filter((p) => {
@@ -4568,22 +4588,33 @@ export const ContentCalendarPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Filter Tabs (Facebook, X Twitter, & LinkedIn) */}
-            <div className="flex items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            {/* Filter Tabs (FB Personal 4.6K, Veltrixhq Page, X Twitter, & LinkedIn) */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+              <button
+                onClick={() => setPlatformFilter('FB_PERSONAL')}
+                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
+                  platformFilter === 'FB_PERSONAL'
+                    ? 'bg-emerald-600 text-white font-bold shadow'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                <User className="w-3 h-3" />
+                <span>FB Personal (4.6K)</span>
+              </button>
               <button
                 onClick={() => setPlatformFilter('FACEBOOK')}
-                className={`flex-1 py-1.5 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
                   platformFilter === 'FACEBOOK'
                     ? 'bg-[#1877F2] text-white font-bold shadow'
                     : 'text-slate-400 hover:text-white'
                 }`}
               >
                 <Facebook className="w-3 h-3" />
-                <span>Facebook</span>
+                <span>Veltrixhq Page</span>
               </button>
               <button
                 onClick={() => setPlatformFilter('TWITTER')}
-                className={`flex-1 py-1.5 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
                   platformFilter === 'TWITTER'
                     ? 'bg-white text-slate-950 font-bold shadow'
                     : 'text-slate-400 hover:text-white'
@@ -4594,7 +4625,7 @@ export const ContentCalendarPage: React.FC = () => {
               </button>
               <button
                 onClick={() => setPlatformFilter('LINKEDIN')}
-                className={`flex-1 py-1.5 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
+                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
                   platformFilter === 'LINKEDIN'
                     ? 'bg-[#0A66C2] text-white font-bold shadow'
                     : 'text-slate-400 hover:text-white'
@@ -4604,6 +4635,30 @@ export const ContentCalendarPage: React.FC = () => {
                 <span>LinkedIn</span>
               </button>
             </div>
+
+            {platformFilter === 'FACEBOOK' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-[#1877F2]/10 border border-[#1877F2]/30 text-xs text-slate-200">
+                <span>
+                  <strong className="text-white">Veltrixhq Page Automation:</strong> Import Week 1 (2-day portrait offset) directly into Buffer.
+                </span>
+                <a
+                  href="/designs/veltrixhq_fb_week1_buffer.csv"
+                  download="veltrixhq_fb_week1_buffer.csv"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#1877F2] hover:bg-[#166fe5] text-white font-semibold"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download Week 1 Buffer CSV</span>
+                </a>
+              </div>
+            )}
+
+            {platformFilter === 'FB_PERSONAL' && (
+              <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-slate-200">
+                <span>
+                  <strong className="text-emerald-300">Esther-Style Personal Workflow:</strong> Download JPG + copy caption into Facebook&apos;s native <em>&ldquo;Schedule for later&rdquo;</em>, then drop <strong>#1–#8</strong> thread comments after publishing.
+                </span>
+              </div>
+            )}
 
             {/* Posts For This Selected Day */}
             <div className="space-y-3">
@@ -4642,6 +4697,8 @@ export const ContentCalendarPage: React.FC = () => {
                       const postChannel = getChannelForPost(post);
                       const isTweet = postChannel === 'TWITTER';
                       const isLinkedIn = postChannel === 'LINKEDIN';
+                      const isFbPersonal = postChannel === 'FB_PERSONAL';
+                      const isMidday = post.slotType === 'MIDDAY';
                       const flyerUrl = resolveFlyerForPost(post);
                       const isMorning = isMorningPost(post);
 
@@ -4649,7 +4706,9 @@ export const ContentCalendarPage: React.FC = () => {
                         <div
                           key={post.id}
                           className={`p-4 sm:p-5 rounded-2xl border bg-slate-950/90 transition-all flex flex-col justify-between space-y-4 shadow-xl ${
-                            isLinkedIn
+                            isFbPersonal
+                              ? 'border-emerald-500/40 bg-emerald-950/10'
+                              : isLinkedIn
                               ? 'border-sky-500/40 bg-sky-950/10'
                               : isTweet
                               ? 'border-slate-800'
@@ -4664,7 +4723,9 @@ export const ContentCalendarPage: React.FC = () => {
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span
                                   className={`px-2.5 py-1 rounded-lg text-xs font-bold flex items-center gap-1.5 border ${
-                                    isLinkedIn
+                                    isFbPersonal
+                                      ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                      : isLinkedIn
                                       ? 'bg-[#0A66C2]/20 text-sky-300 border-sky-500/40'
                                       : isTweet
                                       ? 'bg-white/10 text-white border-white/20'
@@ -4673,7 +4734,9 @@ export const ContentCalendarPage: React.FC = () => {
                                       : 'bg-blue-500/20 text-blue-300 border-blue-500/40'
                                   }`}
                                 >
-                                  {isLinkedIn ? (
+                                  {isFbPersonal ? (
+                                    <User className="w-3 h-3 text-emerald-400" />
+                                  ) : isLinkedIn ? (
                                     <LinkedInLogo className="w-3 h-3 text-sky-400" />
                                   ) : isTweet ? (
                                     <XLogo className="w-3 h-3" />
@@ -4683,7 +4746,9 @@ export const ContentCalendarPage: React.FC = () => {
                                     <Moon className="w-3 h-3 text-blue-400" />
                                   )}
                                   <span>
-                                    {isLinkedIn
+                                    {isFbPersonal
+                                      ? (isMidday ? '01:30 PM Text / Card' : isMorning ? '08:30 AM Flyer Thread' : '07:30 PM Reel / Story')
+                                      : isLinkedIn
                                       ? (isMorning ? 'Morning Peak (LinkedIn)' : 'Evening Peak (LinkedIn)')
                                       : isTweet
                                       ? (isMorning ? '09:00 AM Tech Insight' : '07:00 PM Tech Insight')
@@ -4692,7 +4757,7 @@ export const ContentCalendarPage: React.FC = () => {
                                       : '07:00 PM (Automated)'}
                                   </span>
                                 </span>
-                                {isLinkedIn && post.topicBadge && (
+                                {(isLinkedIn || isFbPersonal) && post.topicBadge && (
                                   <span className="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
                                     {post.topicBadge}
                                   </span>
@@ -4833,19 +4898,53 @@ export const ContentCalendarPage: React.FC = () => {
                             </div>
                           )}
 
-                          {/* Caption (Show full post text on LinkedIn so hook, takeaways & closing question are visible) */}
-                          {post.formatType !== 'RED_BACKGROUND' && (
+                            {/* Caption (Show full post text on LinkedIn and FB Personal so hooks & lists are readable) */}
+                          {(isFbPersonal || post.formatType !== 'RED_BACKGROUND') && (
                             <p
                               className={`text-xs text-slate-200 whitespace-pre-wrap leading-relaxed ${
-                                isLinkedIn ? '' : 'line-clamp-4'
+                                isLinkedIn || isFbPersonal ? '' : 'line-clamp-4'
                               }`}
                             >
                               {post.caption}
                             </p>
                           )}
 
-                          {/* First Comment Preview */}
-                            {post.firstComment && (
+                          {/* Numbered Thread Comments Block (1-Click Copy #1-#8) */}
+                          {post.threadComments && post.threadComments.length > 0 ? (
+                            <div className="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs space-y-2">
+                              <div className="flex items-center justify-between">
+                                <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1.5">
+                                  <MessageSquare className="w-3.5 h-3.5" />
+                                  <span>Thread Comments ({post.threadComments.length} Replies to Drop)</span>
+                                </span>
+                              </div>
+                              <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
+                                {post.threadComments.map((cmt, cIdx) => (
+                                  <div
+                                    key={cIdx}
+                                    className="p-2 rounded-lg bg-slate-950/80 border border-slate-800 flex items-start justify-between gap-2"
+                                  >
+                                    <p className="text-[11px] text-slate-300 whitespace-pre-line leading-relaxed flex-1">
+                                      {cmt}
+                                    </p>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        navigator.clipboard.writeText(cmt);
+                                        setActionSuccess(`Comment #${cIdx + 1} copied!`);
+                                        setTimeout(() => setActionSuccess(null), 2000);
+                                      }}
+                                      className="px-2 py-1 rounded bg-emerald-500/15 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 text-[10px] font-bold shrink-0 flex items-center gap-1"
+                                    >
+                                      <Copy className="w-3 h-3" />
+                                      <span>#{cIdx + 1}</span>
+                                    </button>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ) : (
+                            post.firstComment && (
                               <div className="p-3 rounded-xl bg-slate-900/90 border border-emerald-500/30 text-xs space-y-1.5">
                                 <div className="flex items-center justify-between">
                                   <span className="text-[10px] uppercase font-bold text-emerald-400 flex items-center gap-1.5">
@@ -4873,7 +4972,8 @@ export const ContentCalendarPage: React.FC = () => {
                                   {post.firstComment}
                                 </p>
                               </div>
-                            )}
+                            )
+                          )}
                           </div>
 
                           {/* Card Footer Actions */}
@@ -4910,7 +5010,7 @@ export const ContentCalendarPage: React.FC = () => {
                                 {post.caption.length} / 280 chars
                               </span>
                             ) : flyerUrl ? (
-                              <div className="flex items-center gap-2">
+                              <div className="flex items-center gap-2.5 flex-wrap">
                                 <button
                                   onClick={() =>
                                     setLightboxFlyer({
@@ -4922,8 +5022,16 @@ export const ContentCalendarPage: React.FC = () => {
                                   className="text-[11px] text-blue-400 font-semibold hover:underline flex items-center gap-1"
                                 >
                                   <Eye className="w-3.5 h-3.5" />
-                                  <span>View Flyer</span>
+                                  <span>View</span>
                                 </button>
+                                <a
+                                  href={flyerUrl}
+                                  download={flyerUrl.split('/').pop() || 'veltrix-flyer.jpg'}
+                                  className="text-[11px] text-emerald-400 font-semibold hover:underline flex items-center gap-1"
+                                >
+                                  <Download className="w-3.5 h-3.5" />
+                                  <span>Download JPG</span>
+                                </a>
                                 <button
                                   onClick={() => handleRemovePostFlyer(post.id)}
                                   className="text-[11px] text-rose-400 font-semibold hover:underline flex items-center gap-1"
@@ -4985,6 +5093,19 @@ export const ContentCalendarPage: React.FC = () => {
                                 >
                                   <XLogo className="w-3 h-3" />
                                   <span>Tweet on 𝕏</span>
+                                </button>
+                              ) : isFbPersonal ? (
+                                <button
+                                  onClick={() => {
+                                    navigator.clipboard.writeText(post.caption);
+                                    setActionSuccess('Caption copied! Opening Facebook to schedule/post...');
+                                    setTimeout(() => setActionSuccess(null), 3500);
+                                    window.open('https://www.facebook.com/me', '_blank');
+                                  }}
+                                  className="px-3 py-1.5 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg flex items-center gap-1.5 shadow-sm"
+                                >
+                                  <ExternalLink className="w-3 h-3" />
+                                  <span>Copy &amp; Open FB Profile</span>
                                 </button>
                               ) : (
                                 <button
