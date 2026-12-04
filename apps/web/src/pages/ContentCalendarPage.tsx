@@ -1,12 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import {
   Upload,
   Sun,
   Moon,
   Calendar as CalendarIcon,
   Clock,
-  Send,
   Plus,
   Trash2,
   CheckCircle2,
@@ -15,14 +13,10 @@ import {
   ExternalLink,
   ChevronLeft,
   ChevronRight,
-  Filter,
-  Image as ImageIcon,
   Sparkles,
-  Share2,
   Copy,
   MessageSquare,
   Eye,
-  Check,
   X,
   Download,
   Maximize2,
@@ -175,59 +169,6 @@ export function compressImageFile(file: File, maxWidth = 1080, maxHeight = 1080,
     };
     reader.readAsDataURL(file);
   });
-}
-
-/**
- * Generates and downloads a crisp 1080x1080 high-resolution solid red background text graphic
- * matching the Facebook red status template (pure #d91b42 background with bold white centered text).
- */
-export function downloadRedCardImage(text: string, filename = 'veltrix-red-card') {
-  if (typeof window === 'undefined') return;
-  const canvas = document.createElement('canvas');
-  canvas.width = 1080;
-  canvas.height = 1080;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
-
-  // Solid vibrant red canvas
-  ctx.fillStyle = '#d91b42';
-  ctx.fillRect(0, 0, 1080, 1080);
-
-  // Bold white typography
-  ctx.fillStyle = '#ffffff';
-  ctx.font = 'bold 50px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-  ctx.textAlign = 'center';
-  ctx.textBaseline = 'middle';
-
-  // Word wrap for readability
-  const words = text.split(' ');
-  const lines: string[] = [];
-  let currentLine = '';
-  const maxWidth = 900;
-  for (const word of words) {
-    const testLine = currentLine ? `${currentLine} ${word}` : word;
-    if (ctx.measureText(testLine).width > maxWidth) {
-      lines.push(currentLine);
-      currentLine = word;
-    } else {
-      currentLine = testLine;
-    }
-  }
-  if (currentLine) lines.push(currentLine);
-
-  const lineHeight = 74;
-  const totalHeight = lines.length * lineHeight;
-  let startY = (1080 - totalHeight) / 2 + lineHeight / 2;
-
-  for (const line of lines) {
-    ctx.fillText(line, 540, startY);
-    startY += lineHeight;
-  }
-
-  const link = document.createElement('a');
-  link.download = `${filename}.png`;
-  link.href = canvas.toDataURL('image/png');
-  link.click();
 }
 
 // ============================================================================
@@ -3411,7 +3352,6 @@ function mergePersonalWeek1Posts(posts: ScheduledPost[]): ScheduledPost[] {
 }
 
 export const ContentCalendarPage: React.FC = () => {
-  const [viewMode, setViewMode] = useState<'calendar' | 'timeline'>('calendar');
   const [currentDate, setCurrentDate] = useState(() => new Date());
 
   // Cache key v26 (includes FB Personal 4.6K, Facebook Veltrixhq, X Twitter, and LinkedIn schedule)
@@ -3454,18 +3394,10 @@ export const ContentCalendarPage: React.FC = () => {
     return INITIAL_HISTORICAL_PUBLISHED;
   });
 
-  const [loading, setLoading] = useState(false);
-  const [statusFilter, setStatusFilter] = useState<'ALL' | 'SCHEDULED' | 'PUBLISHED'>('ALL');
   const [platformFilter, setPlatformFilter] = useState<'FB_PERSONAL' | 'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('FB_PERSONAL');
 
-  // Selected Day View Modal (for desktop grid inspection)
-  const [selectedDay, setSelectedDay] = useState<number | null>(null);
-
-  // Active day for Mobile Daily Calendar view (defaults to today)
+  // Active day for Daily Calendar view (defaults to today)
   const [mobileDay, setMobileDay] = useState<number>(() => new Date().getDate());
-
-  // Calendar Layout Mode: 'daily' (default on all devices to avoid confusion) vs 'month'
-  const [calendarLayout, setCalendarLayout] = useState<'daily' | 'month'>('daily');
 
   // Fullscreen Lightbox Flyer Modal
   const [lightboxFlyer, setLightboxFlyer] = useState<{ url: string; title: string; badge?: string } | null>(null);
@@ -3486,14 +3418,8 @@ export const ContentCalendarPage: React.FC = () => {
     message: string;
   } | null>(null);
 
-  // Auto-Publisher Countdown & Status State
+  // Auto-Publisher Countdown & Token State
   const [nowTime, setNowTime] = useState<number>(Date.now());
-  const [isTriggeringAutoPublish, setIsTriggeringAutoPublish] = useState<boolean>(false);
-  const [autoPublishStatus, setAutoPublishStatus] = useState<{
-    lastRun?: string;
-    publishedCount?: number;
-    error?: string | null;
-  }>({});
   const [isTokenModalOpen, setIsTokenModalOpen] = useState<boolean>(false);
   const [quickTokenInput, setQuickTokenInput] = useState<string>('');
   const [isSubmittingQuickToken, setIsSubmittingQuickToken] = useState<boolean>(false);
@@ -3508,7 +3434,7 @@ export const ContentCalendarPage: React.FC = () => {
   }, []);
 
   // Calculate next scheduled or overdue post
-  const { overduePosts, nextUpcomingPost, countdownText } = React.useMemo(() => {
+  const { overduePosts, countdownText } = React.useMemo(() => {
     const activeScheduled = scheduledPosts.filter((p) => p.status === 'SCHEDULED');
     const overdue = activeScheduled.filter((p) => new Date(p.scheduledFor).getTime() <= nowTime);
     const upcoming = activeScheduled
@@ -3528,48 +3454,9 @@ export const ContentCalendarPage: React.FC = () => {
 
     return {
       overduePosts: overdue,
-      nextUpcomingPost: nextPost,
       countdownText: cdText
     };
   }, [scheduledPosts, nowTime]);
-
-  // Trigger Auto-Publisher
-  const triggerAutoPublish = async (isManual = false) => {
-    if (isTriggeringAutoPublish) return;
-    setIsTriggeringAutoPublish(true);
-    try {
-      const res = await fetch('/api/v1/calendar/cron/publish-due', { method: 'POST' });
-      const data = await res.json();
-      if (data && data.success) {
-        const failErr = data.results?.find((r: any) => r.status === 'FAILED')?.error;
-        setAutoPublishStatus({
-          lastRun: new Date().toLocaleTimeString(),
-          publishedCount: data.publishedCount,
-          error: failErr || null
-        });
-
-        if (data.publishedCount > 0) {
-          setActionSuccess(`Auto-Publisher successfully published ${data.publishedCount} post(s)!`);
-          setTimeout(() => setActionSuccess(null), 4000);
-          fetchCalendarData();
-        } else if (isManual) {
-          if (failErr) {
-            setActionSuccess(`Auto-publish note: ${failErr}`);
-          } else {
-            setActionSuccess('Auto-Publisher checked queue: all due posts are up to date.');
-          }
-          setTimeout(() => setActionSuccess(null), 4000);
-        }
-      }
-    } catch (e: any) {
-      setAutoPublishStatus({
-        lastRun: new Date().toLocaleTimeString(),
-        error: e.message || 'Network error triggering publisher'
-      });
-    } finally {
-      setIsTriggeringAutoPublish(false);
-    }
-  };
 
   // Quick Token Submit
   const handleQuickTokenSubmit = async (e: React.FormEvent) => {
@@ -3625,7 +3512,6 @@ export const ContentCalendarPage: React.FC = () => {
   // Fetch from backend API
   const fetchCalendarData = async () => {
     try {
-      setLoading(true);
       const token = localStorage.getItem('veltrix_token');
       const response = await fetch('/api/v1/calendar/posts', {
         headers: {
@@ -3782,8 +3668,6 @@ export const ContentCalendarPage: React.FC = () => {
       }
     } catch (err) {
       console.info('Using loaded curated schedule for November 2026');
-    } finally {
-      setLoading(false);
     }
   };
 
@@ -3807,197 +3691,13 @@ export const ContentCalendarPage: React.FC = () => {
   }, []);
 
 
-  // Batch upload single flyer for all Facebook posts on a specific day
-  const handleBatchFacebookUpload = async (day: number, e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    try {
-      setActionSuccess('Compressing & applying flyer image...');
-      const dataUrl = await compressImageFile(file);
-
-      // Find all scheduled Facebook posts for this day
-      let dayPosts = scheduledPosts.filter((p) => {
-        const d = new Date(p.scheduledFor);
-        const isSameDay = d.getDate() === day;
-        const isTweet =
-          p.channel === 'TWITTER' ||
-          p.page?.pageId === 'AbiodunBuilds' ||
-          p.socialPageId === 'AbiodunBuilds';
-        const isLinkedIn =
-          p.channel === 'LINKEDIN' ||
-          p.page?.pageId === 'AgbajeAbiodunKayode' ||
-          p.socialPageId === 'AgbajeAbiodunKayode' ||
-          p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
-        return isSameDay && !isTweet && !isLinkedIn;
-      });
-
-      // Secondary check by string match if local timezone differs from UTC
-      if (dayPosts.length === 0) {
-        const targetDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        dayPosts = scheduledPosts.filter((p) => {
-          const isTweet =
-            p.channel === 'TWITTER' ||
-            p.page?.pageId === 'AbiodunBuilds' ||
-            p.socialPageId === 'AbiodunBuilds';
-          const isLinkedIn =
-            p.channel === 'LINKEDIN' ||
-            p.page?.pageId === 'AgbajeAbiodunKayode' ||
-            p.socialPageId === 'AgbajeAbiodunKayode' ||
-            p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
-          return p.scheduledFor.startsWith(targetDateStr) && !isTweet && !isLinkedIn;
-        });
-      }
-
-      const targetPostIds = dayPosts.map((p) => p.id);
-
-      if (targetPostIds.length === 0) {
-        setActionSuccess(`No scheduled Facebook posts found for Day ${day}. Please schedule a Facebook post first.`);
-        setTimeout(() => setActionSuccess(null), 3500);
-        return;
-      }
-
-      // Persist to local flyer cache across all day's Facebook posts
-      dayPosts.forEach((p) => {
-        saveFlyerToCache(p.id, p.scheduledFor, p.channel, dataUrl);
-      });
-
-      setScheduledPosts((prev) =>
-        prev.map((post) => {
-          if (targetPostIds.includes(post.id)) {
-            return { ...post, mediaUrls: [dataUrl] };
-          }
-          return post;
-        })
-      );
-
-      setActionSuccess(`Single flyer successfully attached to all ${targetPostIds.length} Facebook posts for Day ${day}!`);
-      setTimeout(() => setActionSuccess(null), 4000);
-
-      // Persist to backend database
-      const token = localStorage.getItem('veltrix_token');
-      await fetch('/api/v1/calendar/posts/batch-flyer', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: token ? `Bearer ${token}` : ''
-        },
-        body: JSON.stringify({
-          flyerUrl: dataUrl,
-          postIds: targetPostIds
-        })
-      });
-    } catch (err: any) {
-      console.error('Batch upload error:', err);
-      setActionSuccess(`Upload failed: ${err.message || 'Please choose a valid image file'}`);
-      setTimeout(() => setActionSuccess(null), 4000);
-    } finally {
-      e.target.value = '';
-    }
-  };
-
-
-  // Helper to distinguish 9:00 AM morning post vs 6:00 PM evening post
+  // Helper to distinguish morning post vs evening post
   const isMorningPost = (post: ScheduledPost) => {
     if (post.slotType === 'MORNING') return true;
     const d = new Date(post.scheduledFor);
     const hour = d.getHours();
     const utcHour = d.getUTCHours();
     return hour < 14 || utcHour < 14;
-  };
-
-  // Upload flyer for a specific time slot (9:00 AM or 6:00 PM) on a day
-  const handleSlotFacebookUpload = async (
-    day: number,
-    slot: 'MORNING' | 'EVENING',
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const slotLabel = slot === 'MORNING' ? '9:00 AM' : '6:00 PM';
-
-    try {
-      setActionSuccess(`Compressing & applying ${slotLabel} flyer to Facebook...`);
-      const dataUrl = await compressImageFile(file);
-
-      let targetPosts = scheduledPosts.filter((p) => {
-        const d = new Date(p.scheduledFor);
-        const isSameDay = d.getDate() === day;
-        const isTweet =
-          p.channel === 'TWITTER' ||
-          p.page?.pageId === 'AbiodunBuilds' ||
-          p.socialPageId === 'AbiodunBuilds';
-        const isLinkedIn =
-          p.channel === 'LINKEDIN' ||
-          p.page?.pageId === 'AgbajeAbiodunKayode' ||
-          p.socialPageId === 'AgbajeAbiodunKayode' ||
-          p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
-        if (!isSameDay || isTweet || isLinkedIn) return false;
-        return slot === 'MORNING' ? isMorningPost(p) : !isMorningPost(p);
-      });
-
-      if (targetPosts.length === 0) {
-        const targetDateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
-        targetPosts = scheduledPosts.filter((p) => {
-          const isTweet =
-            p.channel === 'TWITTER' ||
-            p.page?.pageId === 'AbiodunBuilds' ||
-            p.socialPageId === 'AbiodunBuilds';
-          const isLinkedIn =
-            p.channel === 'LINKEDIN' ||
-            p.page?.pageId === 'AgbajeAbiodunKayode' ||
-            p.socialPageId === 'AgbajeAbiodunKayode' ||
-            p.socialPageId === '6b0e82b72d9d42555f9cbe2c';
-          if (!p.scheduledFor.startsWith(targetDateStr) || isTweet || isLinkedIn) return false;
-          return slot === 'MORNING' ? isMorningPost(p) : !isMorningPost(p);
-        });
-      }
-
-      const targetPostIds = targetPosts.map((p) => p.id);
-
-      if (targetPostIds.length === 0) {
-        setActionSuccess(`No ${slotLabel} Facebook post scheduled for Day ${day}.`);
-        setTimeout(() => setActionSuccess(null), 3500);
-        return;
-      }
-
-      // Persist to local flyer cache
-      targetPosts.forEach((p) => {
-        saveFlyerToCache(p.id, p.scheduledFor, p.channel, dataUrl);
-      });
-
-      setScheduledPosts((prev) =>
-        prev.map((post) => {
-          if (targetPostIds.includes(post.id)) {
-            return { ...post, mediaUrls: [dataUrl] };
-          }
-          return post;
-        })
-      );
-
-      setActionSuccess(`${slotLabel} flyer applied to ${targetPostIds.length} Facebook post(s) for Day ${day}!`);
-      setTimeout(() => setActionSuccess(null), 4000);
-
-      const token = localStorage.getItem('veltrix_token');
-      await fetch('/api/v1/calendar/posts/batch-flyer', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: token ? `Bearer ${token}` : ''
-        },
-        body: JSON.stringify({
-          flyerUrl: dataUrl,
-          postIds: targetPostIds
-        })
-      });
-    } catch (err: any) {
-      console.error('Slot flyer upload error:', err);
-      setActionSuccess(`Upload failed: ${err.message || 'Please try again'}`);
-      setTimeout(() => setActionSuccess(null), 4000);
-    } finally {
-      e.target.value = '';
-    }
   };
 
   // Upload single flyer for a specific Facebook post
@@ -4309,24 +4009,6 @@ export const ContentCalendarPage: React.FC = () => {
     }
   };
 
-  // Cancel scheduled post
-  const handleCancelPost = async (postId: string) => {
-    if (!window.confirm('Are you sure you want to cancel this scheduled post?')) return;
-    try {
-      const token = localStorage.getItem('veltrix_token');
-      await fetch(`/api/v1/calendar/posts/${postId}`, {
-        method: 'DELETE',
-        headers: { Authorization: token ? `Bearer ${token}` : '' }
-      });
-    } catch (err) {
-      // Offline fallback
-    }
-
-    setScheduledPosts(scheduledPosts.filter((p) => p.id !== postId));
-    setActionSuccess('Scheduled post removed from calendar.');
-    setTimeout(() => setActionSuccess(null), 3000);
-  };
-
   // Handle new schedule submission
   const handleScheduleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -4394,41 +4076,10 @@ export const ContentCalendarPage: React.FC = () => {
     setTimeout(() => setActionSuccess(null), 4000);
   };
 
-  // Quick reset to clean curated schedule
-  const handleResetToCurated = () => {
-    if (window.confirm('Reset content calendar to curated posts?')) {
-      if (typeof window !== 'undefined') {
-        localStorage.removeItem('veltrix_flyers_cache');
-      }
-      const cleanReset = mergePersonalWeek1Posts(INITIAL_CURATED_SCHEDULED);
-      setScheduledPosts(cleanReset);
-      setPublishedPosts(INITIAL_HISTORICAL_PUBLISHED);
-      localStorage.setItem('veltrix_scheduled_posts_v26', JSON.stringify(cleanReset));
-      localStorage.setItem('veltrix_published_posts_v26', JSON.stringify(INITIAL_HISTORICAL_PUBLISHED));
-      setActionSuccess('Content calendar reloaded cleanly!');
-      setTimeout(() => setActionSuccess(null), 3000);
-    }
-  };
-
-  // Month navigation helpers
-  const prevMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1, 1));
-  };
-
-  const nextMonth = () => {
-    setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1));
-  };
-
-  const monthYearLabel = currentDate.toLocaleString('default', { month: 'long', year: 'numeric' });
-
-  // Generate calendar days
+  // Calendar date bounds
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
-  const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const daysArray = Array.from({ length: daysInMonth }, (_, i) => i + 1);
-  const blanksArray = Array.from({ length: firstDay }, (_, i) => i);
 
   const getChannelForPost = (p: {
     channel?: string;
@@ -4500,25 +4151,6 @@ export const ContentCalendarPage: React.FC = () => {
     return { sched, pub: Array.from(pubMap.values()) };
   };
 
-  // Filtered lists for timeline
-  const filteredScheduled = scheduledPosts.filter((p) => getChannelForPost(p) === platformFilter);
-
-  const filteredPublished = (() => {
-    const raw = publishedPosts.filter((p) => getChannelForPost(p) === platformFilter);
-    const map = new Map<string, PublishedPost>();
-    for (const p of raw) {
-      const key = p.externalPostId || p.caption.trim().slice(0, 60);
-      if (!map.has(key)) {
-        map.set(key, p);
-      }
-    }
-    return Array.from(map.values());
-  })();
-
-  // Today marker
-  const todayDate = new Date();
-  const isCurrentMonth = todayDate.getFullYear() === year && todayDate.getMonth() === month;
-
   return (
     <div className="space-y-6">
       {/* Header with Live Countdown */}
@@ -4547,20 +4179,6 @@ export const ContentCalendarPage: React.FC = () => {
         <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-xl flex items-center gap-2 text-xs sm:text-sm animate-fade-in">
           <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
           <span>{actionSuccess}</span>
-        </div>
-      )}
-
-      {/* Error or token warning banner if token expired */}
-      {autoPublishStatus.error && autoPublishStatus.error.toLowerCase().includes('token') && (
-        <div className="flex items-center gap-2 p-3 bg-rose-500/10 border border-rose-500/30 rounded-xl text-xs text-rose-300">
-          <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
-          <span>Facebook token expired. Renew to enable automatic posting:</span>
-          <button
-            onClick={() => setIsTokenModalOpen(true)}
-            className="underline hover:text-white font-semibold text-rose-200 ml-1"
-          >
-            Update Token
-          </button>
         </div>
       )}
 
