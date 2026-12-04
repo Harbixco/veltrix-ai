@@ -27,13 +27,6 @@ import {
 import { FB_PERSONAL_WEEK1_POSTS } from '../data/fbPersonalWeek1';
 import { LINKEDIN_DEC_UPGRADE_POSTS } from '../data/linkedinDecUpgrade';
 
-// Official X Vector Logo Component
-const XLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-  </svg>
-);
-
 // Official LinkedIn Vector Logo Component
 const LinkedInLogo: React.FC<{ className?: string }> = ({ className = 'w-3 h-3' }) => (
   <svg className={className} viewBox="0 0 24 24" fill="currentColor">
@@ -48,7 +41,7 @@ export interface ScheduledPost {
   mediaUrls: string[];
   scheduledFor: string;
   status: 'SCHEDULED' | 'PUBLISHED' | 'FAILED';
-  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'TWITTER' | 'LINKEDIN';
+  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'LINKEDIN';
   slotType?: 'MORNING' | 'MIDDAY' | 'EVENING';
   topicBadge?: string;
   formatType?: 'RED_BACKGROUND' | 'PICTURE' | 'TEXT_ONLY';
@@ -76,7 +69,7 @@ export interface PublishedPost {
   mediaUrls: string[];
   contentPillar: string;
   publishedAt: string;
-  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'TWITTER' | 'LINKEDIN';
+  channel: 'FACEBOOK' | 'FB_PERSONAL' | 'LINKEDIN';
   permalinkUrl?: string;
   metrics?: {
     reach: number;
@@ -96,11 +89,9 @@ export function resolveFlyerForPost(
   post: { caption?: string; mediaUrls?: string[]; channel?: string; page?: { pageId?: string } } | null | undefined
 ): string {
   if (!post) return '';
-  // Twitter and LinkedIn NEVER show auto-generated or cached flyers
+  // LinkedIn NEVER shows auto-generated or cached flyers
   if (
-    post.channel === 'TWITTER' ||
     post.channel === 'LINKEDIN' ||
-    post.page?.pageId === 'AbiodunBuilds' ||
     post.page?.pageId === 'AgbajeAbiodunKayode'
   ) {
     return '';
@@ -173,68 +164,9 @@ export function compressImageFile(file: File, maxWidth = 1080, maxHeight = 1080,
 
 // ============================================================================
 // CURATED MASTER CONTENT CALENDAR FOR NOVEMBER 2026
-// All posts start clean with mediaUrls: [] (manual upload for Facebook, text-only for Twitter)
+// All posts start clean with mediaUrls: [] (manual upload for Facebook, text-first for LinkedIn)
 // ============================================================================
 const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
-  // --- SATURDAY, NOV 14 ---
-  {
-    id: 'sched_nov14_x1',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: 'REACT PERFORMANCE',
-    carePillars: 'Curiosity + Alignment',
-    caption: 'React performance tip: Most lag is not caused by missing useMemo.\n\nIt is caused by lifting state higher than it needs to be.\n\nKeep state local. When state stays near the component that actually uses it, 90% of unnecessary re-renders vanish.',
-    mediaUrls: [],
-    scheduledFor: '2026-11-14T08:00:00.000Z',
-    status: 'PUBLISHED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
-  {
-    id: 'sched_nov14_x2',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: 'AI AUTOMATION',
-    carePillars: 'Reliability + Emotion',
-    caption: 'AI will not replace software engineers.\n\nBut an engineer who builds custom AI automations will replace an entire legacy agency.\n\nWe connect LLMs directly to client databases and WhatsApp to qualify leads in under 20 seconds.',
-    mediaUrls: [],
-    scheduledFor: '2026-11-14T18:00:00.000Z',
-    status: 'PUBLISHED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
-
-  // --- SUNDAY, NOV 15 (TODAY - PUBLISHED LIVE) ---
-  {
-    id: 'sched_nov15_x1',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: 'CLEAN ARCHITECTURE',
-    carePillars: 'Curiosity + Alignment',
-    caption: 'Stop using useEffect to sync related state.\n\nIf a value can be computed from existing props or state, derive it during render.\n\nNo extra render cycle. Zero synchronization bugs.',
-    mediaUrls: [],
-    scheduledFor: '2026-11-15T08:00:00.000Z',
-    status: 'PUBLISHED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
-  {
-    id: 'sched_nov15_x2',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: 'AI WORKFLOW ARCHITECTURE',
-    carePillars: 'Reliability + Emotion',
-    caption: 'Most businesses do not need another generic ChatGPT prompt.\n\nThey need deterministic AI workflows:\n1. Ingest lead inquiry\n2. Query inventory & pricing via API\n3. Deliver tailored quotation in 15 seconds\n\nThat is how modern businesses scale.',
-    mediaUrls: [],
-    scheduledFor: '2026-11-15T18:00:00.000Z',
-    status: 'PUBLISHED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-16 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_16_fb_am',
@@ -250,21 +182,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-16T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-16 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_16_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "REPETITIVE TASKS",
-    carePillars: "Curiosity + Alignment",
-    caption: "If your business takes 15 minutes to reply to an inquiry, you are giving away deals to faster competitors.\n\nSpeed is not just customer service. Speed is conversion rate optimization.\n\nAutomate the first response.",
-    mediaUrls: [],
-    scheduledFor: '2026-11-16T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-16 EVENING FACEBOOK ---
   {
@@ -282,21 +199,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-16 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_16_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'PICTURE',
-    topicBadge: "CUSTOMER GHOSTING SOLVED",
-    carePillars: "Reliability + Emotion",
-    caption: "When a prospect asks \"How much?\" and you take twenty minutes to reply, they have already messaged three competitors.\n\nFast response time is not just customer service. It is how you win the sale.\n\nAutomate the first response or lose the customer.",
-    mediaUrls: ["/designs/executive/flyer-nov16-how-much-disappear.jpg"],
-    scheduledFor: '2026-11-16T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-17 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_17_fb_am',
@@ -312,21 +214,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-17T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-17 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_17_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "DATABASE LEVERAGE",
-    carePillars: "Curiosity + Alignment",
-    caption: "Your past customer database is worth more than next month's ad budget.\n\nAutomate your retention workflows before spending more on customer acquisition.",
-    mediaUrls: [],
-    scheduledFor: '2026-11-17T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-17 EVENING FACEBOOK ---
   {
@@ -344,21 +231,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-17 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_17_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'PICTURE',
-    topicBadge: "THE WRONG ONLINE PROBLEM",
-    carePillars: "Curiosity + Alignment",
-    caption: "Most businesses do not have a traffic problem. They have a conversion leak.\n\nSlow mobile pages and delayed replies burn your marketing budget.\n\nFix the foundation first.",
-    mediaUrls: ["/designs/executive/flyer-nov17-wrong-problem.jpg"],
-    scheduledFor: '2026-11-17T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-18 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_18_fb_am',
@@ -374,21 +246,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-18T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-18 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_18_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FRICTIONLESS CONVERSION",
-    carePillars: "Curiosity + Alignment",
-    caption: "Every unnecessary field in your checkout form cuts conversions.\n\nName, phone number, delivery address. That is all you need to close the deal.",
-    mediaUrls: [],
-    scheduledFor: '2026-11-18T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-18 EVENING FACEBOOK ---
   {
@@ -406,21 +263,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-18 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_18_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'PICTURE',
-    topicBadge: "THE 10-SECOND TEST",
-    carePillars: "Curiosity + Alignment",
-    caption: "If a first-time visitor cannot understand what you sell in 10 seconds, you do not have an aesthetic issue.\n\nYou have a positioning leak.\n\nClarity beats cleverness every single time.",
-    mediaUrls: ["/designs/executive/flyer-nov18-ten-seconds.jpg"],
-    scheduledFor: '2026-11-18T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-19 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_19_fb_am',
@@ -436,21 +278,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-19T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-19 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_17_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "POSITIONING / INTRO",
-    carePillars: "Curiosity + Alignment",
-    caption: "AI won't replace business owners.\nCompetitors using AI automation will replace those who don't.\n\nWhile manual businesses take 4 hours to send a quote, automated businesses have already closed the deal and collected payment.\n\nSpeed wins every market \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-17T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-19 EVENING FACEBOOK ---
   {
@@ -468,21 +295,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-19 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_17_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "ENGINEERING MINDSET",
-    carePillars: "Reliability + Emotion",
-    caption: "How to sell monthly retainers to clients effortlessly:\n\n\"Websites and automations are like cars. Without regular servicing, they break when you need them most. For \\$300/mo, I guarantee your sales pipeline never goes down.\"\n\nPeace of mind is easy to sell \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-17T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-20 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_20_fb_am',
@@ -498,21 +310,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-20T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-20 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_18_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FRONTEND ENGINEERING",
-    carePillars: "Curiosity + Alignment",
-    caption: "If your social profile says \"DM for price\", you are losing 60% of potential buyers.\n\nModern buyers want self-serve simplicity:\n\u2022 Clear transparent pricing\n\u2022 Instant online booking calendar\n\u2022 Immediate confirmation\n\nMake buying from you frictionless \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-18T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-20 EVENING FACEBOOK ---
   {
@@ -530,21 +327,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-20 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_18_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS & UX",
-    carePillars: "Reliability + Emotion",
-    caption: "Automated software is the ultimate leverage:\n\nIt doesn't sleep.\nIt doesn't take sick leave.\nIt processes payments and answers customers at 3:00 AM on Sunday.\n\nBuild assets that work while you sleep \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-18T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-21 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_21_fb_am',
@@ -560,21 +342,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-21T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-21 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_19_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "REACT BEST PRACTICES",
-    carePillars: "Curiosity + Alignment",
-    caption: "The 80/20 rule in business tech:\n\n20% of your digital infrastructure drives 80% of your revenue:\n\u2022 Fast mobile homepage\n\u2022 Clear headline & CTA\n\u2022 1-click WhatsApp inquiry / checkout\n\nStop obsessing over minor details. Master the core revenue drivers \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-19T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-21 EVENING FACEBOOK ---
   {
@@ -592,21 +359,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-21 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_19_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "DEVELOPER GROWTH",
-    carePillars: "Reliability + Emotion",
-    caption: "When you compete on price, someone will always be willing to go bankrupt faster than you.\n\nNever be the cheapest developer in the room.\nBe the developer who guarantees measurable business outcomes.\n\nHigh-paying clients buy certainty, not discounts \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-19T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-22 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_22_fb_am',
@@ -622,21 +374,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-22T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-22 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_20_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "PRODUCT & UX",
-    carePillars: "Curiosity + Alignment",
-    caption: "Want to increase your team's output by 40% without hiring more staff?\n\nAudit where their hours go:\n\u2022 Generating proposals\n\u2022 Following up on emails\n\u2022 Logging spreadsheet data\n\nAutomate the repetitive busywork. Free your team to focus on high-ticket sales \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-20T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-22 EVENING FACEBOOK ---
   {
@@ -654,21 +391,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-22 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_20_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS & CONVERSION",
-    carePillars: "Reliability + Emotion",
-    caption: "Biggest networking mistake:\n\nOnly talking to other coders on Twitter.\n\nIf you want high-paying client deals, hang out where business owners spend time:\n\u2022 Startup founders\n\u2022 Agency owners\n\u2022 E-commerce operators\n\nNetwork with people who have budgets \ud83e\udd1d",
-    mediaUrls: [],
-    scheduledFor: '2026-12-20T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-23 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_23_fb_am',
@@ -684,21 +406,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-23T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-23 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_21_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "TYPESCRIPT",
-    carePillars: "Curiosity + Alignment",
-    caption: "When a customer submits an inquiry, their intent is at its peak.\n\nIf your site replies with an automated personalized message in 10 seconds, you blow their expectations out of the water.\n\nImmediate responsiveness signals high credibility. Credibility closes deals \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-21T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-23 EVENING FACEBOOK ---
   {
@@ -716,21 +423,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-23 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_21_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CAREER STRATEGY",
-    carePillars: "Reliability + Emotion",
-    caption: "To founders and business owners:\n\nIf you could put ONE manual process in your business on complete autopilot by next week, what would it be?\n\n\u2022 Customer inquiries\n\u2022 Invoicing & receipts\n\u2022 Lead qualification\n\nTell me below. Let's map out how it works! \ud83d\udc47",
-    mediaUrls: [],
-    scheduledFor: '2026-12-21T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-24 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_24_fb_am',
@@ -746,21 +438,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-24T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-24 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_22_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "WEB PERFORMANCE",
-    carePillars: "Curiosity + Alignment",
-    caption: "A simple tool that solves one acute business pain is worth 10x more than complex software that does 100 things poorly.\n\nFind the bottleneck.\nEliminate the friction.\nMake it dead simple to use.\n\nSimplicity is the ultimate sophistication \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-22T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-24 EVENING FACEBOOK ---
   {
@@ -778,21 +455,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-24 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_22_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "COMMUNITY / DISCUSSION",
-    carePillars: "Reliability + Emotion",
-    caption: "The developer wealth formula:\n\n1. Find a business spending 20 hours/week on manual admin\n2. Build an automated system that handles it in 20 seconds\n3. Package and sell that solution to 10 similar businesses\n\nThat's how engineers build real financial freedom \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-22T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-25 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_25_fb_am',
@@ -808,21 +470,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-25T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-25 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_23_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "SENIOR ENGINEERING",
-    carePillars: "Curiosity + Alignment",
-    caption: "My 4-step framework to automate any business:\n\n1. Identify the repetitive manual task\n2. Map the data triggers & APIs\n3. Connect AI logic with deterministic rules\n4. Measure hours saved and revenue gained\n\nAutomate bottlenecks, scale revenue \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-23T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-25 EVENING FACEBOOK ---
   {
@@ -840,21 +487,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-25 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_23_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "WEEKLY REFLECTION",
-    carePillars: "Reliability + Emotion",
-    caption: "28 days. 56 posts. One mission:\n\nTo bridge technical software skills with real business revenue and AI automation.\n\nNeed to automate your customer inquiries, booking, or sales pipeline? Send me a DM or let's connect!\n\nOnward to building higher-leverage systems \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-23T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-26 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_26_fb_am',
@@ -870,21 +502,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-26T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-26 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_26_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "COMPONENT ARCHITECTURE",
-    carePillars: "Curiosity + Alignment",
-    caption: "Most developers sell code.\nI build automated systems that make businesses money.\n\nHi, I\u2019m Abiodun \ud83d\udc4b \u2014 Software Engineer & AI Automation Builder.\n\nOver 28 days, I'm breaking down practical AI workflows & monetizing tech skills.\n\nFollow along! \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-11-26T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-26 EVENING FACEBOOK ---
   {
@@ -902,21 +519,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-26 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_26_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CLIENT & PRODUCT",
-    carePillars: "Reliability + Emotion",
-    caption: "Generic AI chatbots give polite answers.\nAutomated AI workflows close sales.\n\nReal automation:\n1. Ingests customer inquiry\n2. Checks live pricing & inventory\n3. Sends payment link in 20s\n\nDon't build chatbots. Build revenue pipelines \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-11-26T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-27 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_27_fb_am',
@@ -932,21 +534,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-27T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-27 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_27_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "JAVASCRIPT MASTERY",
-    carePillars: "Curiosity + Alignment",
-    caption: "78% of customers buy from the business that replies first.\n\nIf your team takes 3 hours to answer a WhatsApp inquiry, you are giving revenue away to competitors.\n\nAutomate the first response. Qualify leads instantly.\n\nSpeed to lead is your unfair advantage \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-11-27T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-27 EVENING FACEBOOK ---
   {
@@ -964,21 +551,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-27 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_27_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS & FRICTION",
-    carePillars: "Reliability + Emotion",
-    caption: "Stop charging \\$30/hour for programming.\n\nClients don't care how many hours you code.\nThey care about outcomes:\n\u2022 Recovering \\$5,000 in abandoned carts\n\u2022 Saving 15 staff hours a week\n\nCharge for the value of the solution, not your time \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-11-27T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-28 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_28_fb_am',
@@ -994,21 +566,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-28T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-28 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_28_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "DEBUGGING DISCIPLINE",
-    carePillars: "Curiosity + Alignment",
-    caption: "Copying customer orders from WhatsApp into Excel is a waste of human talent.\n\nWith one simple automation:\n\u2022 Customer messages requirements\n\u2022 AI generates instant quotation\n\u2022 Order logs to CRM automatically\n\nZero manual copy-pasting \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-11-28T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-28 EVENING FACEBOOK ---
   {
@@ -1026,21 +583,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-28 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_28_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "TEAMWORK & CULTURE",
-    carePillars: "Reliability + Emotion",
-    caption: "Hourly billing punishes you for being fast.\n\nIf you solve in 2 hours a problem that takes a beginner 20 hours, why should you earn 10x less?\n\nPrice based on the expensive headache you eliminate for the client.\n\nDo you still bill by the hour? \ud83d\udcac",
-    mediaUrls: [],
-    scheduledFor: '2026-11-28T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-29 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_29_fb_am',
@@ -1056,21 +598,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-29T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-29 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_29_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "RESPONSIVE UX",
-    carePillars: "Curiosity + Alignment",
-    caption: "Golden rule for business owners:\n\nIf any task in your business is repeated 5 times a day by a human, it should be automated.\n\n\u2022 Sending booking confirmations\n\u2022 Dispatching invoices\n\u2022 Following up on unpaid balances\n\nAutomate admin. Focus on growth \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-11-29T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-29 EVENING FACEBOOK ---
   {
@@ -1088,21 +615,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-29 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_29_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CONVERSION ECONOMICS",
-    carePillars: "Reliability + Emotion",
-    caption: "Your website isn't an online business card.\nIt\u2019s your 24/7 salesperson.\n\nIf a visitor lands on your site and can't:\n1. Tell what you do in 3 seconds\n2. Find pricing easily\n3. Message you in 1 tap\n\nThey will leave and buy from your competitor \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-11-29T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-11-30 MORNING FACEBOOK ---
   {
     id: 'sched_2026_11_30_fb_am',
@@ -1118,21 +630,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-11-30T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-11-30 MORNING TWITTER ---
-  {
-    id: 'sched_2026_11_30_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "REACT STATE MANAGEMENT",
-    carePillars: "Curiosity + Alignment",
-    caption: "Customers browse and buy at 11:00 PM.\nIf nobody is awake to answer questions, that deal is gone.\n\nAn automated AI assistant handles:\n\u2022 FAQs & product specs\n\u2022 Live appointment booking\n\u2022 Payment links\n\nMake sales while your team sleeps \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-11-30T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-11-30 EVENING FACEBOOK ---
   {
@@ -1150,21 +647,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-11-30 EVENING TWITTER ---
-  {
-    id: 'sched_2026_11_30_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "RECRUITER / HIRING",
-    carePillars: "Reliability + Emotion",
-    caption: "How developers build \\$3k\u2013\\$5k/month in recurring revenue:\n\nFind 5 local businesses (dentists, gyms, real estate).\nBuild them an automated booking & WhatsApp follow-up system.\nCharge \\$500/mo to maintain it.\n\nRecurring software retainers beat one-off gigs \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-11-30T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-01 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_01_fb_am',
@@ -1180,21 +662,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-01T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-01 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_01_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "ACCESSIBILITY (A11Y)",
-    carePillars: "Curiosity + Alignment",
-    caption: "A 1-second delay in page load time cuts customer conversions by 7%.\n\nIf your business earns \\$10,000/month online, a slow site costs you \\$700 every single month.\n\nSite speed isn't technical vanity.\nSpeed is direct revenue optimization \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-01T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-01 EVENING FACEBOOK ---
   {
@@ -1212,21 +679,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-01 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_01_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "COMMUNICATION SKILLS",
-    carePillars: "Reliability + Emotion",
-    caption: "To business owners and founders:\n\nWhat is the single most annoying, repetitive task you or your staff waste hours on every week?\n\nInvoicing? Answering WhatsApp DMs? Scheduling appointments?\n\nDrop it below. Let's see if it can be automated! \ud83d\udcac",
-    mediaUrls: [],
-    scheduledFor: '2026-12-01T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-02 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_02_fb_am',
@@ -1242,21 +694,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-02T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-02 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_02_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "PORTFOLIO & SHOWCASE",
-    carePillars: "Curiosity + Alignment",
-    caption: "If your business stops making money the moment you step away, you don't own a business.\nYou own a stressful job.\n\nTrue business leverage:\n\u2022 Automated lead capture\n\u2022 Automated follow-ups\n\u2022 Automated delivery\n\nBuild systems that work without you \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-02T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-02 EVENING FACEBOOK ---
   {
@@ -1274,21 +711,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-02 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_02_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "MID-POINT REFLECTION",
-    carePillars: "Reliability + Emotion",
-    caption: "Week 1 complete! \ud83d\ude80\n\nThe biggest difference between a coder and a high-earning tech partner:\n\n\u2022 Coders talk about frameworks and syntax\n\u2022 Partners talk about revenue, automation, and saved hours\n\nSpeak the language of business profit and you'll never lack clients \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-02T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-03 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_03_fb_am',
@@ -1304,21 +726,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-03T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-03 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_03_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "TECH & PRACTICALITY",
-    carePillars: "Curiosity + Alignment",
-    caption: "Don't pitch \"custom software development\". It sounds expensive and risky.\n\nPitch a specific outcome:\n\"I install an automated WhatsApp assistant that qualifies your leads and books appointments 24/7.\"\n\nClear offer. Obvious ROI. Instant yes \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-03T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-03 EVENING FACEBOOK ---
   {
@@ -1336,21 +743,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-03 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_03_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS FIRST IMPRESSION",
-    carePillars: "Reliability + Emotion",
-    caption: "Business owners don't care about AI, LLMs, or fancy algorithms.\n\nThey care about 3 things:\n1. Will it get me more customers?\n2. Will it cut my operating costs?\n3. Will it save me time?\n\nIf your tech doesn't do one of these, don't build it \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-03T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-04 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_04_fb_am',
@@ -1366,21 +758,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-04T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-04 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_04_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "API INTEGRATION",
-    carePillars: "Curiosity + Alignment",
-    caption: "Chasing unpaid invoices with awkward phone calls drains mental energy.\n\nAutomated payment reminders:\n\u2022 Friendly alert 3 days before due date\n\u2022 1-click payment link on due date\n\u2022 Automated receipt upon payment\n\nGet paid faster without uncomfortable calls \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-04T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-04 EVENING FACEBOOK ---
   {
@@ -1398,21 +775,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-04 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_04_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "NETWORKING & BREADTH",
-    carePillars: "Reliability + Emotion",
-    caption: "The fastest way to 10x your software income:\n\nStop asking:\n\"How do I write this function?\"\n\nStart asking:\n\"How does this software directly generate revenue or cut expenses for the client?\"\n\nBusiness acumen turns good developers into wealthy builders \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-04T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-05 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_05_fb_am',
@@ -1428,21 +790,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-05T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-05 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_05_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CLEAN CODE",
-    carePillars: "Curiosity + Alignment",
-    caption: "The 3-second website test:\n\nHand your phone to a stranger with your website open for 3 seconds, then take it back.\n\nAsk them:\n\"What do we sell, and who is it for?\"\n\nIf they can't answer, your messaging is costing you customers every day \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-05T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-05 EVENING FACEBOOK ---
   {
@@ -1460,21 +807,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-05 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_05_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "DIGITAL TRANSFORMATION",
-    carePillars: "Reliability + Emotion",
-    caption: "Don't try to build the next Facebook or Uber.\n\nBuild an unsexy micro-tool for a specific niche:\n\u2022 Automated invoice generator for mechanics\n\u2022 WhatsApp appointment scheduler for salons\n\n40 clients paying \\$50/month is \\$2,000/mo in pure cash flow \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-05T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-06 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_06_fb_am',
@@ -1490,21 +822,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-06T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-06 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_06_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FRONTEND ARCHITECTURE",
-    carePillars: "Curiosity + Alignment",
-    caption: "85% of modern customers visit your business on a smartphone.\n\nIf your mobile site has:\n\u2022 Tiny un-clickable buttons\n\u2022 Long forms with 12 fields\n\u2022 Unoptimized images that lag\n\nYou are actively pushing customers to your competitors. Fix mobile first \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-06T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-06 EVENING FACEBOOK ---
   {
@@ -1522,21 +839,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-06 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_06_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "INTERVIEW STRATEGY",
-    carePillars: "Reliability + Emotion",
-    caption: "Why clients happily pay \\$3,000 for software:\n\nIf a business loses \\$10,000 a year in missed inquiries, paying \\$3,000 for an automated booking system isn't an expense.\n\nIt's an immediate \\$7,000 profit.\n\nFrame your work as ROI, and price resistance vanishes \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-06T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-07 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_07_fb_am',
@@ -1552,21 +854,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-07T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-07 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_07_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "PASSION FOR FRONTEND",
-    carePillars: "Curiosity + Alignment",
-    caption: "Stop wasting 45 minutes on discovery calls with unqualified prospects.\n\nUse automated screening:\n\u2022 What is your budget range?\n\u2022 When do you need this launched?\n\u2022 What is your primary objective?\n\nOnly spend time talking to ready buyers \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-07T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-07 EVENING FACEBOOK ---
   {
@@ -1584,21 +871,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-07 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_07_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FOUNDER ENGAGEMENT",
-    carePillars: "Reliability + Emotion",
-    caption: "To business owners and founders:\n\nWhat is the #1 objection potential clients give you before buying?\n\n\"Too expensive\"? \"Need to think about it\"? \"Send a proposal\"?\n\nMost objections stem from unclear digital positioning. Let's discuss below! \ud83d\udcac",
-    mediaUrls: [],
-    scheduledFor: '2026-12-07T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-08 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_08_fb_am',
@@ -1614,21 +886,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-08T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-08 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_08_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "ERROR HANDLING UX",
-    carePillars: "Curiosity + Alignment",
-    caption: "Building your business only on Instagram or TikTok is building on rented land.\n\nAn algorithm tweak or ban can kill your pipeline overnight.\n\nOwn your assets:\n\u2022 Dedicated high-converting website\n\u2022 Owned customer email & phone list\n\nProtect your business \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-08T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-08 EVENING FACEBOOK ---
   {
@@ -1646,21 +903,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-08 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_08_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "PROFESSIONAL GROWTH",
-    carePillars: "Reliability + Emotion",
-    caption: "The easiest way to close a \\$2,000 tech project:\n\nDon't send a 10-page text proposal.\nRecord a 2-minute video:\n1. Show their current website bottleneck\n2. Demo a working prototype fixing it\n3. State the price and timeline\n\nVisual proof sells faster than words \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-08T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-09 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_09_fb_am',
@@ -1676,21 +918,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-09T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-09 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_09_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FULLSTACK / BACKEND AWARENESS",
-    carePillars: "Curiosity + Alignment",
-    caption: "Case study in automation:\n\nA client lost 40% of evening orders when staff logged off.\n\nWe deployed an automated WhatsApp order assistant.\nResult: Orders converted 24/7. Monthly revenue jumped by 35% in 30 days.\n\nAutomation prints revenue \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-09T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-09 EVENING FACEBOOK ---
   {
@@ -1708,21 +935,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-09 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_09_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CODE REVIEWS & FEEDBACK",
-    carePillars: "Reliability + Emotion",
-    caption: "Day 14. Halfway through my 28-day business & automation series! \ud83d\ude80\n\nKey lesson so far:\nTechnology is commoditized. Practical solutions that save business owners time and generate cash flow are priceless.\n\nWhat has resonated most with you so far? Let me know below! \ud83d\udcac",
-    mediaUrls: [],
-    scheduledFor: '2026-12-09T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-10 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_10_fb_am',
@@ -1738,21 +950,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-10T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-10 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_10_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "AI IN ENGINEERING",
-    carePillars: "Curiosity + Alignment",
-    caption: "Why slow businesses bleed money:\n\nWhen someone wants a quote, they are ready to buy NOW.\nIf you reply in 5 minutes, conversion is 80%.\nIf you reply in 24 hours, conversion drops to 10%.\n\nAutomated instant responses aren't a luxury. They protect your pipeline \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-10T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-10 EVENING FACEBOOK ---
   {
@@ -1770,21 +967,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-10 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_10_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS CONVERSION",
-    carePillars: "Reliability + Emotion",
-    caption: "When selling software to businesses, never pitch technical features.\n\nDon't say: \"Built with Next.js & PostgreSQL.\"\nSay: \"Loads in 1 second and automatically sends orders straight to your phone.\"\n\nSell the vacation, not the airplane engine \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-10T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-11 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_11_fb_am',
@@ -1800,21 +982,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-11T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-11 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_11_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CONTINUOUS LEARNING",
-    carePillars: "Curiosity + Alignment",
-    caption: "Practical AI workflow every team should use:\n\nRecord a 2-minute voice note after a client meeting.\nAI automatically:\n1. Transcribes the notes\n2. Pulls key deliverables & deadlines\n3. Emails a summary to the client\n\nSaves 4 hours of administrative busywork weekly \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-11T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-11 EVENING FACEBOOK ---
   {
@@ -1832,21 +999,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-11 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_11_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "NETWORKING & OPPORTUNITIES",
-    carePillars: "Reliability + Emotion",
-    caption: "Don't build custom software when a simple automated workflow does the job.\n\nMost businesses don't need a \\$15,000 custom app.\nThey need an automated bridge between their website, WhatsApp, and spreadsheet.\n\nSimple, reliable solutions win every time \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-11T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-12 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_12_fb_am',
@@ -1862,21 +1014,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-12T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-12 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_12_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CODE REVIEW CULTURE",
-    carePillars: "Curiosity + Alignment",
-    caption: "3 trust signals that instantly double your website conversions:\n\n1. Real customer photos & video testimonials\n2. Transparent pricing without hidden surprises\n3. A physical address or direct WhatsApp contact\n\nRemove hesitation, and sales naturally surge \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-12T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-12 EVENING FACEBOOK ---
   {
@@ -1894,21 +1031,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-12 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_12_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "PLATFORM OWNERSHIP",
-    carePillars: "Reliability + Emotion",
-    caption: "3 ways developers monetize skills without a 9-5:\n\n1. Workflow Automations: $1k-$3k streamlining operations\n2. Website Speed Audits: $500 fixing mobile load times\n3. Retainer Maintenance: $500/mo keeping systems live\n\nBuild your own income \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-12T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-13 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_13_fb_am',
@@ -1924,21 +1046,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-13T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-13 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_13_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "FRONTEND SECURITY",
-    carePillars: "Curiosity + Alignment",
-    caption: "Human error in data entry costs businesses thousands.\n\nWhen staff manually retype customer numbers or order details:\n\u2022 Digits get swapped\n\u2022 Deliveries get delayed\n\u2022 Customers get frustrated\n\nAutomated data syncing never forgets a digit. Zero errors \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-13T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-13 EVENING FACEBOOK ---
   {
@@ -1956,21 +1063,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-13 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_13_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "RELATIONSHIP BUILDING",
-    carePillars: "Reliability + Emotion",
-    caption: "The easiest service to sell local businesses:\n\nFind a site where the booking button is broken on mobile or leads go unmonitored.\n\nShow them lost inquiries. Offer to connect it to WhatsApp.\n\nEasiest closed deal you'll ever have \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-13T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-14 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_14_fb_am',
@@ -1986,21 +1078,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-14T08:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-14 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_14_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "ENGINEERING REALITY",
-    carePillars: "Curiosity + Alignment",
-    caption: "Why raw ChatGPT fails for business support:\n\nIt hallucinates fake discounts and promises things you don't offer.\n\nProfessional business AI uses deterministic guardrails:\n\u2022 Answers only from approved data\n\u2022 Escalates to humans\n\nReliability > hype \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-14T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
   // --- 2026-12-14 EVENING FACEBOOK ---
   {
@@ -2018,21 +1095,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-14 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_14_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "BUSINESS PAIN POINTS",
-    carePillars: "Reliability + Emotion",
-    caption: "To service business owners:\n\nHow many times today did someone message you asking:\n\"How much is this?\"\n\"Where are you located?\"\n\"Do you have availability?\"\n\nAn automated AI assistant handles these in 3 seconds. Stop typing the same reply 50x a day! \ud83d\udcac",
-    mediaUrls: [],
-    scheduledFor: '2026-12-14T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-15 MORNING FACEBOOK ---
   {
     id: 'sched_2026_12_15_fb_am',
@@ -2049,21 +1111,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
   },
-  // --- 2026-12-15 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_15_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CODE MAINTAINABILITY",
-    carePillars: "Curiosity + Alignment",
-    caption: "Every extra field in your checkout form drops conversions by ~5%.\n\nDo you really need their fax number, secondary address, and company size just to sell a \\$50 product?\n\nAsk for Name, Email, and Payment.\nCut the friction. Watch sales rise \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-15T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
   // --- 2026-12-15 EVENING FACEBOOK ---
   {
     id: 'sched_2026_12_15_fb_pm',
@@ -2079,51 +1126,6 @@ const INITIAL_CURATED_SCHEDULED: ScheduledPost[] = [
     scheduledFor: '2026-12-15T18:00:00.000Z',
     status: 'SCHEDULED',
     page: { pageName: 'Veltrixhq', pageId: '112352500475248' }
-  },
-  // --- 2026-12-15 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_15_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "RECRUITER / PORTFOLIO ADVICE",
-    carePillars: "Reliability + Emotion",
-    caption: "The freelance feast-or-famine cycle is brutal.\n\nHow to fix it:\nNever deliver a project without offering an ongoing monthly care retainer:\n\u2022 Hosting & security\n\u2022 Speed monitoring\n\u2022 2 monthly content updates\n\nPredictable recurring revenue changes everything \ud83d\udca1",
-    mediaUrls: [],
-    scheduledFor: '2026-12-15T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
-  // --- 2026-12-16 MORNING TWITTER ---
-  {
-    id: 'sched_2026_12_16_x_am',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'MORNING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "CORE ENGINEERING PHILOSOPHY",
-    carePillars: 'Curiosity + Alignment',
-    caption: "First impressions define client retention.\n\nWhen a client pays, don't make them wait 24 hours to hear from you.\n\nWith automated onboarding:\n\u2022 Branded welcome message\n\u2022 Intake form sent in 60s\n\u2022 Project dashboard created\n\nProfessionalism builds trust \ud83d\udccc",
-    mediaUrls: [],
-    scheduledFor: '2026-12-16T08:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
-  },
-  // --- 2026-12-16 EVENING TWITTER ---
-  {
-    id: 'sched_2026_12_16_x_pm',
-    socialPageId: 'AbiodunBuilds',
-    channel: 'TWITTER',
-    slotType: 'EVENING',
-    formatType: 'TEXT_ONLY',
-    topicBadge: "GRAND FINALE & NETWORK EXPANSION",
-    carePillars: 'Reliability + Emotion',
-    caption: "The most valuable skill in 2026 isn't writing syntax.\n\nIt's taking messy, chaotic business operations and turning them into automated digital systems that run on autopilot.\n\nBusinesses have infinite budget for people who make their company run smoother \ud83d\ude80",
-    mediaUrls: [],
-    scheduledFor: '2026-12-16T18:00:00.000Z',
-    status: 'SCHEDULED',
-    page: { pageName: 'Abiodun Builds (@AbiodunBuilds)', pageId: 'AbiodunBuilds' }
   },
 
   // === START LINKEDIN SCHEDULED POSTS ===
@@ -3331,20 +2333,34 @@ function applyFlyerCacheToPosts(posts: ScheduledPost[]): ScheduledPost[] {
   });
 }
 
+const isLegacyTwitterRecord = (p: {
+  channel?: string;
+  socialPageId?: string;
+  pageName?: string;
+  page?: { pageId?: string; pageName?: string };
+}): boolean =>
+  p.channel === 'TWITTER' ||
+  p.page?.pageId === 'AbiodunBuilds' ||
+  p.socialPageId === 'AbiodunBuilds' ||
+  p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
+  Boolean(p.pageName?.includes('AbiodunBuilds') || p.page?.pageName?.includes('AbiodunBuilds'));
+
 function mergePersonalWeek1Posts(posts: ScheduledPost[]): ScheduledPost[] {
   const liUpgradeMap = new Map<string, ScheduledPost>(
     (LINKEDIN_DEC_UPGRADE_POSTS as ScheduledPost[]).map((p) => [p.id, p])
   );
-  const merged = posts.map((p) => {
-    const upgraded = liUpgradeMap.get(p.id);
-    if (upgraded) {
-      return { ...upgraded, status: p.status === 'PUBLISHED' ? 'PUBLISHED' : 'SCHEDULED' } as ScheduledPost;
-    }
-    if (p.channel === 'LINKEDIN' || p.page?.pageId === 'AgbajeAbiodunKayode') {
-      return { ...p, mediaUrls: [], imageNeeded: false };
-    }
-    return p;
-  });
+  const merged = posts
+    .filter((p) => !isLegacyTwitterRecord(p))
+    .map((p) => {
+      const upgraded = liUpgradeMap.get(p.id);
+      if (upgraded) {
+        return { ...upgraded, status: p.status === 'PUBLISHED' ? 'PUBLISHED' : 'SCHEDULED' } as ScheduledPost;
+      }
+      if (p.channel === 'LINKEDIN' || p.page?.pageId === 'AgbajeAbiodunKayode') {
+        return { ...p, mediaUrls: [], imageNeeded: false };
+      }
+      return p;
+    });
   const existingIds = new Set(merged.map((p) => p.id));
   const missingFb = (FB_PERSONAL_WEEK1_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
   const missingLi = (LINKEDIN_DEC_UPGRADE_POSTS as ScheduledPost[]).filter((p) => !existingIds.has(p.id));
@@ -3354,7 +2370,7 @@ function mergePersonalWeek1Posts(posts: ScheduledPost[]): ScheduledPost[] {
 export const ContentCalendarPage: React.FC = () => {
   const [currentDate, setCurrentDate] = useState(() => new Date());
 
-  // Cache key v26 (includes FB Personal 4.6K, Facebook Veltrixhq, X Twitter, and LinkedIn schedule)
+  // Cache key v26 (includes FB Personal 4.6K, Facebook Veltrixhq, and LinkedIn schedule)
   const [scheduledPosts, setScheduledPosts] = useState<ScheduledPost[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('veltrix_scheduled_posts_v26');
@@ -3379,12 +2395,14 @@ export const ContentCalendarPage: React.FC = () => {
         try {
           const parsed = JSON.parse(saved);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed.map((p: PublishedPost) => ({
-              ...p,
-              mediaUrls: (p.mediaUrls || []).filter(
-                (u) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
-              )
-            }));
+            return parsed
+              .filter((p: PublishedPost) => !isLegacyTwitterRecord(p))
+              .map((p: PublishedPost) => ({
+                ...p,
+                mediaUrls: (p.mediaUrls || []).filter(
+                  (u) => !u.includes('/designs/flyers/') && !u.includes('veltrix-design')
+                )
+              }));
           }
         } catch (e) {
           // ignore
@@ -3394,7 +2412,7 @@ export const ContentCalendarPage: React.FC = () => {
     return INITIAL_HISTORICAL_PUBLISHED;
   });
 
-  const [platformFilter, setPlatformFilter] = useState<'FB_PERSONAL' | 'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('FB_PERSONAL');
+  const [platformFilter, setPlatformFilter] = useState<'FB_PERSONAL' | 'FACEBOOK' | 'LINKEDIN'>('FB_PERSONAL');
 
   // Active day for Daily Calendar view (defaults to today)
   const [mobileDay, setMobileDay] = useState<number>(() => new Date().getDate());
@@ -3404,7 +2422,7 @@ export const ContentCalendarPage: React.FC = () => {
 
   // Schedule Post Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedChannel, setSelectedChannel] = useState<'FACEBOOK' | 'TWITTER' | 'LINKEDIN'>('LINKEDIN');
+  const [selectedChannel, setSelectedChannel] = useState<'FACEBOOK' | 'LINKEDIN'>('LINKEDIN');
   const [newCaption, setNewCaption] = useState('');
   const [newDate, setNewDate] = useState('');
   const [newMediaUrl, setNewMediaUrl] = useState('');
@@ -3522,7 +2540,8 @@ export const ContentCalendarPage: React.FC = () => {
       if (data.success && data.data) {
         if (data.data.scheduledPosts && data.data.scheduledPosts.length > 0) {
           const cache = getStoredFlyersCache();
-          const mappedScheduled: ScheduledPost[] = data.data.scheduledPosts.map((p: any) => {
+          const activeApiScheduled = data.data.scheduledPosts.filter((p: any) => !isLegacyTwitterRecord(p));
+          const mappedScheduled: ScheduledPost[] = activeApiScheduled.map((p: any) => {
             const isLinkedIn =
               p.channel === 'LINKEDIN' ||
               p.page?.pageId === 'AgbajeAbiodunKayode' ||
@@ -3530,20 +2549,7 @@ export const ContentCalendarPage: React.FC = () => {
               p.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
               p.page?.pageName?.includes('LinkedIn');
 
-            const isTwitter =
-              !isLinkedIn &&
-              (p.channel === 'TWITTER' ||
-                p.page?.pageId === 'AbiodunBuilds' ||
-                p.socialPageId === 'AbiodunBuilds' ||
-                p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
-                p.caption?.includes('@AbiodunBuilds') ||
-                p.caption?.includes('#ReactJS'));
-
-            const channel: 'TWITTER' | 'FACEBOOK' | 'LINKEDIN' = isLinkedIn
-              ? 'LINKEDIN'
-              : isTwitter
-              ? 'TWITTER'
-              : 'FACEBOOK';
+            const channel: 'FACEBOOK' | 'LINKEDIN' = isLinkedIn ? 'LINKEDIN' : 'FACEBOOK';
             const slotKey = getFlyerSlotKey(p.scheduledFor, channel);
 
             // Match with curated post by time or ID to preserve rich metadata & image tips
@@ -3575,7 +2581,7 @@ export const ContentCalendarPage: React.FC = () => {
               id: p.id,
               socialPageId:
                 p.socialPageId ||
-                (isLinkedIn ? 'AgbajeAbiodunKayode' : isTwitter ? 'AbiodunBuilds' : '153585724815630'),
+                (isLinkedIn ? 'AgbajeAbiodunKayode' : '153585724815630'),
               caption: p.caption,
               mediaUrls: isLinkedIn ? [] : (cleanMediaUrls.length > 0 ? cleanMediaUrls : (curated?.mediaUrls || [])),
               scheduledFor: p.scheduledFor,
@@ -3594,14 +2600,12 @@ export const ContentCalendarPage: React.FC = () => {
               topicBadge:
                 p.topicBadge ||
                 curated?.topicBadge ||
-                (isLinkedIn ? 'LinkedIn Authority' : isTwitter ? 'Tech Insight' : 'Facebook Broadcast'),
+                (isLinkedIn ? 'LinkedIn Authority' : 'Facebook Broadcast'),
               page: p.page || {
                 pageName: isLinkedIn
                   ? 'Agbaje Abiodun Kayode (LinkedIn)'
-                  : isTwitter
-                  ? 'Abiodun Builds (@AbiodunBuilds)'
                   : 'Veltrix Hub',
-                pageId: isLinkedIn ? 'AgbajeAbiodunKayode' : isTwitter ? 'AbiodunBuilds' : '153585724815630'
+                pageId: isLinkedIn ? 'AgbajeAbiodunKayode' : '153585724815630'
               }
             };
           });
@@ -3613,17 +2617,13 @@ export const ContentCalendarPage: React.FC = () => {
           setScheduledPosts(mergePersonalWeek1Posts(mappedScheduled));
         }
         if (data.data.publishedPosts && data.data.publishedPosts.length > 0) {
-          const mappedPublished: PublishedPost[] = data.data.publishedPosts.map((p: any) => {
+          const activeApiPublished = data.data.publishedPosts.filter((p: any) => !isLegacyTwitterRecord(p));
+          const mappedPublished: PublishedPost[] = activeApiPublished.map((p: any) => {
             const isLinkedIn =
               p.channel === 'LINKEDIN' ||
               p.page?.pageId === 'AgbajeAbiodunKayode' ||
               p.socialPageId === '6b0e82b72d9d42555f9cbe2c' ||
               p.pageName?.includes('LinkedIn');
-            const isTwitter =
-              !isLinkedIn &&
-              (p.channel === 'TWITTER' ||
-                p.page?.pageId === 'AbiodunBuilds' ||
-                p.caption?.includes('AbiodunBuilds'));
             return {
               id: p.id,
               socialPageId: p.socialPageId,
@@ -3632,8 +2632,6 @@ export const ContentCalendarPage: React.FC = () => {
                 p.pageName ||
                 (isLinkedIn
                   ? 'Agbaje Abiodun Kayode (LinkedIn)'
-                  : isTwitter
-                  ? 'Abiodun Builds (@AbiodunBuilds)'
                   : 'Veltrix Hub'),
               caption: p.caption,
               mediaUrls: Array.isArray(p.mediaUrls)
@@ -3643,11 +2641,9 @@ export const ContentCalendarPage: React.FC = () => {
                 : [],
               contentPillar: isLinkedIn
                 ? 'LinkedIn Broadcast'
-                : isTwitter
-                ? '𝕏 Broadcast'
                 : 'Facebook Broadcast',
               publishedAt: p.publishedAt,
-              channel: isLinkedIn ? 'LINKEDIN' : isTwitter ? 'TWITTER' : 'FACEBOOK',
+              channel: isLinkedIn ? 'LINKEDIN' : 'FACEBOOK',
               permalinkUrl: p.permalinkUrl,
               metrics: p.metrics || { reach: 0, impressions: 0 }
             };
@@ -3829,7 +2825,7 @@ export const ContentCalendarPage: React.FC = () => {
     setTimeout(() => setActionSuccess(null), 5000);
   };
 
-  // Publish immediate handler (Direct Facebook/Twitter API or LinkedIn assisted workflow)
+  // Publish immediate handler (Direct Facebook API or LinkedIn assisted workflow)
   const handlePublishNow = async (postId: string) => {
     const post = scheduledPosts.find((p) => p.id === postId);
     if (!post) return;
@@ -3878,59 +2874,6 @@ export const ContentCalendarPage: React.FC = () => {
           '_blank'
         );
         setActionSuccess('LinkedIn post copied to clipboard & opened in composer!');
-      } finally {
-        setPublishingId(null);
-        setTimeout(() => setActionSuccess(null), 4000);
-      }
-      return;
-    }
-
-    if (post.channel === 'TWITTER' || post.page?.pageId === 'AbiodunBuilds') {
-      setPublishingId(postId);
-      setActionSuccess('Publishing to Twitter (X)...');
-      try {
-        const token = localStorage.getItem('veltrix_token');
-        const res = await fetch(`/api/v1/calendar/publish-now/${postId}`, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Authorization: token ? `Bearer ${token}` : ''
-          },
-          body: JSON.stringify({
-          mediaUrls: post.mediaUrls || [],
-          caption: post.caption,
-          firstComment: post.firstComment
-        })
-        });
-        const data = await res.json();
-        const updatedScheduled = scheduledPosts.filter((p) => p.id !== postId);
-        const newPublished: PublishedPost = {
-          id: data.publishedPost?.id || `pub_${Date.now()}`,
-          socialPageId: post.socialPageId,
-          pageName: post.page?.pageName || 'Abiodun Builds (@AbiodunBuilds)',
-          caption: post.caption,
-          mediaUrls: post.mediaUrls,
-          contentPillar: post.topicBadge || 'Tech Insight',
-          publishedAt: new Date().toISOString(),
-          channel: 'TWITTER',
-          metrics: { reach: 0, engagementRate: 0, reactions: 0 }
-        };
-        setScheduledPosts(updatedScheduled);
-        setPublishedPosts((prev) => {
-          const filtered = prev.filter(
-            (p) => p.id !== post.id && p.caption?.trim().slice(0, 60) !== post.caption?.trim().slice(0, 60)
-          );
-          return [newPublished, ...filtered];
-        });
-
-        if (data.permalinkUrl && data.permalinkUrl.includes('intent/tweet')) {
-          window.open(data.permalinkUrl, '_blank');
-          setActionSuccess('Post published to Twitter queue & opened composer!');
-        } else {
-          setActionSuccess('Published directly to Twitter (X)!');
-        }
-      } catch (err: any) {
-        window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.caption)}`, '_blank');
       } finally {
         setPublishingId(null);
         setTimeout(() => setActionSuccess(null), 4000);
@@ -4015,19 +2958,10 @@ export const ContentCalendarPage: React.FC = () => {
     if (!newCaption || !newDate) return;
 
     setIsSubmitting(true);
-    const isTweet = selectedChannel === 'TWITTER';
     const isLinkedIn = selectedChannel === 'LINKEDIN';
 
-    const resolvedPageId = isLinkedIn
-      ? 'AgbajeAbiodunKayode'
-      : isTweet
-      ? 'AbiodunBuilds'
-      : '112352500475248';
-    const resolvedPageName = isLinkedIn
-      ? 'Agbaje Abiodun Kayode (LinkedIn)'
-      : isTweet
-      ? 'Abiodun Builds (@AbiodunBuilds)'
-      : 'Veltrixhq';
+    const resolvedPageId = isLinkedIn ? 'AgbajeAbiodunKayode' : '112352500475248';
+    const resolvedPageName = isLinkedIn ? 'Agbaje Abiodun Kayode (LinkedIn)' : 'Veltrixhq';
 
     const newPost: ScheduledPost = {
       id: `sched_${Date.now()}`,
@@ -4037,7 +2971,7 @@ export const ContentCalendarPage: React.FC = () => {
       mediaUrls: newMediaUrl ? [newMediaUrl] : [],
       scheduledFor: new Date(newDate).toISOString(),
       status: 'SCHEDULED',
-      topicBadge: isLinkedIn ? 'LINKEDIN POST' : isTweet ? '𝕏 TECH INSIGHT' : 'FACEBOOK BROADCAST',
+      topicBadge: isLinkedIn ? 'LINKEDIN POST' : 'FACEBOOK BROADCAST',
       imageNeeded: Boolean(newMediaUrl),
       imageType: newMediaUrl ? 'ATTACHED VISUAL' : 'TEXT ONLY (No Image Needed)',
       page: {
@@ -4071,7 +3005,7 @@ export const ContentCalendarPage: React.FC = () => {
     setNewDate('');
     setNewMediaUrl('');
     setIsSubmitting(false);
-    const label = isLinkedIn ? 'LinkedIn post' : isTweet ? '𝕏 post' : 'Facebook post';
+    const label = isLinkedIn ? 'LinkedIn post' : 'Facebook post';
     setActionSuccess(`New ${label} scheduled successfully!`);
     setTimeout(() => setActionSuccess(null), 4000);
   };
@@ -4086,7 +3020,7 @@ export const ContentCalendarPage: React.FC = () => {
     socialPageId?: string;
     pageName?: string;
     page?: { pageId?: string; pageName?: string };
-  }): 'FB_PERSONAL' | 'LINKEDIN' | 'TWITTER' | 'FACEBOOK' => {
+  }): 'FB_PERSONAL' | 'LINKEDIN' | 'FACEBOOK' => {
     if (
       p.channel === 'FB_PERSONAL' ||
       p.page?.pageId === 'AgbajeAbiodunKayode_FB' ||
@@ -4102,15 +3036,6 @@ export const ContentCalendarPage: React.FC = () => {
       p.pageName?.includes('LinkedIn')
     ) {
       return 'LINKEDIN';
-    }
-    if (
-      p.channel === 'TWITTER' ||
-      p.page?.pageId === 'AbiodunBuilds' ||
-      p.socialPageId === 'AbiodunBuilds' ||
-      p.socialPageId === '6af8033978f3c833e6f4bf5c' ||
-      p.pageName?.includes('Abiodun')
-    ) {
-      return 'TWITTER';
     }
     return 'FACEBOOK';
   };
@@ -4233,8 +3158,8 @@ export const ContentCalendarPage: React.FC = () => {
               </div>
             </div>
 
-            {/* Filter Tabs (FB Personal 4.6K, Veltrixhq Page, X Twitter, & LinkedIn) */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+            {/* Filter Tabs (FB Personal 4.6K, Veltrixhq Page, & LinkedIn) */}
+            <div className="grid grid-cols-3 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
               <button
                 onClick={() => setPlatformFilter('FB_PERSONAL')}
                 className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
@@ -4256,17 +3181,6 @@ export const ContentCalendarPage: React.FC = () => {
               >
                 <Facebook className="w-3 h-3" />
                 <span>Veltrixhq Page</span>
-              </button>
-              <button
-                onClick={() => setPlatformFilter('TWITTER')}
-                className={`py-1.5 px-2 rounded-lg font-medium transition-all text-center flex items-center justify-center gap-1 ${
-                  platformFilter === 'TWITTER'
-                    ? 'bg-white text-slate-950 font-bold shadow'
-                    : 'text-slate-400 hover:text-white'
-                }`}
-              >
-                <XLogo className="w-3 h-3" />
-                <span>𝕏 Twitter</span>
               </button>
               <button
                 onClick={() => setPlatformFilter('LINKEDIN')}
@@ -4340,7 +3254,6 @@ export const ContentCalendarPage: React.FC = () => {
                   <>
                     {mobileSched.map((post) => {
                       const postChannel = getChannelForPost(post);
-                      const isTweet = postChannel === 'TWITTER';
                       const isLinkedIn = postChannel === 'LINKEDIN';
                       const isFbPersonal = postChannel === 'FB_PERSONAL';
                       const isMidday = post.slotType === 'MIDDAY';
@@ -4355,8 +3268,6 @@ export const ContentCalendarPage: React.FC = () => {
                               ? 'border-emerald-500/40 bg-emerald-950/10'
                               : isLinkedIn
                               ? 'border-sky-500/40 bg-sky-950/10'
-                              : isTweet
-                              ? 'border-slate-800'
                               : isMorning
                               ? 'border-amber-500/40 bg-amber-950/10'
                               : 'border-blue-500/40 bg-blue-950/10'
@@ -4372,8 +3283,6 @@ export const ContentCalendarPage: React.FC = () => {
                                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
                                       : isLinkedIn
                                       ? 'bg-[#0A66C2]/20 text-sky-300 border-sky-500/40'
-                                      : isTweet
-                                      ? 'bg-white/10 text-white border-white/20'
                                       : isMorning
                                       ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
                                       : 'bg-blue-500/20 text-blue-300 border-blue-500/40'
@@ -4383,8 +3292,6 @@ export const ContentCalendarPage: React.FC = () => {
                                     <User className="w-3 h-3 text-emerald-400" />
                                   ) : isLinkedIn ? (
                                     <LinkedInLogo className="w-3 h-3 text-sky-400" />
-                                  ) : isTweet ? (
-                                    <XLogo className="w-3 h-3" />
                                   ) : isMorning ? (
                                     <Sun className="w-3 h-3 text-amber-400" />
                                   ) : (
@@ -4395,8 +3302,6 @@ export const ContentCalendarPage: React.FC = () => {
                                       ? (isMidday ? '01:30 PM Text / Card' : isMorning ? '08:30 AM Flyer Thread' : '07:30 PM Reel / Story')
                                       : isLinkedIn
                                       ? (isMorning ? 'Morning Peak (LinkedIn)' : 'Evening Peak (LinkedIn)')
-                                      : isTweet
-                                      ? (isMorning ? '09:00 AM Tech Insight' : '07:00 PM Tech Insight')
                                       : isMorning
                                       ? '09:00 AM (Automated)'
                                       : '07:00 PM (Automated)'}
@@ -4417,7 +3322,7 @@ export const ContentCalendarPage: React.FC = () => {
                               </span>
                             </div>
 
-                            {/* Prominent Format Requirement Notification Banner (Facebook / Twitter) */}
+                            {/* Prominent Format Requirement Notification Banner (Facebook) */}
                             {!isLinkedIn && post.formatType === 'RED_BACKGROUND' && (
                               <div className="px-3.5 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-200 text-xs font-semibold flex items-center justify-between">
                                 <span>FORMAT REQUIREMENT: Solid Red Background Text Card</span>
@@ -4478,7 +3383,7 @@ export const ContentCalendarPage: React.FC = () => {
                             )}
 
                           {/* Flyer / Visual Thumbnail (if attached) */}
-                          {!isTweet && flyerUrl && (
+                          {flyerUrl && (
                             <div
                               onClick={() =>
                                 setLightboxFlyer({
@@ -4581,10 +3486,6 @@ export const ContentCalendarPage: React.FC = () => {
                               <span className="text-[11px] font-mono text-slate-400">
                                 {post.caption.trim().split(/\s+/).length} words &bull; Manual image on LinkedIn if desired
                               </span>
-                            ) : isTweet ? (
-                              <span className="text-[11px] font-mono text-slate-400">
-                                {post.caption.length} / 280 chars
-                              </span>
                             ) : flyerUrl ? (
                               <div className="flex items-center gap-2.5 flex-wrap">
                                 <button
@@ -4655,21 +3556,6 @@ export const ContentCalendarPage: React.FC = () => {
                                   <LinkedInLogo className="w-3 h-3" />
                                   <span>{publishingId === post.id ? 'Opening...' : 'Post on LinkedIn'}</span>
                                 </button>
-                              ) : isTweet ? (
-                                <button
-                                  onClick={() => {
-                                    window.open(
-                                      `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                                        post.caption
-                                      )}`,
-                                      '_blank'
-                                    );
-                                  }}
-                                  className="px-3 py-1 text-xs font-bold bg-white text-slate-950 hover:bg-slate-200 rounded-lg flex items-center gap-1"
-                                >
-                                  <XLogo className="w-3 h-3" />
-                                  <span>Tweet on 𝕏</span>
-                                </button>
                               ) : isFbPersonal ? (
                                 <button
                                   onClick={() => {
@@ -4720,8 +3606,6 @@ export const ContentCalendarPage: React.FC = () => {
                             <span>
                               {post.channel === 'LINKEDIN'
                                 ? 'Published to LinkedIn'
-                                : post.channel === 'TWITTER'
-                                ? 'Published to 𝕏'
                                 : 'Published to Facebook'}
                             </span>
                           </span>
@@ -4840,7 +3724,7 @@ export const ContentCalendarPage: React.FC = () => {
                 <label className="block text-xs font-semibold text-slate-300 mb-1.5">
                   Target Channel
                 </label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => {
@@ -4854,22 +3738,6 @@ export const ContentCalendarPage: React.FC = () => {
                   >
                     <LinkedInLogo className="w-4 h-4" />
                     <span>LinkedIn</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedChannel('TWITTER');
-                      setNewMediaUrl('');
-                    }}
-                    className={`flex items-center justify-center gap-1.5 p-2.5 rounded-xl border text-xs font-semibold transition-all ${
-                      selectedChannel === 'TWITTER'
-                        ? 'bg-white text-slate-950 border-white shadow'
-                        : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
-                    }`}
-                  >
-                    <XLogo className="w-4 h-4" />
-                    <span>𝕏 (@Abiodun)</span>
                   </button>
 
                   <button
@@ -4946,14 +3814,8 @@ export const ContentCalendarPage: React.FC = () => {
                   <label className="text-xs font-semibold text-slate-300">
                     Post Copy & Text
                   </label>
-                  <span
-                    className={`text-[11px] font-mono font-semibold ${
-                      newCaption.length > 280 && selectedChannel === 'TWITTER'
-                        ? 'text-rose-400'
-                        : 'text-slate-400'
-                    }`}
-                  >
-                    {newCaption.length} {selectedChannel === 'TWITTER' ? '/ 280 max' : 'chars'}
+                  <span className="text-[11px] font-mono font-semibold text-slate-400">
+                    {newCaption.length} chars
                   </span>
                 </div>
                 <textarea
@@ -4963,8 +3825,6 @@ export const ContentCalendarPage: React.FC = () => {
                   placeholder={
                     selectedChannel === 'LINKEDIN'
                       ? 'Share an engineering breakdown, project lesson, or SME website insight (120-240 words, zero external links)...'
-                      : selectedChannel === 'TWITTER'
-                      ? 'Share an AI automation insight or monetization tip (max 280 chars)...'
                       : 'Share a client insight, educational tip, or service highlight...'
                   }
                   className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 font-sans"
